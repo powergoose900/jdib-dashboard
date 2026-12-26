@@ -1,0 +1,109 @@
+"""Blocks publishing when a row breaks the sourcing rules. Uses only the standard library."""
+import csv
+import re
+import sys
+from pathlib import Path
+
+DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data"
+REASONS = {"not disclosed", "not found", "source not readable", "not applicable"}
+STATUS = {"published", "calculated", "classified", "N/A"}
+DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
+DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
+VALUES = {  # columns that hold the row's value
+    "facts": ["value_num", "value_text"],
+    "contracts": ["value_jpy_million"],
+    "sector_shares": ["air_pct", "land_pct", "sea_pct", "space_pct"],
+    "people": ["name_ja"],
+    "shareholders": ["percent"],
+}
+
+
+def read(name):
+    with open(DATA / f"{name}.csv", encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def is_number(value):
+    try:
+        float(value)
+        return True
+    except ValueError:
+        return False
+
+
+def check():
+    errors = []
+    sources = read("sources")
+    companies = read("companies")
+    issues = {r["issue"] for r in read("issues")}
+    ids = {s["source_id"] for s in sources}
+    company_ids = {c["company_id"] for c in companies}
+    if len(ids) != len(sources):
+        errors.append("sources: duplicate source_id")
+
+    for s in sources:
+        where = f"sources {s['source_id']}"
+        if not s["url"].startswith("https://"):
+            errors.append(f"{where}: link must start with https://")
+        if not s["title"]:
+            errors.append(f"{where}: no title")
+        if s["published"] == "undated":
+            if not s["date_note"]:
+                errors.append(f"{where}: undated without a note")
+        elif not DATE.fullmatch(s["published"]):
+            errors.append(f"{where}: publication date must be a date or 'undated'")
+        if not DAY.fullmatch(s["checked"]):
+            errors.append(f"{where}: no date checked")
+
+    for name in ["companies", "events", *VALUES]:
+        for i, r in enumerate(read(name), start=2):
+            where = f"{name} line {i}"
+            if r["company_id"] not in company_ids:
+                errors.append(f"{where}: unknown company {r['company_id']!r}")
+            if r["source_id"] not in ids:
+                errors.append(f"{where}: no source")
+            if name not in VALUES:
+                continue
+            if r["status"] not in STATUS:
+                errors.append(f"{where}: unknown status {r['status']!r}")
+            filled = [c for c in VALUES[name] if r[c]]
+            if r["status"] == "N/A":
+                if r.get("na_reason") not in REASONS:
+                    errors.append(f"{where}: N/A without a valid reason")
+                if filled:
+                    errors.append(f"{where}: N/A row has a value")
+            elif not filled:
+                errors.append(f"{where}: no value and not marked N/A")
+            elif r.get("na_reason"):
+                errors.append(f"{where}: has a value and an N/A reason")
+            for c in filled:
+                if c not in ("value_text", "name_ja") and not is_number(r[c]):
+                    errors.append(f"{where}: {c} is not a number")
+            if r["status"] == "calculated" and not r["footnote"]:
+                errors.append(f"{where}: calculated without a footnote")
+
+    seen = set()
+    for i, r in enumerate(read("facts"), start=2):
+        key = tuple(r[k] for k in ("company_id", "measure", "subject", "period_label", "basis"))
+        if key in seen:
+            errors.append(f"facts line {i}: repeats {key}")
+        seen.add(key)
+
+    for i, r in enumerate(read("events"), start=2):
+        where = f"events line {i}"
+        for c in ("event_date", "published_date"):
+            if not DAY.fullmatch(r[c]):
+                errors.append(f"{where}: {c} is not a full date")
+        if r["issue"] not in issues:
+            errors.append(f"{where}: unknown issue")
+        if r["decision"] not in ("include", "exclude", "needs check") or not r["reason"]:
+            errors.append(f"{where}: needs a decision and a reason")
+        if r["decision"] == "include" and not (r["category"] and r["summary"]):
+            errors.append(f"{where}: included without a category or summary")
+    return errors
+
+
+if __name__ == "__main__":
+    problems = check()
+    print("\n".join(problems) or "All rows have a source, a date and a value or an N/A reason.")
+    sys.exit(bool(problems))

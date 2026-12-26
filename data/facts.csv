@@ -1,0 +1,206 @@
+company_id,topic,measure,subject,period_label,period_start,period_end,value_num,value_text,unit,status,na_reason,basis,footnote,source_id,location,second_check
+mhi,products,Product line,Defense products,FY2025,2025-04-01,2026-03-31,,Defense aircraft; missiles (飛しょう体); warships; torpedoes (special machinery); special vehicles; space equipment,,published,,,Segment also makes civil aircraft.,S001,p.6,matched
+mhi,plants,Main equipment,Nagasaki Shipyard (長崎造船所),2026-03-31,,2026-03-31,,boiler production and other; shared with Energy and Plant,,published,,,,S001,pp.31-32,matched
+mhi,plants,Book value,Nagasaki Shipyard (長崎造船所),2026-03-31,,2026-03-31,50890,,JPY million,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Employees,Nagasaki Shipyard (長崎造船所),2026-03-31,,2026-03-31,2984,,people,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Main equipment,Kobe Shipyard (神戸造船所),2026-03-31,,2026-03-31,,nuclear equipment and other; shared with Energy,,published,,,,S001,pp.31-32,matched
+mhi,plants,Book value,Kobe Shipyard (神戸造船所),2026-03-31,,2026-03-31,74759,,JPY million,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Employees,Kobe Shipyard (神戸造船所),2026-03-31,,2026-03-31,3862,,people,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Main equipment,Yokohama Works (横浜製作所),2026-03-31,,2026-03-31,,warship repair,,published,,,,S001,pp.31-32,matched
+mhi,plants,Book value,Yokohama Works (横浜製作所),2026-03-31,,2026-03-31,8194,,JPY million,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Employees,Yokohama Works (横浜製作所),2026-03-31,,2026-03-31,272,,people,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Main equipment,Nagoya Aerospace Systems Works (名古屋航空宇宙システム製作所),2026-03-31,,2026-03-31,,aircraft production,,published,,,,S001,pp.31-32,matched
+mhi,plants,Book value,Nagoya Aerospace Systems Works (名古屋航空宇宙システム製作所),2026-03-31,,2026-03-31,51456,,JPY million,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Employees,Nagoya Aerospace Systems Works (名古屋航空宇宙システム製作所),2026-03-31,,2026-03-31,4547,,people,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Main equipment,Nagoya Guidance & Propulsion Systems Works (名古屋誘導推進システム製作所),2026-03-31,,2026-03-31,,guided missile production,,published,,,,S001,pp.31-32,matched
+mhi,plants,Book value,Nagoya Guidance & Propulsion Systems Works (名古屋誘導推進システム製作所),2026-03-31,,2026-03-31,54730,,JPY million,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Employees,Nagoya Guidance & Propulsion Systems Works (名古屋誘導推進システム製作所),2026-03-31,,2026-03-31,1772,,people,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Main equipment,Hiroshima Works (広島製作所),2026-03-31,,2026-03-31,,equipment leased to a group company; shared with Energy,,published,,,,S001,pp.31-32,matched
+mhi,plants,Book value,Hiroshima Works (広島製作所),2026-03-31,,2026-03-31,18808,,JPY million,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Employees,Hiroshima Works (広島製作所),2026-03-31,,2026-03-31,370,,people,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Main equipment,Sagamihara Works (相模原製作所),2026-03-31,,2026-03-31,,equipment leased to a group company; shared with Logistics,,published,,,,S001,pp.31-32,matched
+mhi,plants,Book value,Sagamihara Works (相模原製作所),2026-03-31,,2026-03-31,19264,,JPY million,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Employees,Sagamihara Works (相模原製作所),2026-03-31,,2026-03-31,627,,people,published,,,"Whole site, not defense only.",S001,pp.31-32,matched
+mhi,plants,Segment capital spending,,FY2025,2025-04-01,2026-03-31,70957,,JPY million,published,,,"Aircraft, Defense & Space segment; main item was expanding missile facilities.",S001,p.30,matched
+mhi,plants,Planned segment capital spending,,FY2026,2026-04-01,2027-03-31,45000,,JPY million,published,,,Company plan.,S001,p.34,matched
+mhi,plants,Planned investment in defense equipment production capacity,,period not stated,,,250000,,JPY million,published,,,Company says details will follow.,S002,slide 26,matched
+mhi,plants,Production volumes by defense product,,latest,,,,,,N/A,not disclosed,,"Filing describes sites and equipment, not unit output.",S001,,not repeated
+mhi,finances,Revenue,,FY2021,2021-04-01,2022-03-31,3860283,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Revenue,,FY2022,2022-04-01,2023-03-31,4202797,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Revenue,,FY2023,2023-04-01,2024-03-31,4657147,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Revenue,,FY2024,2024-04-01,2025-03-31,4361127,,JPY million,published,,restated,FY2024 restated to exclude Mitsubishi Logisnext.,S001,p.2,matched
+mhi,finances,Revenue,,FY2025,2025-04-01,2026-03-31,4974168,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Profit before tax,,FY2021,2021-04-01,2022-03-31,173684,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Profit before tax,,FY2022,2022-04-01,2023-03-31,191126,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Profit before tax,,FY2023,2023-04-01,2024-03-31,315187,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Profit before tax,,FY2024,2024-04-01,2025-03-31,352073,,JPY million,published,,restated,FY2024 restated to exclude Mitsubishi Logisnext.,S001,p.2,matched
+mhi,finances,Profit before tax,,FY2025,2025-04-01,2026-03-31,474694,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Net profit,,FY2021,2021-04-01,2022-03-31,113541,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Net profit,,FY2022,2022-04-01,2023-03-31,130451,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Net profit,,FY2023,2023-04-01,2024-03-31,222023,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Net profit,,FY2024,2024-04-01,2025-03-31,245447,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Net profit,,FY2025,2025-04-01,2026-03-31,332129,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Total assets,,FY2021,2021-04-01,2022-03-31,5116340,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Total assets,,FY2022,2022-04-01,2023-03-31,5474812,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Total assets,,FY2023,2023-04-01,2024-03-31,6256259,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Total assets,,FY2024,2024-04-01,2025-03-31,6658924,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Total assets,,FY2025,2025-04-01,2026-03-31,8269711,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Operating cash flow,,FY2021,2021-04-01,2022-03-31,285563,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Operating cash flow,,FY2022,2022-04-01,2023-03-31,80888,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Operating cash flow,,FY2023,2023-04-01,2024-03-31,331186,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Operating cash flow,,FY2024,2024-04-01,2025-03-31,530459,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Operating cash flow,,FY2025,2025-04-01,2026-03-31,942619,,JPY million,published,,,,S001,p.2,matched
+mhi,finances,Revenue,,FY2024,2024-04-01,2025-03-31,5027176,,JPY million,published,,as first reported,Before the Logisnext restatement.,S003,p.2,matched
+mhi,defense finances,Segment orders,,FY2021,2021-04-01,2022-03-31,774200,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S004,slide 20,matched
+mhi,defense finances,Segment revenue,,FY2021,2021-04-01,2022-03-31,605200,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S004,slide 20,matched
+mhi,defense finances,Segment business profit,,FY2021,2021-04-01,2022-03-31,24000,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft. The FY2021 filing first reported 20,050.",S004,slide 20,matched
+mhi,defense finances,Segment order backlog,,FY2021,2021-04-01,2022-03-31,1087100,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S004,slide 37,matched
+mhi,defense finances,Defense & Space orders,,FY2021,2021-04-01,2022-03-31,665100,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S004,slide 20,matched
+mhi,defense finances,Defense & Space revenue,,FY2021,2021-04-01,2022-03-31,495900,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S004,slide 20,matched
+mhi,defense finances,Segment orders,,FY2022,2022-04-01,2023-03-31,703600,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S004,slide 20,matched
+mhi,defense finances,Segment revenue,,FY2022,2022-04-01,2023-03-31,619400,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S004,slide 20,matched
+mhi,defense finances,Segment business profit,,FY2022,2022-04-01,2023-03-31,39900,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S004,slide 20,matched
+mhi,defense finances,Segment order backlog,,FY2022,2022-04-01,2023-03-31,1171800,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S004,slide 37,matched
+mhi,defense finances,Defense & Space orders,,FY2022,2022-04-01,2023-03-31,557100,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S004,slide 20,matched
+mhi,defense finances,Defense & Space revenue,,FY2022,2022-04-01,2023-03-31,474900,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S004,slide 20,matched
+mhi,defense finances,Segment orders,,FY2023,2023-04-01,2024-03-31,2068700,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S005,slide 20,matched
+mhi,defense finances,Segment revenue,,FY2023,2023-04-01,2024-03-31,791500,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S005,slide 20,matched
+mhi,defense finances,Segment business profit,,FY2023,2023-04-01,2024-03-31,72600,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S005,slide 20,matched
+mhi,defense finances,Segment order backlog,,FY2023,2023-04-01,2024-03-31,2474200,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S005,slide 33,matched
+mhi,defense finances,Defense & Space orders,,FY2023,2023-04-01,2024-03-31,1878100,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S005,slide 20,matched
+mhi,defense finances,Defense & Space revenue,,FY2023,2023-04-01,2024-03-31,606400,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S005,slide 20,matched
+mhi,defense finances,Segment orders,,FY2024,2024-04-01,2025-03-31,2100100,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S006,slide 20,matched
+mhi,defense finances,Segment revenue,,FY2024,2024-04-01,2025-03-31,1030600,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S006,slide 20,matched
+mhi,defense finances,Segment business profit,,FY2024,2024-04-01,2025-03-31,99900,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S006,slide 20,matched
+mhi,defense finances,Segment order backlog,,FY2024,2024-04-01,2025-03-31,3514500,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S006,slide 32,matched
+mhi,defense finances,Defense & Space orders,,FY2024,2024-04-01,2025-03-31,1876800,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S006,slide 20,matched
+mhi,defense finances,Defense & Space revenue,,FY2024,2024-04-01,2025-03-31,827600,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S006,slide 20,matched
+mhi,defense finances,Segment orders,,FY2025,2025-04-01,2026-03-31,1929400,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S006,slide 20,matched
+mhi,defense finances,Segment revenue,,FY2025,2025-04-01,2026-03-31,1393800,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S006,slide 20,matched
+mhi,defense finances,Segment business profit,,FY2025,2025-04-01,2026-03-31,151500,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S006,slide 20,matched
+mhi,defense finances,Segment order backlog,,FY2025,2025-04-01,2026-03-31,4063200,,JPY million,published,,,"Aircraft, Defense & Space segment (航空・防衛・宇宙); includes civil aircraft.",S006,slide 32,matched
+mhi,defense finances,Defense & Space orders,,FY2025,2025-04-01,2026-03-31,1682600,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S006,slide 20,matched
+mhi,defense finances,Defense & Space revenue,,FY2025,2025-04-01,2026-03-31,1144500,,JPY million,published,,,Sub-line 防衛・宇宙; excludes civil aircraft but includes space.,S006,slide 20,matched
+mhi,defense finances,Defense & Space profit,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,Profit is given only for the segment including civil aircraft.,S006,,not repeated
+mhi,defense finances,Defense & Space profit,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,Profit is given only for the segment including civil aircraft.,S006,,not repeated
+mhi,defense finances,Defense & Space profit,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,Profit is given only for the segment including civil aircraft.,S006,,not repeated
+mhi,defense finances,Defense & Space profit,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,Profit is given only for the segment including civil aircraft.,S006,,not repeated
+mhi,defense finances,Defense & Space profit,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,Profit is given only for the segment including civil aircraft.,S006,,not repeated
+mhi,defense share,Defense & Space share of revenue,,FY2021,2021-04-01,2022-03-31,12.8,,%,calculated,,,"495,900 / 3,860,283 (JPY million). Denominator: FY2025 annual securities report p.2, dated 2026-06-24. Numerator includes space.",S004,slide 20,matched
+mhi,defense share,Defense & Space share of revenue,,FY2022,2022-04-01,2023-03-31,11.3,,%,calculated,,,"474,900 / 4,202,797 (JPY million). Denominator: FY2025 annual securities report p.2, dated 2026-06-24. Numerator includes space.",S004,slide 20,matched
+mhi,defense share,Defense & Space share of revenue,,FY2023,2023-04-01,2024-03-31,13.0,,%,calculated,,,"606,400 / 4,657,147 (JPY million). Denominator: FY2025 annual securities report p.2, dated 2026-06-24. Numerator includes space.",S005,slide 20,matched
+mhi,defense share,Defense & Space share of revenue,,FY2024,2024-04-01,2025-03-31,19.0,,%,calculated,,restated,"827,600 / 4,361,127 (JPY million). Denominator: FY2025 annual securities report p.2, dated 2026-06-24. Numerator includes space. Uses restated FY2024 revenue.",S006,slide 20,matched
+mhi,defense share,Defense & Space share of revenue,,FY2025,2025-04-01,2026-03-31,23.0,,%,calculated,,,"1,144,500 / 4,974,168 (JPY million). Denominator: FY2025 annual securities report p.2, dated 2026-06-24. Numerator includes space.",S006,slide 20,matched
+mhi,defense share,Defense & Space share of revenue,,FY2024,2024-04-01,2025-03-31,16.5,,%,calculated,,as first reported,"827,600 / 5,027,176 (JPY million). Denominator: FY2024 annual securities report p.2, dated 2025-06-27.",S006,slide 20,matched
+mhi,defense share,Sales to Ministry of Defense,,FY2021,2021-04-01,2022-03-31,391057,,JPY million,published,,,,S007,p.27,matched
+mhi,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2022-03-31,10.1,,%,published,,,,S007,p.27,matched
+mhi,defense share,Sales to Ministry of Defense,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,Omitted because the ministry was under 10% of sales that year.,S007,p.27,not repeated
+mhi,defense share,Sales to Ministry of Defense,,FY2023,2023-04-01,2024-03-31,489778,,JPY million,published,,,,S003,p.28,matched
+mhi,defense share,Ministry of Defense share of revenue,,FY2023,2023-04-01,2024-03-31,10.5,,%,published,,,,S003,p.28,matched
+mhi,defense share,Sales to Ministry of Defense,,FY2024,2024-04-01,2025-03-31,704181,,JPY million,published,,,,S001,p.25,matched
+mhi,defense share,Ministry of Defense share of revenue,,FY2024,2024-04-01,2025-03-31,14.0,,%,published,,as first reported,,S003,p.28,matched
+mhi,defense share,Ministry of Defense share of revenue,,FY2024,2024-04-01,2025-03-31,16.1,,%,published,,restated,Same yen sales; revenue base was restated.,S001,p.25,matched
+mhi,defense share,Sales to Ministry of Defense,,FY2025,2025-04-01,2026-03-31,1006022,,JPY million,published,,,,S001,p.25,matched
+mhi,defense share,Ministry of Defense share of revenue,,FY2025,2025-04-01,2026-03-31,20.2,,%,published,,,,S001,p.25,matched
+mhi,defense share,Foreign defense revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,Regional sales in MHI Report 2026 p.6 cover the whole company. The gap between Defense & Space and ministry sales is not a measure of exports.,S001,,not repeated
+mhi,defense share,Foreign defense revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,Regional sales in MHI Report 2026 p.6 cover the whole company. The gap between Defense & Space and ministry sales is not a measure of exports.,S001,,not repeated
+mhi,defense share,Foreign defense revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,Regional sales in MHI Report 2026 p.6 cover the whole company. The gap between Defense & Space and ministry sales is not a measure of exports.,S001,,not repeated
+mhi,defense share,Foreign defense revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,Regional sales in MHI Report 2026 p.6 cover the whole company. The gap between Defense & Space and ministry sales is not a measure of exports.,S001,,not repeated
+mhi,defense share,Foreign defense revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,Regional sales in MHI Report 2026 p.6 cover the whole company. The gap between Defense & Space and ministry sales is not a measure of exports.,S001,,not repeated
+mhi,defense share,SIPRI arms share of revenue,,2024,2024-01-01,2024-12-31,15,,%,published,,,Labeled third-party estimate.,S008,p.9,matched
+mhi,defense share,SIPRI arms revenue,,2024,2024-01-01,2024-12-31,5030,,USD million (constant 2024),published,,,"Not comparable with the 2025 edition, which uses 2025 dollars.",S008,p.9,matched
+mhi,defense share,SIPRI arms share of revenue,,2025,2025-01-01,2025-12-31,22,,%,published,,,Labeled third-party estimate.,S009,p.9,matched
+mhi,defense share,SIPRI arms revenue,,2025,2025-01-01,2025-12-31,7190,,USD million (constant 2025),published,,,,S009,p.9,matched
+mhi,ownership,Ownership label,,2026-03-31,,2026-03-31,,"Listed, Japan-headquartered",,published,,,,S001,p.43,matched
+mhi,ownership,"Foreign entities and individuals, share held",,2026-03-31,,2026-03-31,46.1,,%,calculated,,,46.07% entities + 0.03% individuals.,S001,p.42,matched
+synspective,products,Product line,StriX small radar (SAR) satellites and image data,FY2025,2025-01-01,2025-12-31,,About 100 kg class; finest listed resolution 0.25 m,,published,,,Company-described performance.,S015,pp.6-15,matched
+synspective,products,Product line,Analysis services,FY2025,2025-01-01,2025-12-31,,"Ship and aircraft detection, ground movement, flood damage and others",,published,,,,S015,pp.10-11,matched
+synspective,plants,Floor area,"Yamato Technology Center (ヤマトテクノロジーセンター), Kanagawa",2025-12-31,,2025-12-31,8594,,square meters (approx.),published,,,Leased; operating since September 2024.,S015,p.42,matched
+synspective,plants,Expected output,,by 2026-12,,,12,,satellites per year (maximum),published,,,"Company expectation, not achieved output.",S015,"pp.19, 42",matched
+synspective,plants,Satellites operating in orbit,,2026-08-14,,2026-08-14,7,,satellites,published,,,Units 4 to 10. Press transcript of company briefing.,S016,,matched
+synspective,plants,Planned sites,,2026-03-26,,2026-03-26,,"Partner plant in Nasu, Tochigi (Oct 2027); extra Yamato building (Dec 2028)",,published,,,Company plan.,S015,p.43,matched
+synspective,finances,Revenue,,FY2021,2021-01-01,2021-12-31,52.401,,JPY million,published,,,Parent only and unaudited; not comparable with later consolidated years.,S015,p.3,matched
+synspective,finances,Net profit,,FY2021,2021-01-01,2021-12-31,-2465.368,,JPY million,published,,,Parent only and unaudited; not comparable with later consolidated years.,S015,p.3,matched
+synspective,finances,Revenue,,FY2022,2022-01-01,2022-12-31,492.413,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Revenue,,FY2023,2023-01-01,2023-12-31,1386.283,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Revenue,,FY2024,2024-01-01,2024-12-31,2316.649,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Revenue,,FY2025,2025-01-01,2025-12-31,2376.506,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Ordinary profit,,FY2022,2022-01-01,2022-12-31,-4340.711,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Ordinary profit,,FY2023,2023-01-01,2023-12-31,-1951.232,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Ordinary profit,,FY2024,2024-01-01,2024-12-31,-3594.948,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Ordinary profit,,FY2025,2025-01-01,2025-12-31,-1074.946,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Net profit,,FY2022,2022-01-01,2022-12-31,-6272.235,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Net profit,,FY2023,2023-01-01,2023-12-31,-1520.458,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Net profit,,FY2024,2024-01-01,2024-12-31,-3592.954,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Net profit,,FY2025,2025-01-01,2025-12-31,-371.162,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Total assets,,FY2022,2022-01-01,2022-12-31,9893.17,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Total assets,,FY2023,2023-01-01,2023-12-31,11314.943,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Total assets,,FY2024,2024-01-01,2024-12-31,28195.336,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Total assets,,FY2025,2025-01-01,2025-12-31,49373.645,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Net assets,,FY2022,2022-01-01,2022-12-31,8092.159,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Net assets,,FY2023,2023-01-01,2023-12-31,7870.638,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Net assets,,FY2024,2024-01-01,2024-12-31,19872.941,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Net assets,,FY2025,2025-01-01,2025-12-31,38793.398,,JPY million,published,,,Consolidated.,S015,p.2,matched
+synspective,finances,Operating profit,,FY2024,2024-01-01,2024-12-31,-3070.206,,JPY million,published,,,Consolidated.,S015,p.34,matched
+synspective,finances,Operating profit,,FY2025,2025-01-01,2025-12-31,-4137.638,,JPY million,published,,,Consolidated.,S015,p.34,matched
+synspective,finances,Subsidy income,,FY2025,2025-01-01,2025-12-31,3764.376,,JPY million,published,,,Separate from revenue; larger than revenue in FY2025.,S015,p.34,matched
+synspective,defense finances,Defense segment revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not disclosed,,No defense segment; ministry sales are shown under defense share.,S015,,not repeated
+synspective,defense finances,Defense segment revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,No defense segment; ministry sales are shown under defense share.,S015,,not repeated
+synspective,defense finances,Defense segment revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,No defense segment; ministry sales are shown under defense share.,S015,,not repeated
+synspective,defense finances,Defense segment revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not disclosed,,No defense segment; ministry sales are shown under defense share.,S015,,not repeated
+synspective,defense finances,Defense segment revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,No defense segment; ministry sales are shown under defense share.,S015,,not repeated
+synspective,defense share,Sales to Ministry of Defense,,FY2024,2024-01-01,2024-12-31,844.342,,JPY million,published,,,,S015,p.36,matched
+synspective,defense share,Ministry of Defense share of revenue,,FY2024,2024-01-01,2024-12-31,36.4,,%,published,,,,S015,p.36,matched
+synspective,defense share,Sales to Ministry of Defense,,FY2025,2025-01-01,2025-12-31,647.627,,JPY million,published,,,,S015,p.36,matched
+synspective,defense share,Ministry of Defense share of revenue,,FY2025,2025-01-01,2025-12-31,27.3,,%,published,,,,S015,p.36,matched
+synspective,defense share,Ministry of Defense share of revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,"Only ""government agencies"" (官公庁) is given: 88.6%. That is not a defense figure.",S017,p.36,not repeated
+synspective,defense share,Ministry of Defense share of revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,"Only ""government agencies"" (官公庁) is given: 60.3%. That is not a defense figure.",S018,p.49,not repeated
+synspective,defense share,Ministry of Defense share of revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,No customer split found for this year.,S017,,not repeated
+synspective,defense share,Foreign defense revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not disclosed,,Filing says there are some overseas sales but gives no defense figure.,S015,p.25,not repeated
+synspective,defense share,Foreign defense revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,Filing says there are some overseas sales but gives no defense figure.,S015,p.25,not repeated
+synspective,defense share,Foreign defense revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,Filing says there are some overseas sales but gives no defense figure.,S015,p.25,not repeated
+synspective,defense share,Foreign defense revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not disclosed,,Filing says there are some overseas sales but gives no defense figure.,S015,p.25,not repeated
+synspective,defense share,Foreign defense revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,Filing says there are some overseas sales but gives no defense figure.,S015,p.25,not repeated
+synspective,defense finances,"Order backlog, all customers",,2026-06-30,,2026-06-30,121710,,JPY million,published,,,All customers; includes the MoD project.,S016,,matched
+synspective,ownership,Ownership label,,2025-12-31,,2025-12-31,,"Listed (TSE 290A), Japan-headquartered, no parent company",,published,,,,S023,,matched
+synspective,ownership,Foreign shareholding,,2026-03-31,,2026-03-31,,Under 10%,,published,,,Governance report gives a band. The exact table in the annual report could not be read reliably.,S023,,matched
+infostellar,products,Product line,StellarStation,2026-07-02,,2026-07-02,,Cloud platform that shares ground stations among satellite operators,,published,,,,S024,,matched
+infostellar,products,Product line,Support services,2026-07-02,,2026-07-02,,"Antenna hosting, dedicated antennas, radio licensing and frequency coordination",,published,,,,S024,,matched
+infostellar,plants,Manufacturing,,latest,,,,,,N/A,not applicable,,Service company; no manufacturing described.,S024,,not repeated
+infostellar,plants,Ground station hosting site,,undated,,,,"Taiki, Hokkaido",,published,,,Source page is undated.,S025,,matched
+infostellar,plants,Number of ground stations,,latest,,,,,,N/A,not disclosed,,"Last dated figure found was 13 antennas, in The Bridge, 2020-05-14: too old to show as current.",S024,,not repeated
+infostellar,finances,Revenue,,FY2021,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Net profit,,FY2021,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Total assets,,FY2021,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Revenue,,FY2022,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Net profit,,FY2022,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Total assets,,FY2022,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Revenue,,FY2023,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Net profit,,FY2023,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Total assets,,FY2023,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Revenue,,FY2024,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Net profit,,FY2024,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Total assets,,FY2024,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Revenue,,FY2025,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Net profit,,FY2025,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Total assets,,FY2025,,,,,,N/A,source not readable,,"Privately held. A gazette database has a page for the company, but it blocks automated reading. Figures may exist there.",S026,,not repeated
+infostellar,finances,Total funding raised,,2020-05-14,,2020-05-14,1240,,JPY million,published,,,Press figure as of 2020; not current.,S027,,matched
+infostellar,finances,Employees,,2026-07,,,21,,people,published,,,,S028,,matched
+infostellar,defense finances,Defense segment revenue,,FY2021,,,,,,N/A,not disclosed,,,S028,,not repeated
+infostellar,defense finances,Defense segment revenue,,FY2022,,,,,,N/A,not disclosed,,,S028,,not repeated
+infostellar,defense finances,Defense segment revenue,,FY2023,,,,,,N/A,not disclosed,,,S028,,not repeated
+infostellar,defense finances,Defense segment revenue,,FY2024,,,,,,N/A,not disclosed,,,S028,,not repeated
+infostellar,defense finances,Defense segment revenue,,FY2025,,,,,,N/A,not disclosed,,,S028,,not repeated
+infostellar,defense share,Ministry of Defense share of revenue,,FY2021,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Foreign defense revenue,,FY2021,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Ministry of Defense share of revenue,,FY2022,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Foreign defense revenue,,FY2022,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Ministry of Defense share of revenue,,FY2023,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Foreign defense revenue,,FY2023,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Ministry of Defense share of revenue,,FY2024,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Foreign defense revenue,,FY2024,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Ministry of Defense share of revenue,,FY2025,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed,,"No published revenue found, so no share can be calculated.",S028,,not repeated
+infostellar,ownership,Ownership label,,2026-07-01,,2026-07-01,,Acquired: wholly owned by Mitsubishi Electric (三菱電機),,published,,,No longer independent.,S028,,matched
+infostellar,ownership,Purchase price,,2026-07-01,,2026-07-01,,,,N/A,not disclosed,,,S028,,not repeated
+infostellar,ownership,Shareholders before the sale,,before 2026-07-01,,2026-07-01,,,,N/A,not disclosed,,,S028,,not repeated

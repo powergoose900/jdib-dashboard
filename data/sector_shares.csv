@@ -1,0 +1,24 @@
+company_id,measure,period_label,period_start,period_end,air_pct,land_pct,sea_pct,space_pct,unassigned_pct,approximate,status,na_reason,company_groups,footnote,source_id
+mhi,defense revenue,FY2022,2022-04-01,2023-03-31,,,30,,70,yes,published,,Aircraft and missiles (航空機・飛昇体) about 50; ships and special machinery (艦艇・特殊機械) about 30; special vehicles (特殊車両) and space (宇宙) together about 20,"Spoken rounding by the company, slide 2, for Defense & Space revenue of JPY 474.9bn. Aircraft and missiles are one group, and missiles are launched from land, sea and air, so air is N/A. Vehicles and space are one group, so both are N/A.",S031
+mhi,defense revenue,FY2021,2021-04-01,2022-03-31,,,,,,no,N/A,not disclosed,Defense & Space (防衛・宇宙) only,Results documents give one combined figure with no product split.,S004
+mhi,defense revenue,FY2023,2023-04-01,2024-03-31,,,,,,no,N/A,not disclosed,Defense & Space (防衛・宇宙) only,Results documents give one combined figure with no product split.,S032
+mhi,defense revenue,FY2024,2024-04-01,2025-03-31,,,,,,no,N/A,not disclosed,Defense & Space (防衛・宇宙) only,Results documents give one combined figure with no product split.,S006
+mhi,defense revenue,FY2025,2025-04-01,2026-03-31,,,,,,no,N/A,not disclosed,Defense & Space (防衛・宇宙) only,Results documents give one combined figure with no product split.,S006
+mhi,total revenue,FY2025,2025-04-01,2026-03-31,,,,,,no,N/A,not disclosed,"Energy 41.3%; Plant & Infrastructure 16.4%; Logistics, Thermal & Drive Systems 12.6%; Aircraft, Defense & Space 28.0%","Own segment shares are calculated: external segment revenue / 4,974,168 (JPY million). The rest is other and corporate. Within the last segment, Defense & Space was JPY 1,144.5bn and civil aircraft JPY 249.2bn. Segments do not match the four sectors.",S033
+synspective,defense revenue,FY2024,2024-01-01,2024-12-31,0,0,0,100,0,no,classified,,"Satellite data business (衛星データ事業), the only segment","The company reports one satellite data segment (p.7), so all its sales are placed under space. The share describes the product, not what customers use the images for.",S015
+synspective,defense revenue,FY2025,2025-01-01,2025-12-31,0,0,0,100,0,no,classified,,"Satellite data business (衛星データ事業), the only segment","The company reports one satellite data segment (p.7), so all its sales are placed under space. The share describes the product, not what customers use the images for.",S015
+synspective,total revenue,FY2024,2024-01-01,2024-12-31,0,0,0,100,0,no,classified,,"Satellite data business (衛星データ事業), the only segment","The company reports one satellite data segment (p.7), so all its sales are placed under space. The share describes the product, not what customers use the images for.",S015
+synspective,total revenue,FY2025,2025-01-01,2025-12-31,0,0,0,100,0,no,classified,,"Satellite data business (衛星データ事業), the only segment","The company reports one satellite data segment (p.7), so all its sales are placed under space. The share describes the product, not what customers use the images for.",S015
+synspective,defense revenue,FY2021,2021-01-01,2021-12-31,,,,,,no,N/A,not disclosed,Government agencies (官公庁) total only,"No defense revenue is published for this year, so no split is shown.",S017
+synspective,defense revenue,FY2022,2022-01-01,2022-12-31,,,,,,no,N/A,not disclosed,Government agencies (官公庁) total only,"No defense revenue is published for this year, so no split is shown.",S017
+synspective,defense revenue,FY2023,2023-01-01,2023-12-31,,,,,,no,N/A,not disclosed,Government agencies (官公庁) total only,"No defense revenue is published for this year, so no split is shown.",S017
+infostellar,defense revenue,FY2021,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,defense revenue,FY2022,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,defense revenue,FY2023,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,defense revenue,FY2024,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,defense revenue,FY2025,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,total revenue,FY2021,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,total revenue,FY2022,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,total revenue,FY2023,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,total revenue,FY2024,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028
+infostellar,total revenue,FY2025,,,,,,,,no,N/A,not found,Not published,No revenue found.,S028

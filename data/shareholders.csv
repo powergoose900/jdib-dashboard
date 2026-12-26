@@ -1,0 +1,22 @@
+company_id,rank,holder,percent,as_of,status,footnote,source_id,location,second_check
+mhi,1,Master Trust Bank of Japan (trust account),15.69,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,2,Custody Bank of Japan (trust account),5.23,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,3,"Bank of New York Mellon (DR holders, via Mizuho)",3.4,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,4,State Street Bank and Trust 505001,3.19,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,5,"Bank of New York Mellon (DR holders, via MUFG)",1.68,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,6,Government of Norway,1.53,2026-03-31,published,,S001,p.43,matched
+mhi,7,Meiji Yasuda Life Insurance,1.44,2026-03-31,published,,S001,p.43,matched
+mhi,8,JP Morgan Chase Bank 385781,1.38,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,9,BNYM AS AGT/CLTS 10 PERCENT,1.17,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,10,MHI employee shareholding association (三菱重工持株会),1.02,2026-03-31,published,,S001,p.43,matched
+synspective,1,Hulic (ヒューリック),12.17,2025-12-31,published,,S015,p.65,matched
+synspective,2,Mitsubishi Electric (三菱電機),9.5,2025-12-31,published,Also its counterparty on the MoD project.,S015,p.65,matched
+synspective,3,Motoyuki Arai (新井 元行),6.85,2025-12-31,published,,S015,p.65,matched
+synspective,4,Space Ace Start No.1 fund,6.54,2025-12-31,published,,S015,p.65,matched
+synspective,5,Custody Bank of Japan (trust account),6.28,2025-12-31,published,,S015,p.65,matched
+synspective,6,Shimizu Corporation (清水建設),5.27,2025-12-31,published,,S015,p.65,matched
+synspective,7,SP Ace Start No.1 fund,4.91,2025-12-31,published,,S015,p.65,matched
+synspective,8,白坂 成功,3.42,2025-12-31,published,,S015,p.65,matched
+synspective,9,Master Trust Bank of Japan (trust account),2.84,2025-12-31,published,,S015,p.65,matched
+synspective,10,Japan Growth Capital Investment Corporation,2.37,2025-12-31,published,,S015,p.65,matched
+infostellar,1,Mitsubishi Electric (三菱電機),100,2026-07-01,published,,S028,,matched

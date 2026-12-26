@@ -1,0 +1,24 @@
+company_id,name_en,name_ja,role,as_of,status,na_reason,footnote,source_id,location,second_check
+mhi,Seiji Izumisawa,泉澤 清次,Chairman,2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Eisaku Ito,伊藤 栄作,President and CEO,2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Masayuki Suematsu,末松 正之,"Director, CSO",2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Hiroshi Nishio,西尾 浩,"Director, CFO",2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Ken Kobayashi,小林 健,Outside Director,2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Nobuyuki Hirano,平野 信行,Outside Director,2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Mitsuhiro Furusawa,古澤 満宏,Outside Director,2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Hisato Kozawa,小澤 壽人,"Director, full-time Audit and Supervisory Committee member",2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Katsunori Tanaka,田中 克則,"Director, full-time Audit and Supervisory Committee member",2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Hiroo Unoura,鵜浦 博夫,"Outside Director, Audit and Supervisory Committee",2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Noriko Morikawa,森川 典子,"Outside Director, Audit and Supervisory Committee",2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+mhi,Masako Ii,井伊 雅子,"Outside Director, Audit and Supervisory Committee",2026-07-01,published,,English name taken from the governance report dated 2026-06-26.,S014,pp.42-43,matched
+synspective,Motoyuki Arai,新井 元行,Founder and CEO; Representative Director,2026-03-26,published,,,S015,p.73,matched
+synspective,Atsushi Shito,志藤 篤,"Director, CFO",2026-12-26,published,,,S022,,matched
+synspective,Yu Akiyama,秋山 郁,"Director, Chief Strategic Program Officer",2026-12-26,published,,The annual report dated 2026-03-26 lists Toshihiro Obata as director and proposes Akiyama as his replacement at the 2026-03-27 shareholder meeting. The governance report dated 2026-03-31 still lists Obata.,S022,,matched
+synspective,Kan Ebisawa,海老澤 観,Outside Director,2026-03-26,published,,,S015,p.73,matched
+synspective,"Yuko Atsumi, legal name Yuko Kikuchi",渥美 優子 / 菊地 優子,Outside Director,2026-03-26,published,,Listed under a former surname in one filing and a legal surname in the other. Needs one person ID.,S015,p.73,matched
+synspective,Ryo Enomoto,榎本 亮,Outside Director,2026-03-26,published,,,S015,p.73,matched
+synspective,Miho Hattori,服部 実穂,Full-time outside auditor,2026-03-26,published,,,S015,p.74,matched
+synspective,Ryugo Yoshimura,吉村 龍吾,Outside auditor,2026-03-26,published,,,S015,p.74,matched
+synspective,Takao Toda,戸田 隆夫,Outside auditor,2026-03-26,published,,,S015,p.74,matched
+infostellar,Naomi Kurahara,倉原 直美,Representative Director and CEO,2026-07-02,published,,The government company database gBizINFO names the representative director as Naomi Ichinose. No source explaining the difference was found.,S028,,matched
+infostellar,Other directors and auditors,,N/A,,N/A,not found,"Crunchbase lists others but is undated and names two CEOs, so it was not used.",S028,,not repeated
