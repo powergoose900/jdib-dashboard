@@ -41,16 +41,17 @@ export function barChart(series, label, { width = 520, digits } = {}) {
 
 // Whole-number columns with names below: solid for value, outlined for extra. Selecting a column calls its open().
 export function countChart(rows, label) {
-  const W = Math.max(520, rows.length * 88), H = 236, base = 186, max = Math.max(...rows.map(r => r.value + (r.extra ?? 0))) || 1, step = W / rows.length;
+  const W = Math.max(520, rows.length * 88), H = 236, base = 186, max = Math.max(...rows.map(r => r.value + (r.dev ?? 0) + (r.extra ?? 0))) || 1, step = W / rows.length;
   const el = svg(W, H, label);
   el.append(s('line', { x1: 0, x2: W, y1: base, y2: base, stroke: 'var(--edge)' }));
   rows.forEach((r, i) => {
-    const x = step * (i + .5), t = base - r.value / max * 152, e = t - (r.extra ?? 0) / max * 152, names = wrap(r.name, Math.max(9, Math.floor(step / 7.2)), 4), bw = Math.min(34, step - 12);
-    el.append(mark(r, `${r.name}: ${r.value} active${r.extra ? `, ${r.extra} with status not stated` : ''}`,
+    const x = step * (i + .5), t = base - r.value / max * 152, d = t - (r.dev ?? 0) / max * 152, e = d - (r.extra ?? 0) / max * 152, names = wrap(r.name, Math.max(9, Math.floor(step / 7.2)), 4), bw = Math.min(34, step - 12);
+    el.append(mark(r, `${r.name}: ${r.value} active${r.dev ? `, ${r.dev} in development` : ''}${r.extra ? `, ${r.extra} with status not stated` : ''}`,
       s('rect', { x: x - step / 2, y: 0, width: step, height: H, fill: 'transparent' }),
       r.value ? s('path', { d: `M${x - bw / 2} ${base}V${t + 4}q0 -4 4 -4H${x + bw / 2 - 4}q4 0 4 4V${base}z`, fill: 'var(--gold)' }) : '',
-      r.extra ? s('rect', { x: x - bw / 2 + .75, y: e + .75, width: bw - 1.5, height: Math.max(1, t - e - 3), rx: 3, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5 }) : '',
-      s('text', { x, y: e - 7, 'text-anchor': 'middle' }, r.extra ? `${r.value} + ${r.extra}` : String(r.value)),
+      r.dev ? s('rect', { x: x - bw / 2, y: d, width: bw, height: Math.max(1, t - d - 2), rx: 3, fill: 'var(--ink)' }) : '',
+      r.extra ? s('rect', { x: x - bw / 2 + .75, y: e + .75, width: bw - 1.5, height: Math.max(1, d - e - 3), rx: 3, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5 }) : '',
+      s('text', { x, y: e - 7, 'text-anchor': 'middle' }, String(r.value + (r.dev ?? 0) + (r.extra ?? 0))),
       s('text', { y: base + 18, 'text-anchor': 'middle', class: 'q', style: 'font-size:12px' }, ...names.map((l, k) => s('tspan', { x, dy: k ? 14 : 0 }, l)))));
   });
   el.style.maxWidth = `${W * 1.15}px`;

@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, rankBars, shareBars, siteMap, treemap } from './charts.js';
 
-const VERSION = '0.3.1';
+const VERSION = '0.4';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -19,6 +19,7 @@ const FIELDS = {
   'Sector split': { file: 'sector_shares', test: () => true },
   'Contracts': { file: 'contracts', test: r => r.status !== 'N/A' || r.kind === 'award' },
   'Systems and services': { file: 'platforms', test: () => true },
+  'Defense subsidiaries': { file: 'subsidiaries', test: () => true },
   'Facilities': { file: 'facilities', test: () => true },
   'Plants and capabilities': { file: 'facts', test: r => r.topic === 'plants' },
   'Executives and board': { file: 'people', test: () => true },
@@ -124,7 +125,8 @@ const pick = (id, measure) => extra.year ? at(id, measure, extra.year) : latest(
 const rowsFor = (id, field) => db[FIELDS[field].file].filter(r => r.company_id === id && FIELDS[field].test(r));
 const link = c => h('a', { href: `#company-${c.company_id}`, class: 'co' }, c.name_en);
 
-const active = id => db.platforms.filter(p => p.company_id === id && p.lifecycle === 'Active');
+const inState = (id, state) => db.platforms.filter(p => p.company_id === id && p.lifecycle === state).length;
+const subsOf = id => db.subsidiaries.filter(x => x.company_id === id && x.status !== 'N/A');
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const newest = (id, m) => latest(id, m) ?? factsOf(id, m).at(-1);
 const labelled = (name, el) => h('label', {}, name, el);
@@ -150,7 +152,7 @@ function companyPicker(draw) {
   const name = () => { head.textContent = !core.companies.length ? 'All companies' : core.companies.length === 1 ? db.company[core.companies[0]].name_en : `${core.companies.length} companies`; };
   const on = c => core.companies.includes(c.company_id);
   const rows = q => {
-    const hit = db.companies.filter(c => `${c.name_en} ${c.name_ja}`.toLowerCase().includes(q.toLowerCase())).sort((a, b) => on(b) - on(a) || a.name_en.localeCompare(b.name_en));
+    const hit = db.companies.filter(c => `${c.name_en} ${c.name_ja} ${subsOf(c.company_id).map(x => `${x.name_en} ${x.name_ja}`).join(' ')}`.toLowerCase().includes(q.toLowerCase())).sort((a, b) => on(b) - on(a) || a.name_en.localeCompare(b.name_en));
     list.replaceChildren(...hit.slice(0, 60).map(c => {
       const box = h('input', { type: 'checkbox', onchange: e => { core.companies = e.target.checked ? [...core.companies, c.company_id] : core.companies.filter(i => i !== c.company_id); name(); draw(); } });
       box.checked = on(c);
@@ -209,15 +211,15 @@ function sizes(list) {
 function tally(rows, key) {
   const n = {};
   for (const p of rows) {
-    if (p.lifecycle !== 'Active' && p.lifecycle !== 'Status not stated') continue;
-    n[p[key]] ??= { value: 0, extra: 0 };
-    n[p[key]][p.lifecycle === 'Active' ? 'value' : 'extra'] += 1;
+    if (p.lifecycle === 'Ended') continue;
+    n[p[key]] ??= { value: 0, dev: 0, extra: 0 };
+    n[p[key]][{ Active: 'value', 'In development': 'dev' }[p.lifecycle] ?? 'extra'] += 1;
   }
-  return Object.entries(n).sort((a, b) => b[1].value - a[1].value || b[1].extra - a[1].extra);
+  return Object.entries(n).sort((a, b) => b[1].value - a[1].value || b[1].dev - a[1].dev || b[1].extra - a[1].extra);
 }
-const countKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'sq' }), 'Active'), h('span', {}, h('i', { class: 'sq open' }), 'Listed by the company, status not stated'));
+const countKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'sq' }), 'Active'), h('span', {}, h('i', { class: 'sq b' }), 'In development'), h('span', {}, h('i', { class: 'sq open' }), 'Listed by the company, status not stated'));
 const byCategory = (rows, open) => h('div', {}, countKey(), expand(tally(rows, 'category'), 12, some => countChart(some.map(([name, n]) => ({ name, ...n, open: () => open(name) })), 'Systems and services by platform type')));
-const COUNTED = 'Each distinct system or service counts once. Numbers of units built are not shown. Active means a source says it is in use, in production, ordered, or a service it now runs.';
+const COUNTED = 'Each distinct system or service counts once. Numbers of units built are not shown. Active means a source says it is in use, in production, ordered, or a service it now runs. In development includes demonstrations and research contracts.';
 const siteKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'dot' }), 'Established'), h('span', {}, h('i', { class: 'dot new' }), 'Startup or newcomer'), h('span', {}, h('i', { class: 'dot plan' }), 'Planned'));
 function siteRows(rows) { return rows.map(f => ({ ...f, company: db.company[f.company_id].name_en, group: db.company[f.company_id].group })); }
 function openSites(list) {
@@ -258,11 +260,11 @@ function overview() {
     const shares = newestFor(list, MOD), known = shares.filter(x => x.known).sort((a, b) => b.value - a.value), news = issueEvents(issue).filter(e => ids.has(e.company_id));
     out.replaceChildren(
       h('div', { class: 'tiles', role: 'status' }, tile(count('Established'), 'established company', 'established companies'), tile(count('Startup'), 'startup or newcomer', 'startups and newcomers'),
-        tile(systems.filter(p => p.lifecycle === 'Active').length, 'active system or service', 'active systems and services'), tile(db.facilities.filter(f => ids.has(f.company_id) && f.site_status === 'Operating').length, 'operating site mapped', 'operating sites mapped')),
+        tile(systems.filter(p => p.lifecycle === 'Active').length, 'active system or service', 'active systems and services'), tile(systems.filter(p => p.lifecycle === 'In development').length, 'system in development', 'systems in development'), tile(db.facilities.filter(f => ids.has(f.company_id) && f.site_status === 'Operating').length, 'operating site mapped', 'operating sites mapped')),
       sizes(list),
       h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, 'What they make: systems by platform type'), h('a', { href: '#platforms' }, 'See every system')),
         h('p', { class: 'soft small' }, `${COUNTED} Select a column to see the systems.`),
-        tally(systems, 'category').length ? byCategory(systems, name => { core.category = name; location.hash = 'platforms'; }) : h('p', {}, 'No active or listed systems match these filters.')),
+        tally(systems, 'category').length ? byCategory(systems, name => { core.category = name; location.hash = 'platforms'; }) : h('p', {}, 'No systems match these filters.')),
       h('div', { class: 'three' },
         ratio(list, MARGIN, 'Is it profitable?', v => `${fmt(v)}%`, 'Net profit as % of revenue, latest year. Below zero is a loss.'),
         ratio(list, BACKLOG, 'How much work is already ordered?', v => `${fmt(v)} times`, 'Order backlog divided by one year of revenue. A small company with one large contract gets a very high number.'),
@@ -286,9 +288,9 @@ function platforms() {
   const rowsNow = () => systemsOf(picked()).filter(p => (!sys.lifecycle || p.lifecycle === sys.lifecycle) && (!sys.kind || p.kind === sys.kind)
     && (!sys.q || `${p.name_en} ${p.name_ja} ${p.system_type} ${p.customer} ${p.subsidiary} ${db.company[p.company_id].name_en}`.toLowerCase().includes(sys.q.toLowerCase())));
   const draw = () => {
-    const rows = rowsNow(), per = tally(rows, 'company_id'), nothing = () => h('p', {}, 'No active or listed systems match these filters.');
+    const rows = rowsNow(), per = tally(rows, 'company_id'), nothing = () => h('p', {}, 'No systems match these filters.');
     out.replaceChildren(
-      h('p', { class: 'soft', role: 'status' }, `${plural(rows.length, 'system or service', 'systems and services')}, ${rows.filter(p => p.lifecycle === 'Active').length} active`),
+      h('p', { class: 'soft', role: 'status' }, `${plural(rows.length, 'system or service', 'systems and services')}, ${rows.filter(p => p.lifecycle === 'Active').length} active, ${rows.filter(p => p.lifecycle === 'In development').length} in development`),
       h('div', { class: 'panel' }, h('h2', {}, 'Systems by platform type'), h('p', { class: 'soft small' }, `${COUNTED} Select a column to filter by it, and again to clear.`),
         tally(rows, 'category').length ? byCategory(rows, name => { core.category = core.category === name ? '' : name; route(); }) : nothing()),
       h('div', { class: 'panel' }, h('h2', {}, `Systems by company: ${core.category ? core.category.toLowerCase() : 'all platform types'}`),
@@ -304,9 +306,9 @@ function platforms() {
     out,
   ];
 }
-function systemTable(rows, named = true) {
+function systemTable(rows, named = true, sub = false) {
   const sorted = rows.slice().sort((a, b) => a.category.localeCompare(b.category) || STATUS.indexOf(a.lifecycle) - STATUS.indexOf(b.lifecycle) || a.name_en.localeCompare(b.name_en));
-  return table([{ t: 'Platform type', s: p => p.category, f: p => p.category }, { t: 'System or service', s: p => p.name_en, f: p => [val(p.name_en, p.name_en, p), p.name_ja && p.name_ja !== p.name_en ? h('span', { class: 'ja', lang: 'ja' }, p.name_ja) : null] }, { t: 'Description', f: p => p.system_type },
+  return table([{ t: 'Platform type', s: p => p.category, f: p => p.category }, { t: 'System or service', s: p => p.name_en, f: p => [val(p.name_en, p.name_en, p), p.name_ja && p.name_ja !== p.name_en ? h('span', { class: 'ja', lang: 'ja' }, p.name_ja) : null, sub && p.subsidiary ? h('span', { class: 'ja' }, `By ${p.subsidiary}`) : null] }, { t: 'Description', f: p => p.system_type },
     ...(named ? [{ t: 'Company', s: p => db.company[p.company_id].name_en, f: p => [link(db.company[p.company_id]), p.subsidiary ? h('span', { class: 'ja' }, `By ${p.subsidiary}`) : null] }] : []),
     { t: 'Sector', s: p => p.domain, f: p => cap(p.domain) }, { t: 'Customer or user', s: p => p.customer, f: p => p.customer || h('span', { class: 'soft small' }, 'Not stated') }, { t: 'Status', s: p => p.lifecycle, f: p => [p.lifecycle, h('span', { class: 'ja' }, p.lifecycle_basis)] }], sorted);
 }
@@ -314,7 +316,7 @@ function systemTable(rows, named = true) {
 // ---- Companies ----
 function matches(c) {
   const f = extra;
-  return inCore(c) && (!f.q || `${c.name_en} ${c.name_ja} ${c.makes}`.toLowerCase().includes(f.q.toLowerCase()))
+  return inCore(c) && (!f.q || `${c.name_en} ${c.name_ja} ${c.makes} ${subsOf(c.company_id).map(x => `${x.name_en} ${x.name_ja}`).join(' ')}`.toLowerCase().includes(f.q.toLowerCase()))
     && ['company_type', 'ownership_category'].every(k => !f[k] || c[k] === f[k])
     && (!f.has || rowsFor(c.company_id, f.has).some(r => (r.status ?? '') !== 'N/A' && (!f.year || !r.period_label || r.period_label === f.year)));
 }
@@ -328,12 +330,13 @@ function companies() {
     const rows = rowsNow();
     out.replaceChildren(h('p', { class: 'soft', role: 'status' }, `${rows.length} of ${db.companies.length} companies. Select a heading to sort.`),
       rows.length ? h('div', { class: 'panel' }, table([
-        { t: 'Company', s: c => c.name_en, f: c => [link(c), h('span', { class: 'ja', lang: 'ja' }, c.name_ja)] },
+        { t: 'Company', s: c => c.name_en, f: c => [link(c), h('span', { class: 'ja', lang: 'ja' }, c.name_ja), subsOf(c.company_id).length ? h('span', { class: 'ja' }, `Includes ${subsOf(c.company_id).map(x => x.name_en).join(', ')}`) : null] },
         { t: 'Category', s: c => c.group, f: c => c.group },
         { t: 'Type', s: c => c.company_type, f: c => c.company_type },
         { t: 'Ownership', s: c => c.ownership_category, f: c => h('button', { class: 'val', onclick: () => show(`${c.name_en}: ownership`, { ...label(c), footnote: c.ownership_note }) }, c.ownership_category) },
         { t: 'Makes', f: c => c.makes },
-        { t: 'Active systems, count', n: 1, s: c => active(c.company_id).length, f: c => h('button', { class: 'link', onclick: () => { only({ companies: [c.company_id] }); location.hash = 'platforms'; } }, String(active(c.company_id).length)) },
+        ...[['Active', 'Active systems, count'], ['In development', 'Systems in development, count'], ['Status not stated', 'Listed by the company, status not stated, count']].map(([k, t]) => ({ t, n: 1, s: c => inState(c.company_id, k),
+          f: c => { const n = inState(c.company_id, k); return n ? h('button', { class: 'link', 'aria-label': `${c.name_en}: ${n}, ${k.toLowerCase()}`, onclick: () => { only({ companies: [c.company_id] }); sys.lifecycle = k; location.hash = 'platforms'; } }, String(n)) : '0'; } })),
         { t: 'Revenue, ¥\u00a0billion', n: 1, s: c => figure(c, 'Revenue'), f: c => cell(c, 'Revenue', bn) },
         { t: 'Ministry of Defense share, % of revenue', n: 1, s: c => figure(c, MOD), f: c => cell(c, MOD, r => `${fmt(r.value_num)}%`) },
         { t: 'Why it is included', f: why },
@@ -342,7 +345,7 @@ function companies() {
   const search = h('input', { id: 'f-q', type: 'search', placeholder: 'English or 日本語', oninput: e => { extra.q = e.target.value; draw(); } });
   search.value = extra.q;
   const exportRows = () => rowsNow().map(c => {
-    const o = { ...c, active_systems_count: active(c.company_id).length };
+    const o = { ...c, active_systems_count: inState(c.company_id, 'Active'), in_development_systems_count: inState(c.company_id, 'In development'), status_not_stated_systems_count: inState(c.company_id, 'Status not stated'), defense_subsidiaries: subsOf(c.company_id).map(x => x.name_en).join('; ') };
     for (const [k, m] of [['revenue_jpy_million', 'Revenue'], ['ministry_of_defense_share_pct', MOD]]) {
       const r = pick(c.company_id, m), s = r && db.source[r.source_id];
       Object.assign(o, { [k]: r && has(r) ? r.value_num : 'N/A', [`${k}_period`]: r?.period_label ?? '', [`${k}_na_reason`]: r?.na_reason ?? '', [`${k}_footnote`]: r?.footnote ?? '', [`${k}_source`]: s?.url ?? '', [`${k}_source_date`]: s?.published ?? '' });
@@ -393,16 +396,17 @@ function company(id) {
     add('sector', 'Defense revenue by sector', 'sectors', of('sector_shares'), h('p', { class: 'soft small' }, 'Each figure is % of the company’s defense revenue.'),
       table([{ t: 'Year', f: r => r.period_label }, ...['air', 'land', 'sea', 'space', 'unassigned'].map(k => ({ t: `${cap(k)}, %`, n: 1, f: r => r[`${k}_pct`] === '' ? val('', name(`${k} share`), { ...r, status: 'N/A', na_reason: r.na_reason || 'not disclosed' }) : val(`${r.approximate === 'yes' ? 'about ' : ''}${r[`${k}_pct`]}%`, name(`${k} share`), r) })), { t: 'Company’s own groups', f: r => r.company_groups }],
         of('sector_shares').filter(r => r.measure === 'defense revenue').sort((a, b) => a.period_label < b.period_label ? 1 : -1))),
+    add('subsidiaries', 'Defense subsidiaries', 'subsidiaries', of('subsidiaries'), subsidiaries(id, name)),
     add('systems', 'Systems and services', 'systems', of('platforms'),
       h('p', { class: 'soft small' }, COUNTED), tally(of('platforms'), 'category').length ? byCategory(of('platforms'), name => { only({ companies: [id], category: name }); location.hash = 'platforms'; }) : null,
-      systemTable(of('platforms'), false)),
+      systemTable(of('platforms'), false, true)),
     add('sites', 'Facilities', 'facilities', of('facilities'), h('p', { class: 'soft small' }, 'Pins mark the city or town, not the exact address.'), h('div', { class: 'grid', style: 'margin-bottom:0' }, siteMap(japan, siteRows(of('facilities')), openSites), of('facilities').length ? siteTable(of('facilities'), false) : h('p', {}, 'No named site in Japan found in the sources read so far.'))),
     add('plants', 'Plants and capabilities', 'plants', facts('plants'), plants(facts('plants'), name, show1)),
     add('contracts', 'Contracts', 'contracts', of('contracts'), h('p', { class: 'soft small' }, 'Values are in billions of Japanese yen. Contract awards are not revenue. Rows that repeat another award are marked and left out of totals.'),
-      table([{ t: 'Date or year', f: r => r.award_date || r.period_label }, { t: 'Contract', f: r => [r.title, r.contract_count ? h('span', { class: 'ja' }, `${r.contract_count} contracts`) : null, r.status !== 'N/A' && r.counts_toward_total === 'no' ? h('span', { class: 'ja' }, 'Not counted in totals') : null] }, { t: 'Customer', f: r => r.customer }, { t: 'Role', f: r => cap(r.role) },
+      table([{ t: 'Date or year', f: r => r.award_date || r.period_label }, { t: 'Contract', f: r => [r.title, r.subsidiary ? h('span', { class: 'ja' }, `By ${r.subsidiary}`) : null, r.contract_count ? h('span', { class: 'ja' }, `${r.contract_count} contracts`) : null, r.status !== 'N/A' && r.counts_toward_total === 'no' ? h('span', { class: 'ja' }, 'Not counted in totals') : null] }, { t: 'Customer', f: r => r.customer }, { t: 'Role', f: r => cap(r.role) },
         { t: 'Value, ¥ billion', n: 1, f: r => [val(bnText(r.value_jpy_million / 1000), name(r.title), r), r.tax_basis !== 'not stated' ? h('span', { class: 'ja' }, r.tax_basis) : null] }],
         of('contracts').sort((a, b) => (a.award_date || a.period_end) < (b.award_date || b.period_end) ? 1 : -1))),
-    add('people', 'Executives and board', 'people', of('people'), table([{ t: 'Name', f: r => [r.name_en || h('span', { lang: 'ja' }, r.name_ja), r.name_en && r.name_ja && r.name_ja !== r.name_en ? h('span', { class: 'ja', lang: 'ja' }, r.name_ja) : null] }, { t: 'Role', f: r => val(r.role, name(r.name_en || r.name_ja), r) }, { t: 'As of', f: r => r.as_of || '' }], of('people'))),
+    add('people', 'Executives and board', 'people', of('people'), table([{ t: 'Name', f: r => [r.subsidiary ? h('span', { class: 'ja' }, r.subsidiary) : null, r.name_en || h('span', { lang: 'ja' }, r.name_ja), r.name_en && r.name_ja && r.name_ja !== r.name_en ? h('span', { class: 'ja', lang: 'ja' }, r.name_ja) : null] }, { t: 'Role', f: r => val(r.role, name(r.name_en || r.name_ja), r) }, { t: 'As of', f: r => r.as_of || '' }], of('people'))),
     add('owners', 'Largest shareholders', 'shareholders', of('shareholders'), h('p', { class: 'small' }, c.ownership_note), of('shareholders').length ? table([{ t: 'Shareholder', f: r => r.holder }, { t: 'Share, % of shares', n: 1, f: r => val(`${fmt(r.percent, 2)}%`, name(r.holder), r) }, { t: 'As of', f: r => r.as_of }], of('shareholders')) : null),
     add('timeline', 'Timeline', 'timeline', of('events').filter(e => e.decision === 'include'), of('events').some(e => e.decision === 'include') ? of('events').filter(e => e.decision === 'include').sort((a, b) => a.event_date < b.event_date ? 1 : -1).map(e => eventRow(e, false)) : h('p', {}, 'No defense items found in the months covered so far.')),
   ];
@@ -420,6 +424,19 @@ function company(id) {
     glance(id, c, money, any, name, facts('plants')),
     ...body,
   ];
+}
+// Subsidiaries named by a source as doing defense or government security work. Their figures are already inside the parent's.
+function subsidiaries(id, name) {
+  const list = subsOf(id), gap = db.subsidiaries.find(x => x.company_id === id && x.status === 'N/A');
+  if (!list.length) return h('p', {}, gap ? [val('', name('defense subsidiaries'), gap), ` ${gap.footnote}`] : blank());
+  const n = (f, x) => db[f].filter(r => r.company_id === id && r.subsidiary === x.name_en && (f !== 'events' || r.decision === 'include')).length;
+  const linked = x => [['platforms', 'system', 's-systems'], ['contracts', 'contract', 's-contracts'], ['events', 'news item', 's-timeline'], ['facilities', 'site', 's-sites'], ['people', 'executive', 's-people']].map(([f, w, to]) => [n(f, x), w, to]).filter(([k]) => k)
+    .map(([k, w, to]) => h('span', { class: 'ja' }, h('button', { class: 'link', onclick: () => document.getElementById(to).scrollIntoView() }, plural(k, w))));
+  const num = (x, k, f) => x[k] ? val(f(+x[k]), `${x.name_en}: ${k === 'employees' ? 'employees' : 'revenue'}`, { ...x, period_label: k === 'employees' ? x.as_of : x.revenue_period }) : h('span', { class: 'soft small' }, 'Not found');
+  return h('div', {}, h('p', { class: 'soft small' }, 'Subsidiaries that a source ties to defense or government security. Their revenue and employees are already part of the parent company’s figures, so nothing here is added to totals.'),
+    table([{ t: 'Subsidiary', s: x => x.name_en, f: x => [val(x.name_en, x.name_en, x), x.name_ja ? h('span', { class: 'ja', lang: 'ja' }, x.name_ja) : null, db.company[x.linked_company_id] ? h('span', { class: 'ja' }, 'Has its own page: ', link(db.company[x.linked_company_id])) : null] },
+      { t: 'Owned, % of shares', n: 1, f: x => x.owned_pct ? `${fmt(x.owned_pct, 0)}%` : h('span', { class: 'soft small' }, 'Not found') }, { t: 'What it does', f: x => x.role }, { t: 'Where', f: x => x.place }, { t: 'Established', f: x => x.established || h('span', { class: 'soft small' }, 'Not found') },
+      { t: 'Employees, people', n: 1, f: x => num(x, 'employees', v => v.toLocaleString('en-US')) }, { t: 'Revenue, ¥\u00a0billion', n: 1, f: x => [num(x, 'revenue_jpy_million', v => bnText(v / 1000)), x.revenue_period ? h('span', { class: 'ja' }, x.revenue_period) : null] }, { t: 'On this page', f: x => { const l = linked(x); return l.length ? l : h('span', { class: 'soft small' }, 'Nothing yet'); } }], list));
 }
 // Three quick reads on finances and capacity, using whichever figures the company publishes.
 function glance(id, c, money, any, name, plantRows) {
@@ -503,9 +520,26 @@ function report(m) {
   ];
 }
 
+// ---- Essential documents ----
+const DOC_GROUPS = [['strategy', 'National security strategy and plans', 'What Japan intends to buy and build, and how much it plans to spend.'], ['industry', 'Defense industry', 'Rules and plans aimed at the companies that make equipment.'], ['export', 'Exports and foreign investment', 'What may be sold abroad, who approves it, and who may invest in defense companies.'], ['secrecy', 'Secrets and economic security', 'Clearances, protected information and supply chains.']];
+function documents() {
+  const link2 = (url, text, lang) => url ? h('a', { href: url, target: '_blank', rel: 'noopener', class: 'doc', 'aria-label': `${text} (${lang})` }, lang) : null;
+  return [
+    h('div', { class: 'head' }, h('h1', {}, 'Essential documents'), csvBtn('jdib-documents', db.documents)),
+    h('p', {}, 'Policy documents and laws that shape Japan’s defense industrial base. This page is a reference list, not legal advice. Select a title to see its source and dates.'),
+    ...DOC_GROUPS.map(([k, title, about]) => {
+      const rows = db.documents.filter(d => d.topic === k);
+      return rows.length ? h('section', { class: 'panel' }, h('h2', {}, title), h('p', { class: 'soft small' }, about), table([
+        { t: 'Document', s: d => d.name_en, f: d => [val(d.name_en, d.name_en, d), h('span', { class: 'ja', lang: 'ja' }, d.name_ja), h('span', { class: 'docs' }, link2(d.url_ja, d.name_en, 'Read in Japanese'), link2(d.url_en, d.name_en, 'Read in English')), d.en_note ? h('span', { class: 'ja' }, d.en_note) : null] },
+        { t: 'Why it matters', f: d => d.about }, { t: 'Type', s: d => d.kind, f: d => d.kind }, { t: 'Issued by', s: d => d.issuer, f: d => d.issuer }, { t: 'Issued', s: d => d.first_date, f: d => d.first_date },
+        { t: 'Latest change', s: d => d.latest_date, f: d => [d.latest_date, d.latest_note ? h('span', { class: 'ja' }, d.latest_note) : null, d.latest_date || d.latest_note ? null : h('span', { class: 'soft small' }, 'None found')] }], rows)) : null;
+    }),
+  ];
+}
+
 // ---- Data and sources ----
 function data() {
-  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', sector_shares: 'air, land, sea and space', contracts: 'awards and yearly totals', people: 'executives and board', shareholders: 'largest holders', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
+  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'awards and yearly totals', people: 'executives and board', shareholders: 'largest holders', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
   return [
     h('h1', {}, 'Data and sources'),
     coverage(),
@@ -516,6 +550,7 @@ function data() {
         ['System count', 'distinct systems and services, not units built. Different versions named separately by the company count separately.'],
         ['Sector of a system', 'where it is used from. A missile fired from an aircraft counts as air. Cyber covers software, networks and computing.'],
         ['Established or startup', 'established companies come from the top of the ATLA central procurement ranking. Startups and newcomers are chosen by the strength of their defense contracts.'],
+        ['Defense subsidiary', 'a subsidiary that a source ties to defense or government security work. Its figures are already inside the parent’s and are never added again.'],
         ['Headquarters', 'the country where the parent company is based.'],
         ['Order backlog multiple', 'order backlog divided by one year of revenue. Calculated here.'],
         ['Map positions', 'the center of the city or town, from Geospatial Information Authority of Japan borders.'],
@@ -543,10 +578,10 @@ function coverage() {
       { t: 'Missing for', f: r => r.no.length ? r.no.slice(0, 5).map(c => `${c.name_en} (${why(c, r.f)})`).join('; ') + (r.no.length > 5 ? `; and ${r.no.length - 5} more` : '') : h('span', { class: 'soft' }, 'None') }], rows));
 }
 
-// ---- Routing: #overview, #companies, #platforms, #company-<id>, #reports, #report-<yyyy-mm>, #data ----
+// ---- Routing: #overview, #companies, #platforms, #company-<id>, #reports, #report-<yyyy-mm>, #documents, #data ----
 function route() {
   const hash = decodeURIComponent(location.hash.slice(1)) || 'overview';
-  const [view, nav] = hash.startsWith('company-') ? [() => company(hash.slice(8)), 'companies'] : hash.startsWith('report-') ? [() => report(hash.slice(7)), 'reports'] : [{ overview, companies, platforms, reports, data }[hash] ?? overview, hash];
+  const [view, nav] = hash.startsWith('company-') ? [() => company(hash.slice(8)), 'companies'] : hash.startsWith('report-') ? [() => report(hash.slice(7)), 'reports'] : [{ overview, companies, platforms, reports, documents, data }[hash] ?? overview, hash];
   main.replaceChildren(...view().flat().filter(Boolean));
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === `#${nav}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }

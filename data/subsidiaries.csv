@@ -1,0 +1,22 @@
+company_id,name_en,name_ja,linked_company_id,owned_pct,role,place,established,employees,revenue_jpy_million,revenue_period,capital_jpy_million,as_of,status,na_reason,footnote,source_id,location,second_check
+mhi,MHI Maritime Systems,三菱重工マリタイムシステムズ,,100,"Naval and Coast Guard ships, underwater vehicles, repair","Tamano, Okayama",2021-10-01,419,,,500,,published,,Ownership is from the parent’s annual report for FY2025.,S172,,not repeated
+mhi,Mitsubishi Shipbuilding,三菱造船,,100,Patrol ships and other government and commercial ships,"Minato, Tokyo",2018-01-01,,,,3000,,published,,,S173,,not repeated
+melco,Mitsubishi Electric Defense & Space Technologies,三菱電機ディフェンス＆スペーステクノロジーズ,,100,"Radar, electronic and optical equipment, communications equipment","Shinagawa, Tokyo",1972-07-01,1150,,,600,,published,,Ownership is from the parent’s annual report for FY2025.,S174,,not repeated
+melco,Infostellar,インフォステラ,infostellar,100,Shared satellite ground stations,"Shinjuku, Tokyo",,,,,,,published,,Wholly owned since 2026-07-01.,S024,,not repeated
+khi,Nippi,日本飛行機,,100,"Aircraft repair, target systems, aircraft and rocket parts","Yokohama and Yamato, Kanagawa",1949-05-02,1289,,,6048,,published,,Ownership is from the parent’s annual report for FY2025. The profile’s job listings name the Ministry of Defense and the Self-Defense Forces.,S175,,not repeated
+nec,NEC Aerospace Systems,日本電気航空宇宙システム,,,"Software for defense command and control, radar data and satellites","Fuchu, Tokyo",1981-10,859,,,100,,published,,The share owned was not found.,S177,,not repeated
+fujitsu,Fujitsu Defense & National Security,富士通ディフェンス＆ナショナルセキュリティ,,100,"Systems, software and hardware for the Ministry of Defense and Self-Defense Forces","Chiyoda, Tokyo",2023-08-01,790,68800,FY2025,100,,published,,Consolidated employees and revenue. Formed by merging three Fujitsu defense companies.,S119,,not repeated
+qps,QPS Institute,QPS研究所,,100,Builds and runs the radar satellites,Fukuoka,,,,,3975,,published,,"The listed parent, QPS Holdings, was set up on 2025-12-01 and this is its only consolidated subsidiary.",S122,,not repeated
+axelspace,Axelspace Defense & Intelligence,アクセルスペースディフェンス＆インテリジェンス,,100,Satellite image work for security customers,"Chuo, Tokyo",2026-03,,,,30,,published,,English name follows the Japanese; an official spelling was not confirmed.,S125,,not repeated
+astroscale,Astroscale Japan,アストロスケール,,100,Holds the Japanese Defense Ministry contracts,"Sumida, Tokyo",,,,,10,,published,,,S127,,not repeated
+astroscale,Astroscale Ltd (UK),,,100,Holds the UK Ministry of Defence contract; builds the Orpheus satellites,"Oxfordshire, UK",,,,,,,published,,,S127,,not repeated
+astroscale,Astroscale U.S.,,,100,Refueling satellite for the U.S. Space Force,"Colorado, U.S.",,,,,,,published,,,S127,,not repeated
+terradrone,Terra Defense Europe,,,,"Sales, upkeep and logistics of defense drones in Europe","Tallinn, Estonia",,,,,,,published,,Announced as set up on 2026-06-15. The share owned is not stated.,S178,,not repeated
+terradrone,Amazing Drones,,,50,Develops the Terra A1 interceptor,"Kharkiv, Ukraine",,,,,,,published,,Shares are held through Terra Defense Europe. Announced 2026-06-15.,S179,,not repeated
+terradrone,WinnyLab,,,50,Develops the Terra A2 interceptor,Ukraine,,,,,,,published,,Shares are held through Terra Defense Europe. Announced 2026-06-15.,S180,,not repeated
+sakana,Sakana Defense,Sakana Defense株式会社,,,AI for defense and intelligence,Not stated,2026-11-27,,,,,,published,,"The parent signed its two defense contracts before this company existed, so they are listed under the parent. The share owned is not stated.",S148,,not repeated
+synspective,,,,,,,,,,,,,N/A,not found,The annual report lists four subsidiaries. None is described as doing defense work.,S015,,not repeated
+infostellar,,,,,,,,,,,,,N/A,not found,No subsidiary was found in the sources read.,S024,,not repeated
+oceanic,,,,,,,,,,,,,N/A,not found,No subsidiary was found in the sources read.,S139,,not repeated
+waqua,,,,,,,,,,,,,N/A,not found,No subsidiary was found in the sources read.,S141,,not repeated
+pfn,,,,,,,,,,,,,N/A,not found,No defense subsidiary was found in the sources read.,S145,,not repeated

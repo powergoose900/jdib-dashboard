@@ -20,6 +20,7 @@ VALUES = {  # columns that hold the row's value
     "shareholders": ["percent"],
     "platforms": ["name_en"],
     "facilities": ["site"],
+    "subsidiaries": ["name_en"],
 }
 
 
@@ -110,6 +111,21 @@ def check():
         if (r["company_id"], r["name_en"]) in names:
             errors.append(f"{where}: repeats {r['name_en']!r}, which would count it twice")
         names.add((r["company_id"], r["name_en"]))
+
+    owned = {(r["company_id"], r["name_en"]) for r in read("subsidiaries")}
+    for name in ("platforms", "facilities", "contracts", "people", "events"):
+        for i, r in enumerate(read(name), start=2):
+            if r["subsidiary"] and (r["company_id"], r["subsidiary"]) not in owned:
+                errors.append(f"{name} line {i}: subsidiary {r['subsidiary']!r} is not in subsidiaries.csv")
+
+    for i, r in enumerate(read("documents"), start=2):
+        where = f"documents line {i}"
+        if r["source_id"] not in ids:
+            errors.append(f"{where}: no source")
+        if not all(r[c] for c in ("name_en", "name_ja", "kind", "issuer", "about")) or not DATE.fullmatch(r["first_date"]):
+            errors.append(f"{where}: needs names, a type, an issuer, a first date and a reason it matters")
+        if not r["url_ja"].startswith("https://") or (r["url_en"] and not r["url_en"].startswith("https://")):
+            errors.append(f"{where}: links must start with https://")
 
     for r in read("issues"):
         if not r["summary"]:

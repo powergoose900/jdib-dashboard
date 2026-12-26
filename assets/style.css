@@ -58,3 +58,4 @@ svg .on{fill:#10301d}svg .halo{paint-order:stroke;stroke:var(--bg)}
 .sort{background:none;border:0;padding:0;font:inherit;text-align:inherit}.sort span{color:var(--edge)}th[aria-sort] .sort span{color:var(--gold)}
 .more{padding:10px 0;font-size:14px}summary{cursor:pointer}.absent{font-size:14px;margin-top:8px}svg .ken{fill:var(--soft);opacity:.75}
 li .val{vertical-align:top}
+.docs{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px}.docs a{padding:4px 0}
