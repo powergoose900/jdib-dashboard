@@ -10,7 +10,7 @@ synspective,Yamato Technology Center,ヤマトテクノロジーセンター,,Ya
 synspective,Nasu partner plant,,,Nasu,Satellite production at a partner’s plant,Planned,37.043,140.093,"center of the municipality, not the exact site",S056,published,,Planned for October 2027.,S015,p.43,Tochigi,栃木県
 infostellar,Taiki hosting site,,,Taiki,Antenna hosting,Operating,42.512,143.168,"center of the municipality, not the exact site",S056,published,,,S025,,Hokkaido,北海道
 melco,Kamakura Works,鎌倉製作所,,Kamakura,Electronic equipment production,Operating,35.330,139.538,"center of the municipality, not the exact site",S056,published,,,S092,p.48,Kanagawa,神奈川県
-melco,Itami Works,伊丹製作所,,Amagasaki,Land shared with the electronic communication systems works,Operating,34.735,135.411,"center of the municipality, not the exact site",S056,published,,,S092,p.48,Hyogo,兵庫県
+melco,Itami Works,伊丹製作所,,Amagasaki,Railway electrical equipment and power transmission equipment production,Operating,34.735,135.411,"center of the municipality, not the exact site",S056,published,,,S092,p.48,Hyogo,兵庫県
 khi,Gifu Works,岐阜工場,,Kakamigahara,Aircraft production,Operating,35.403,136.878,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Gifu,岐阜県
 khi,Nagoya Works 1,名古屋第一工場,,Yatomi,Aircraft production,Operating,35.082,136.761,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Aichi,愛知県
 khi,Nagoya Works 2,名古屋第二工場,,Tobishima,Aircraft production,Operating,35.067,136.806,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Aichi,愛知県
@@ -18,23 +18,23 @@ khi,Akashi Works,明石工場,,Akashi,Aircraft engines and robots,Operating,34.6
 khi,Seishin Works,西神工場,,Kobe,Aircraft engines,Operating,34.746,135.130,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Hyogo,兵庫県
 khi,Kobe Works,神戸工場,,Kobe,Ships and marine equipment,Operating,34.746,135.130,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Hyogo,兵庫県
 khi,Sakaide Works,坂出工場,,Sakaide,Ships,Operating,34.321,133.894,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Kagawa,香川県
-nec,Tamagawa,玉川事業場,,Kawasaki,Large multi-use site,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S110,p.43,Kanagawa,神奈川県
-nec,Fuchu,府中事業場,,Fuchu,Base for aerospace and national security production,Operating,35.670,139.483,"center of the municipality, not the exact site",S056,published,,,S110,p.43,Tokyo,東京都
-nec,Sagamihara,相模原事業場,,Sagamihara,Company site,Operating,35.564,139.239,"center of the municipality, not the exact site",S056,published,,,S110,p.43,Kanagawa,神奈川県
-nec,Abiko,我孫子事業場,,Abiko,Company site,Operating,35.869,140.065,"center of the municipality, not the exact site",S056,published,,,S110,p.43,Chiba,千葉県
-fujitsu,Nasu plant,那須工場,,Otawara,ICT system manufacturing,Operating,36.861,140.119,"center of the municipality, not the exact site",S056,published,,,S114,p.69,Tochigi,栃木県
-fujitsu,Oyama plant,小山工場,,Oyama,Company site,Operating,36.308,139.802,"center of the municipality, not the exact site",S056,published,,,S114,p.69,Tochigi,栃木県
-fujitsu,Technology Park,,,Kawasaki,Main research and development site,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S114,p.69,Kanagawa,神奈川県
-fujitsu,Numazu plant,沼津工場,,Numazu,Company site,Operating,35.077,138.831,"center of the municipality, not the exact site",S056,published,,,S114,p.69,Shizuoka,静岡県
-fujitsu,Fujitsu Defense & National Security head office,,Fujitsu Defense & National Security,Chiyoda,Defense subsidiary head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S116,,Tokyo,東京都
-qps,Head office,,,Fukuoka,Head office,Operating,33.566,130.358,"center of the municipality, not the exact site",S056,published,,,S119,,Fukuoka,福岡県
-axelspace,Head office,,,Chuo,Head office,Operating,35.671,139.777,"center of the municipality, not the exact site",S056,published,,,S122,,Tokyo,東京都
-astroscale,Head office and development site,,,Sumida,"Head office, research and development",Operating,35.712,139.816,"center of the municipality, not the exact site",S056,published,,,S124,p.69,Tokyo,東京都
-astroscale,Totsuka ground station,,,Yokohama,Ground station,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S124,p.69,Kanagawa,神奈川県
-terradrone,Head office,,,Shibuya,Head office,Operating,35.668,139.696,"center of the municipality, not the exact site",S056,published,,,S128,,Tokyo,東京都
-oceanic,Head office,,,Kamakura,Head office,Operating,35.330,139.538,"center of the municipality, not the exact site",S056,published,,,S136,,Kanagawa,神奈川県
-waqua,Head office,,,Uruma,Head office,Operating,26.376,127.848,"center of the municipality, not the exact site",S056,published,,,S138,,Okinawa,沖縄県
-waqua,Tokyo office,,,Chiyoda,Office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S138,,Tokyo,東京都
-waqua,Technical center,,,Kawasaki,Technical center,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S138,,Kanagawa,神奈川県
-sakana,Head office,,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S140,,Tokyo,東京都
-pfn,Head office,,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S142,,Tokyo,東京都
+nec,Tamagawa,玉川事業場,,Kawasaki,Large multi-use site,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S113,p.43,Kanagawa,神奈川県
+nec,Fuchu,府中事業場,,Fuchu,Base for aerospace and national security production,Operating,35.670,139.483,"center of the municipality, not the exact site",S056,published,,,S113,p.43,Tokyo,東京都
+nec,Sagamihara,相模原事業場,,Sagamihara,Company site,Operating,35.564,139.239,"center of the municipality, not the exact site",S056,published,,,S113,p.43,Kanagawa,神奈川県
+nec,Abiko,我孫子事業場,,Abiko,Company site,Operating,35.869,140.065,"center of the municipality, not the exact site",S056,published,,,S113,p.43,Chiba,千葉県
+fujitsu,Nasu plant,那須工場,,Otawara,ICT system manufacturing,Operating,36.861,140.119,"center of the municipality, not the exact site",S056,published,,,S117,p.69,Tochigi,栃木県
+fujitsu,Oyama plant,小山工場,,Oyama,Company site,Operating,36.308,139.802,"center of the municipality, not the exact site",S056,published,,,S117,p.69,Tochigi,栃木県
+fujitsu,Technology Park,,,Kawasaki,Main research and development site,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S117,p.69,Kanagawa,神奈川県
+fujitsu,Numazu plant,沼津工場,,Numazu,Company site,Operating,35.077,138.831,"center of the municipality, not the exact site",S056,published,,,S117,p.69,Shizuoka,静岡県
+fujitsu,Fujitsu Defense & National Security head office,,Fujitsu Defense & National Security,Chiyoda,Defense subsidiary head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S119,,Tokyo,東京都
+qps,Head office,,,Fukuoka,Head office,Operating,33.566,130.358,"center of the municipality, not the exact site",S056,published,,,S122,,Fukuoka,福岡県
+axelspace,Head office,,,Chuo,Head office,Operating,35.671,139.777,"center of the municipality, not the exact site",S056,published,,,S125,,Tokyo,東京都
+astroscale,Head office and development site,,,Sumida,"Head office, research and development",Operating,35.712,139.816,"center of the municipality, not the exact site",S056,published,,,S127,p.69,Tokyo,東京都
+astroscale,Totsuka ground station,,,Yokohama,Ground station,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S127,p.69,Kanagawa,神奈川県
+terradrone,Head office,,,Shibuya,Head office,Operating,35.668,139.696,"center of the municipality, not the exact site",S056,published,,,S131,,Tokyo,東京都
+oceanic,Head office,,,Kamakura,Head office,Operating,35.330,139.538,"center of the municipality, not the exact site",S056,published,,,S139,,Kanagawa,神奈川県
+waqua,Head office,,,Uruma,Head office,Operating,26.376,127.848,"center of the municipality, not the exact site",S056,published,,,S141,,Okinawa,沖縄県
+waqua,Tokyo office,,,Chiyoda,Office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S141,,Tokyo,東京都
+waqua,Technical center,,,Kawasaki,Technical center,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S141,,Kanagawa,神奈川県
+sakana,Head office,,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S143,,Tokyo,東京都
+pfn,Head office,,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S145,,Tokyo,東京都
