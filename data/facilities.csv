@@ -1,0 +1,11 @@
+company_id,site,site_ja,subsidiary,municipality,activity,site_status,lat,lon,position_basis,position_source_id,status,na_reason,footnote,source_id,location
+mhi,Nagasaki Shipyard,長崎造船所,,Nagasaki,Boiler production and other; shared with Energy and Plant,Operating,32.784,129.827,"center of the municipality, not the exact site",S056,published,,,S001,pp.31-32
+mhi,Kobe Shipyard,神戸造船所,,Kobe,Nuclear equipment and other; shared with Energy,Operating,34.746,135.130,"center of the municipality, not the exact site",S056,published,,,S001,pp.31-32
+mhi,Yokohama Works,横浜製作所,,Yokohama,Warship repair,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S001,pp.31-32
+mhi,Nagoya Aerospace Systems Works,名古屋航空宇宙システム製作所,,Nagoya,Aircraft production,Operating,35.144,136.924,"center of the municipality, not the exact site",S056,published,,,S001,pp.31-32
+mhi,Nagoya Guidance & Propulsion Systems Works,名古屋誘導推進システム製作所,,Komaki,Guided missile production,Operating,35.299,136.950,"center of the municipality, not the exact site",S056,published,,,S001,pp.31-32
+mhi,Hiroshima Works,広島製作所,,Hiroshima,Equipment leased to a group company; shared with Energy,Operating,34.479,132.451,"center of the municipality, not the exact site",S056,published,,,S001,pp.31-32
+mhi,Sagamihara Works,相模原製作所,,Sagamihara,Equipment leased to a group company; shared with Logistics,Operating,35.564,139.239,"center of the municipality, not the exact site",S056,published,,,S001,pp.31-32
+synspective,Yamato Technology Center,ヤマトテクノロジーセンター,,Yamato,Satellite production,Operating,35.474,139.456,"center of the municipality, not the exact site",S056,published,,Leased. An extra building is planned for December 2028.,S015,p.42
+synspective,Nasu partner plant,,,Nasu,Satellite production at a partner’s plant,Planned,37.043,140.093,"center of the municipality, not the exact site",S056,published,,Planned for October 2027.,S015,p.43
+infostellar,Taiki hosting site,,,Taiki,Antenna hosting,Operating,42.512,143.168,"center of the municipality, not the exact site",S056,published,,,S025,

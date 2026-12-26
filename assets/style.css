@@ -1,4 +1,4 @@
-:root{--bg:#00592d;--panel:#004a25;--ink:#f4efe0;--soft:#cfdccb;--gold:#d0bd19;--orange:#ffb852;--line:#2f7a52;--edge:#6fa287;color-scheme:dark}
+:root{--bg:#00592d;--panel:#004a25;--ink:#f4efe0;--soft:#cfdccb;--gold:#d0bd19;--orange:#ffb852;--line:#2f7a52;--edge:#6fa287;--land:#0b6a3a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
 a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
@@ -36,4 +36,17 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12p
 .co{font-weight:600}.ja{display:block;font-size:14px;color:var(--soft);font-weight:400}
 footer{border-top:1px solid var(--line);margin-top:36px;padding-block:16px 40px;font-size:14px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}h1{font-size:24px}}
-.d{white-space:nowrap}.wide svg{min-width:760px}
+.d{white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.three .panel{margin:0}
+.split{display:grid;grid-template-columns:7fr 3fr;gap:16px;align-items:end}.split h3{margin-top:4px}
+h3{font-size:16px;margin:12px 0 6px}
+svg .on{fill:#10301d}svg .halo{paint-order:stroke;stroke:var(--bg)}
+.note{border-left:3px solid var(--orange);padding-left:12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chips button{background:none;border:1px dashed var(--orange);border-radius:6px;padding:6px 12px}
+.map .btn{margin-top:8px}.key .dot{width:12px;height:12px;border:2px solid var(--gold);border-radius:50%;background:var(--gold)}.key .dot.new{background:var(--ink);border-color:var(--ink)}.key .dot.plan{background:none}
+.key .sq{width:12px;height:12px;border:0;background:var(--gold);border-radius:2px}.key .sq.b{background:var(--ink)}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);min-width:120px;margin-bottom:4px}.meter i{display:block;height:100%;border-radius:4px;background:var(--gold)}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;text-align:left}
+@media(max-width:860px){.three,.split{grid-template-columns:minmax(0,1fr)}}
+.tall{max-height:600px;overflow-y:auto}
+.map svg{overflow:hidden;border-radius:6px}.key .sq.open{background:none;border:1.5px solid var(--ink)}

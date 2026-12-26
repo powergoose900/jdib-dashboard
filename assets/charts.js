@@ -18,21 +18,137 @@ function mark(p, text, ...kids) {
 }
 const svg = (w, ht, label) => s('svg', { viewBox: `0 0 ${w} ${ht}`, role: 'group', 'aria-label': label });
 
-export function barChart(points, label) {
-  const W = 520, H = 230, base = 196, max = Math.max(...points.map(p => p.value ?? 0)) || 1, step = W / points.length;
+// Columns for one or two series. Negative values hang below the baseline.
+export function barChart(series, label, { width = 520, digits } = {}) {
+  if (!series[0].points) series = [{ points: series, color: 'var(--gold)' }];
+  const all = series.flatMap(q => q.points.map(p => p.value ?? 0)), max = Math.max(0, ...all), min = Math.min(0, ...all), span = max - min || 1;
+  const n = series[0].points.length, W = width, H = 236, top = 22, base = top + max / span * 172, step = W / n, bw = Math.min(28, step / series.length - 8);
+  const txt = v => digits === undefined ? bn(v) : fmt(v, digits);
   const el = svg(W, H, label);
   el.append(s('line', { x1: 0, x2: W, y1: base, y2: base, stroke: 'var(--edge)' }));
-  points.forEach((p, i) => {
-    const x = step * (i + .5);
-    el.append(s('text', { x, y: H - 12, 'text-anchor': 'middle', class: 'q' }, p.x));
+  series[0].points.forEach((p, i) => el.append(s('text', { x: step * (i + .5), y: H - 6, 'text-anchor': 'middle', class: 'q' }, p.x)));
+  series.forEach((q, k) => q.points.forEach((p, i) => {
+    const slot = series.length > 1 ? Math.min(bw + 20, step / 2) : bw, x = step * (i + .5) + (k - (series.length - 1) / 2) * slot;
     if (p.value === null) { el.append(mark(p, `${p.x}: N/A`, s('text', { x, y: base - 8, 'text-anchor': 'middle', class: 'o' }, 'N/A'))); return; }
-    const top = base - Math.max(2, p.value / max * 160), r = Math.min(4, base - top);
-    el.append(mark(p, `${p.x}: ${bn(p.value)}`,
-      s('rect', { x: x - step / 2, y: 0, width: step, height: base, fill: 'transparent' }),
-      s('path', { d: `M${x - 14} ${base}V${top + r}q0 ${-r} ${r} ${-r}H${x + 14 - r}q${r} 0 ${r} ${r}V${base}z`, fill: 'var(--gold)' }),
-      s('text', { x, y: top - 8, 'text-anchor': 'middle' }, bn(p.value))));
+    const len = Math.max(2, Math.abs(p.value) / span * 172), down = p.value < 0 ? -1 : 1, r = Math.min(4, len), end = base - down * len;
+    el.append(mark(p, `${q.name ? `${q.name}, ` : ''}${p.x}: ${txt(p.value)}`,
+      s('rect', { x: x - slot / 2, y: 0, width: slot, height: H - 24, fill: 'transparent' }),
+      s('path', { d: `M${x - bw / 2} ${base}V${end + down * r}q0 ${-down * r} ${r} ${-down * r}H${x + bw / 2 - r}q${r} 0 ${r} ${down * r}V${base}z`, fill: q.color }),
+      s('text', { x, y: down > 0 ? end - 6 : end + 15, 'text-anchor': 'middle', ...(series.length > 1 ? { style: 'font-size:11.5px' } : {}) }, txt(p.value))));
+  }));
+  return el;
+}
+
+// Whole-number columns with names below: solid for value, outlined for extra. Selecting a column calls its open().
+export function countChart(rows, label) {
+  const W = Math.max(520, rows.length * 88), H = 236, base = 186, max = Math.max(...rows.map(r => r.value + (r.extra ?? 0))) || 1, step = W / rows.length;
+  const el = svg(W, H, label);
+  el.append(s('line', { x1: 0, x2: W, y1: base, y2: base, stroke: 'var(--edge)' }));
+  rows.forEach((r, i) => {
+    const x = step * (i + .5), t = base - r.value / max * 152, e = t - (r.extra ?? 0) / max * 152, names = wrap(r.name, Math.max(9, Math.floor(step / 7.2)), 4), bw = Math.min(34, step - 12);
+    el.append(mark(r, `${r.name}: ${r.value} active${r.extra ? `, ${r.extra} with status not stated` : ''}`,
+      s('rect', { x: x - step / 2, y: 0, width: step, height: H, fill: 'transparent' }),
+      r.value ? s('path', { d: `M${x - bw / 2} ${base}V${t + 4}q0 -4 4 -4H${x + bw / 2 - 4}q4 0 4 4V${base}z`, fill: 'var(--gold)', opacity: r.dim ? .45 : 1 }) : '',
+      r.extra ? s('rect', { x: x - bw / 2 + .75, y: e + .75, width: bw - 1.5, height: Math.max(1, t - e - 3), rx: 3, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, opacity: r.dim ? .45 : 1 }) : '',
+      s('text', { x, y: e - 7, 'text-anchor': 'middle' }, r.extra ? `${r.value} + ${r.extra}` : String(r.value)),
+      s('text', { y: base + 18, 'text-anchor': 'middle', class: 'q', style: 'font-size:12px' }, ...names.map((l, k) => s('tspan', { x, dy: k ? 14 : 0 }, l)))));
+  });
+  el.style.maxWidth = `${W * 1.15}px`;
+  return rows.length > 5 ? wide(el, W * .85) : el;
+}
+function wrap(text, width, lines) {
+  const out = [''];
+  for (const w of text.split(' ')) {
+    if (out.at(-1) && (out.at(-1) + ' ' + w).length > width) out.push(w); else out[out.length - 1] = `${out.at(-1)} ${w}`.trim();
+  }
+  return out.length > lines ? [...out.slice(0, lines - 1), `${out[lines - 1]}…`] : out;
+}
+
+// Boxes sized by value (squarified). Values must be positive.
+export function treemap(items, label, W, H, text) {
+  const el = svg(W, H, label), total = items.reduce((a, b) => a + b.value, 0);
+  let todo = items.map(p => ({ p, a: p.value / total * W * H })).sort((a, b) => b.a - a.a), x = 0, y = 0, w = W, ht = H;
+  const worst = (row, side) => { const sum = row.reduce((a, b) => a + b.a, 0); return Math.max(...row.map(r => Math.max(side * side * r.a / (sum * sum), sum * sum / (side * side * r.a)))); };
+  while (todo.length) {
+    const side = Math.min(w, ht), row = [todo[0]];
+    let i = 1;
+    while (i < todo.length && worst([...row, todo[i]], side) <= worst(row, side)) row.push(todo[i++]);
+    const sum = row.reduce((a, b) => a + b.a, 0), thick = sum / side;
+    let at = 0;
+    for (const r of row) {
+      const len = r.a / thick, box = w >= ht ? [x, y + at, thick, len] : [x + at, y, len, thick];
+      at += len;
+      const [bx, by, bw, bh] = box, room = Math.floor((bw - 20) / 8), names = room > 5 && bh > 44 ? wrap(r.p.name, room, Math.max(1, Math.floor((bh - 30) / 18))) : [];
+      el.append(mark(r.p, `${r.p.name}: ${text(r.p)}`,
+        s('rect', { x: bx + 1, y: by + 1, width: Math.max(1, bw - 2), height: Math.max(1, bh - 2), rx: 3, fill: 'var(--gold)' }),
+        ...names.map((l, k) => s('text', { x: bx + 11, y: by + 24 + k * 18, class: 'on', style: 'font-size:15px;font-weight:600' }, l)),
+        names.length ? s('text', { x: bx + 11, y: by + 24 + names.length * 18, class: 'on' }, text(r.p).length <= room + 2 ? text(r.p) : '') : ''));
+    }
+    if (w >= ht) { x += thick; w -= thick; } else { y += thick; ht -= thick; }
+    todo = todo.slice(row.length);
+  }
+  return el;
+}
+
+// Horizontal bars around zero, one per company.
+export function rankBars(rows, label, text) {
+  const W = 340, row = 48, el = svg(W, rows.length * row + 4, label), v = rows.map(r => r.value ?? 0), max = Math.max(0, ...v), min = Math.min(0, ...v), span = max - min || 1;
+  const room = W - 150, zero = 40 * (min < 0) + -min / span * room;
+  rows.forEach((r, i) => {
+    const y = i * row, w = Math.abs(r.value ?? 0) / span * room, neg = r.value < 0;
+    el.append(s('text', { x: 0, y: y + 14 }, r.name), mark(r, `${r.name}: ${r.value === null ? 'N/A' : text(r)}`,
+      s('rect', { x: 0, y: y + 18, width: W, height: 24, fill: 'transparent' }),
+      ...(r.value === null ? [s('text', { x: 0, y: y + 34, class: 'o' }, r.none ?? 'N/A')] : [
+        s('rect', { x: neg ? zero - w : zero, y: y + 21, width: Math.max(2, w), height: 16, rx: 3, fill: neg ? 'var(--ink)' : 'var(--gold)' }),
+        s('text', { x: zero + (neg ? 8 : w + 8), y: y + 34 }, text(r))])));
   });
   return el;
+}
+
+// Map of Japan. Positions use the same projection as assets/japan.json (Lambert azimuthal equal area).
+const HOME = [0, 0, 660, 640];
+function place(lon, lat) {
+  const r = Math.PI / 180, p0 = 35.7 * r, l = (lon - 138.5) * r, p = lat * r;
+  const k = 1700 * Math.sqrt(2 / (1 + Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l)));
+  return [433.1686 + k * Math.cos(p) * Math.sin(l), 311.3589 - k * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l))];
+}
+export function siteMap(shape, sites, openGroup) {
+  const box = document.createElement('div'), el = svg(660, 640, 'Map of Japan with company sites'), back = document.createElement('button');
+  box.className = 'map';
+  back.className = 'btn quiet'; back.textContent = 'Show all Japan'; back.hidden = true;
+  back.addEventListener('click', () => draw(HOME));
+  const at = sites.map(q => { const [x, y] = place(+q.lon, +q.lat); return { ...q, x, y }; });
+  function draw(view) {
+    const z = view[2] / 660 * (innerWidth < 860 ? 1.7 : 1), groups = [];
+    for (const q of at) {
+      const g = groups.find(c => Math.hypot(c[0].x - q.x, c[0].y - q.y) < 22 * z);
+      if (g) g.push(q); else groups.push([q]);
+    }
+    el.setAttribute('viewBox', view.join(' '));
+    el.replaceChildren(
+      s('path', { d: shape.outline, fill: 'var(--land)', stroke: 'var(--edge)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', 'fill-rule': 'evenodd' }),
+      s('path', { d: shape.borders, fill: 'none', stroke: 'var(--line)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }));
+    const taken = groups.map(g => [g.reduce((a, q) => a + q.x, 0) / g.length - 11 * z, g.reduce((a, q) => a + q.y, 0) / g.length - 11 * z, 22 * z, 22 * z]);
+    for (const g of groups) {
+      const x = g.reduce((a, q) => a + q.x, 0) / g.length, y = g.reduce((a, q) => a + q.y, 0) / g.length, many = g.length > 1;
+      const xs = g.map(q => q.x), ys = g.map(q => q.y), size = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+      const cities = [...new Set(g.map(q => q.municipality))], color = g.some(q => q.group === 'Established') ? 'var(--gold)' : 'var(--ink)', planned = g.every(q => q.site_status === 'Planned');
+      const open = many && size > .5 ? () => { const w = Math.max(size * 3, 24); draw([x - w / 2, y - w / 2 * 640 / 660, w, w * 640 / 660]); } : () => openGroup(g);
+      const text = many ? `${g.length} sites: ${cities.join(', ')}` : `${g[0].company}, ${g[0].site}, ${g[0].municipality}`;
+      // Put the name right, left, above or below the pin, or leave it out if none of those is free.
+      const name = cities.length > 1 ? `${cities[0]} area` : cities[0], tw = name.length * 8.6 * z, th = 17 * z;
+      const spot = [[x + 15 * z, y - 9 * z], [x - 15 * z - tw, y - 9 * z], [x - tw / 2, y - 31 * z], [x - tw / 2, y + 13 * z]].find(([a, b]) => taken.every(t => a + tw < t[0] || a > t[0] + t[2] || b + th < t[1] || b > t[1] + t[3]));
+      if (spot) taken.push([...spot, tw, th]);
+      el.append(mark({ open }, text, s('circle', { cx: x, cy: y, r: 16 * z, fill: 'transparent' }),
+        s('circle', { cx: x, cy: y, r: (many ? 11 : 7) * z, fill: planned ? 'var(--panel)' : color, stroke: planned ? color : 'var(--panel)', 'stroke-width': 2 * z }),
+        many ? s('text', { x, y: y + 5 * z, 'text-anchor': 'middle', class: 'on', style: `font-size:${14 * z}px;font-weight:600` }, String(g.length)) : '',
+        spot ? s('text', { x: spot[0], y: spot[1] + 14 * z, style: `font-size:${15 * z}px`, class: 'halo', 'stroke-width': 3 * z }, name) : ''));
+    }
+    back.hidden = view === HOME;
+  }
+  draw(HOME);
+  box.append(el, back);
+  return box;
 }
 
 export function lineChart(series, label) {
@@ -58,8 +174,9 @@ export function lineChart(series, label) {
 }
 
 // Wide charts scroll sideways on a phone, so their labels stay readable.
-function wide(el) {
+function wide(el, min = 760) {
   const box = document.createElement('div');
+  el.style.minWidth = `${min}px`;
   box.className = 'scroll wide';
   box.append(el);
   return box;

@@ -114,6 +114,17 @@ mhi,defense share,SIPRI arms share of revenue,,2025,2025-01-01,2025-12-31,22,,%,
 mhi,defense share,SIPRI arms revenue,,2025,2025-01-01,2025-12-31,7190,,USD million (constant 2025),published,,,,S009,p.9,matched
 mhi,ownership,Ownership label,,2026-03-31,,2026-03-31,,"Listed, Japan-headquartered",,published,,,,S001,p.43,matched
 mhi,ownership,"Foreign entities and individuals, share held",,2026-03-31,,2026-03-31,46.1,,%,calculated,,,46.07% entities + 0.03% individuals.,S001,p.42,matched
+mhi,finances,Net profit margin,,FY2021,2021-04-01,2022-03-31,2.9,,%,calculated,,,"Net profit 113,541 / revenue 3,860,283 (JPY million).",S001,p.2,matched
+mhi,defense finances,Order backlog compared with yearly revenue,,FY2021,2021-04-01,2022-03-31,1.8,,times,calculated,,,"Segment order backlog 1,087,100 / segment revenue 605,200 (JPY million). Aircraft, Defense & Space segment, including civil aircraft.",S004,slide 37,matched
+mhi,finances,Net profit margin,,FY2022,2022-04-01,2023-03-31,3.1,,%,calculated,,,"Net profit 130,451 / revenue 4,202,797 (JPY million).",S001,p.2,matched
+mhi,defense finances,Order backlog compared with yearly revenue,,FY2022,2022-04-01,2023-03-31,1.9,,times,calculated,,,"Segment order backlog 1,171,800 / segment revenue 619,400 (JPY million). Aircraft, Defense & Space segment, including civil aircraft.",S004,slide 37,matched
+mhi,finances,Net profit margin,,FY2023,2023-04-01,2024-03-31,4.8,,%,calculated,,,"Net profit 222,023 / revenue 4,657,147 (JPY million).",S001,p.2,matched
+mhi,defense finances,Order backlog compared with yearly revenue,,FY2023,2023-04-01,2024-03-31,3.1,,times,calculated,,,"Segment order backlog 2,474,200 / segment revenue 791,500 (JPY million). Aircraft, Defense & Space segment, including civil aircraft.",S005,slide 33,matched
+mhi,finances,Net profit margin,,FY2024,2024-04-01,2025-03-31,5.6,,%,calculated,,restated,"Net profit 245,447 / revenue 4,361,127 (JPY million). Uses restated FY2024 revenue.",S001,p.2,matched
+mhi,defense finances,Order backlog compared with yearly revenue,,FY2024,2024-04-01,2025-03-31,3.4,,times,calculated,,,"Segment order backlog 3,514,500 / segment revenue 1,030,600 (JPY million). Aircraft, Defense & Space segment, including civil aircraft.",S006,slide 32,matched
+mhi,finances,Net profit margin,,FY2025,2025-04-01,2026-03-31,6.7,,%,calculated,,,"Net profit 332,129 / revenue 4,974,168 (JPY million).",S001,p.2,matched
+mhi,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-04-01,2026-03-31,2.9,,times,calculated,,,"Segment order backlog 4,063,200 / segment revenue 1,393,800 (JPY million). Aircraft, Defense & Space segment, including civil aircraft.",S006,slide 32,matched
+mhi,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,5.1,,%,calculated,,,"Segment capital spending 70,957 / segment revenue 1,393,800 (JPY million). Aircraft, Defense & Space segment, including civil aircraft.",S001,p.30,matched
 synspective,products,Product line,StriX small radar (SAR) satellites and image data,FY2025,2025-01-01,2025-12-31,,About 100 kg class; finest listed resolution 0.25 m,,published,,,Company-described performance.,S015,pp.6-15,matched
 synspective,products,Product line,Analysis services,FY2025,2025-01-01,2025-12-31,,"Ship and aircraft detection, ground movement, flood damage and others",,published,,,,S015,pp.10-11,matched
 synspective,plants,Floor area,"Yamato Technology Center (ヤマトテクノロジーセンター), Kanagawa",2025-12-31,,2025-12-31,8594,,square meters (approx.),published,,,Leased; operating since September 2024.,S015,p.42,matched
@@ -168,6 +179,14 @@ synspective,defense share,Foreign defense revenue,,FY2025,2025-01-01,2025-12-31,
 synspective,defense finances,"Order backlog, all customers",,2026-06-30,,2026-06-30,121710,,JPY million,published,,,All customers; includes the MoD project.,S016,,matched
 synspective,ownership,Ownership label,,2025-12-31,,2025-12-31,,"Listed (TSE 290A), Japan-headquartered, no parent company",,published,,,,S023,,matched
 synspective,ownership,Foreign shareholding,,2026-03-31,,2026-03-31,,Under 10%,,published,,,Governance report gives a band. The exact table in the annual report could not be read reliably.,S023,,matched
+synspective,finances,Net profit margin,,FY2021,2021-01-01,2021-12-31,-4704.8,,%,calculated,,,"Net profit -2,465.368 / revenue 52.401 (JPY million). Parent only and unaudited.",S015,p.3,matched
+synspective,finances,Net profit margin,,FY2022,2022-01-01,2022-12-31,-1273.8,,%,calculated,,,"Net profit -6,272.235 / revenue 492.413 (JPY million).",S015,p.2,matched
+synspective,finances,Net profit margin,,FY2023,2023-01-01,2023-12-31,-109.7,,%,calculated,,,"Net profit -1,520.458 / revenue 1,386.283 (JPY million).",S015,p.2,matched
+synspective,finances,Net profit margin,,FY2024,2024-01-01,2024-12-31,-155.1,,%,calculated,,,"Net profit -3,592.954 / revenue 2,316.649 (JPY million).",S015,p.2,matched
+synspective,finances,Net profit margin,,FY2025,2025-01-01,2025-12-31,-15.6,,%,calculated,,,"Net profit -371.162 / revenue 2,376.506 (JPY million).",S015,p.2,matched
+synspective,defense finances,Order backlog compared with yearly revenue,,2026-06-30,,2026-06-30,51.2,,times,calculated,,,"Order backlog, all customers 121,710 / revenue 2,376.506 (JPY million). All customers. Backlog is at 2026-06-30 and revenue is for calendar 2025. Most of it is a Defense Ministry project running to March 2031, and growth from a small base makes the multiple large.",S016,,matched
+synspective,plants,Capital spending,,FY2025,2025-01-01,2025-12-31,11620.077,,JPY million,published,,,Whole company; includes satellites and satellite manufacturing equipment.,S015,p.43,matched
+synspective,plants,Capital spending compared with revenue,,FY2025,2025-01-01,2025-12-31,489.0,,%,calculated,,,"Capital spending 11,620.077 / revenue 2,376.506 (JPY million). Whole company.",S015,p.43,matched
 infostellar,products,Product line,StellarStation,2026-07-02,,2026-07-02,,Cloud platform that shares ground stations among satellite operators,,published,,,,S024,,matched
 infostellar,products,Product line,Support services,2026-07-02,,2026-07-02,,"Antenna hosting, dedicated antennas, radio licensing and frequency coordination",,published,,,,S024,,matched
 infostellar,plants,Manufacturing,,latest,,,,,,N/A,not applicable,,Service company; no manufacturing described.,S024,,not repeated
@@ -208,3 +227,6 @@ infostellar,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed
 infostellar,ownership,Ownership label,,2026-07-01,,2026-07-01,,Acquired: wholly owned by Mitsubishi Electric (三菱電機),,published,,,No longer independent.,S028,,matched
 infostellar,ownership,Purchase price,,2026-07-01,,2026-07-01,,,,N/A,not disclosed,,,S028,,not repeated
 infostellar,ownership,Shareholders before the sale,,before 2026-07-01,,2026-07-01,,,,N/A,not disclosed,,,S028,,not repeated
+infostellar,finances,Net profit margin,,FY2025,,,,,,N/A,not disclosed,,No published revenue found.,S026,,not repeated
+infostellar,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not disclosed,,No published revenue found.,S026,,not repeated
+infostellar,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not disclosed,,No published revenue found.,S026,,not repeated

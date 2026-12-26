@@ -7,6 +7,8 @@ from pathlib import Path
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data"
 REASONS = {"not disclosed", "not found", "source not readable", "not applicable"}
 STATUS = {"published", "calculated", "classified", "N/A"}
+LIFECYCLE = {"Active", "In development", "Status not stated", "Ended"}
+DOMAINS = {"air", "land", "sea", "space", "cyber"}
 DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 VALUES = {  # columns that hold the row's value
@@ -15,6 +17,8 @@ VALUES = {  # columns that hold the row's value
     "sector_shares": ["air_pct", "land_pct", "sea_pct", "space_pct"],
     "people": ["name_ja"],
     "shareholders": ["percent"],
+    "platforms": ["name_en"],
+    "facilities": ["site"],
 }
 
 
@@ -77,7 +81,7 @@ def check():
             elif r.get("na_reason"):
                 errors.append(f"{where}: has a value and an N/A reason")
             for c in filled:
-                if c not in ("value_text", "name_ja") and not is_number(r[c]):
+                if c not in ("value_text", "name_ja", "name_en", "site") and not is_number(r[c]):
                     errors.append(f"{where}: {c} is not a number")
             if r["status"] == "calculated" and not r["footnote"]:
                 errors.append(f"{where}: calculated without a footnote")
@@ -88,6 +92,32 @@ def check():
         if key in seen:
             errors.append(f"facts line {i}: repeats {key}")
         seen.add(key)
+
+    names = set()
+    for i, r in enumerate(read("platforms"), start=2):
+        where = f"platforms line {i}"
+        if r["lifecycle"] not in LIFECYCLE or r["domain"] not in DOMAINS or r["kind"] not in ("system", "service"):
+            errors.append(f"{where}: unknown lifecycle, domain or kind")
+        if not r["category"] or not r["system_type"] or not r["lifecycle_basis"]:
+            errors.append(f"{where}: needs a category, a type and a reason for its lifecycle")
+        if r["lifecycle_source_id"] not in ids:
+            errors.append(f"{where}: no source for its lifecycle")
+        if (r["company_id"], r["name_en"]) in names:
+            errors.append(f"{where}: repeats {r['name_en']!r}, which would count it twice")
+        names.add((r["company_id"], r["name_en"]))
+
+    for r in read("issues"):
+        if not r["summary"]:
+            errors.append(f"issues {r['issue']}: no summary")
+
+    for i, r in enumerate(read("facilities"), start=2):
+        where = f"facilities line {i}"
+        if not (is_number(r["lat"]) and is_number(r["lon"]) and 20 < float(r["lat"]) < 46 and 122 < float(r["lon"]) < 154):
+            errors.append(f"{where}: position is not in Japan")
+        if r["position_source_id"] not in ids or not r["position_basis"]:
+            errors.append(f"{where}: no source for its position")
+        if r["site_status"] not in ("Operating", "Planned"):
+            errors.append(f"{where}: unknown site status")
 
     for i, r in enumerate(read("events"), start=2):
         where = f"events line {i}"
