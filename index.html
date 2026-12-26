@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JDIB Tracker</title>
-<meta name="description" content="Sourced data on Japanese defense industrial base companies: systems, finances, defense share, contracts, facilities, people and ownership.">
+<title>Magpie JDIB Tracker</title>
+<meta name="description" content="An interactive dashboard based off of open-source information to analyse Japan's defense industrial base (JDIB).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%2300592d%27/%3E%3Cpath d=%27M3 13V9h2v4zm4 0V6h2v7zm4 0V3h2v10z%27 fill=%27%23d0bd19%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header>
-  <strong>JDIB Tracker</strong>
+  <strong>Magpie JDIB Tracker</strong>
   <nav aria-label="Main">
     <a href="#overview">Overview</a>
     <a href="#companies">Companies</a>
@@ -20,7 +20,7 @@
   </nav>
 </header>
 <main id="main"><p>Loading data…</p></main>
-<footer>Only published figures are shown. N/A means no published figure was found; it is never an estimate. Select any underlined value to see its source.</footer>
+<footer>Only published figures are shown. N/A means no published figure was found; it is never an estimate. Select any underlined value to see its source.<br><span id="version"></span></footer>
 <dialog id="detail" aria-label="Source details"></dialog>
 <script type="module" src="assets/app.js"></script>
 </body>

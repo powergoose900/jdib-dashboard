@@ -29,7 +29,7 @@ export function barChart(series, label, { width = 520, digits } = {}) {
   series[0].points.forEach((p, i) => el.append(s('text', { x: step * (i + .5), y: H - 6, 'text-anchor': 'middle', class: 'q' }, p.x)));
   series.forEach((q, k) => q.points.forEach((p, i) => {
     const slot = series.length > 1 ? Math.min(bw + 20, step / 2) : bw, x = step * (i + .5) + (k - (series.length - 1) / 2) * slot;
-    if (p.value === null) { el.append(mark(p, `${p.x}: N/A`, s('text', { x, y: base - 8, 'text-anchor': 'middle', class: 'o' }, 'N/A'))); return; }
+    if (p.value === null) { el.append(mark(p, `${p.x}: ${p.open ? 'N/A' : 'not collected'}`, s('text', { x, y: base - 8, 'text-anchor': 'middle', class: p.open ? 'o' : 'q' }, p.open ? 'N/A' : '–'))); return; }
     const len = Math.max(2, Math.abs(p.value) / span * 172), down = p.value < 0 ? -1 : 1, r = Math.min(4, len), end = base - down * len;
     el.append(mark(p, `${q.name ? `${q.name}, ` : ''}${p.x}: ${txt(p.value)}`,
       s('rect', { x: x - slot / 2, y: 0, width: slot, height: H - 24, fill: 'transparent' }),
@@ -48,8 +48,8 @@ export function countChart(rows, label) {
     const x = step * (i + .5), t = base - r.value / max * 152, e = t - (r.extra ?? 0) / max * 152, names = wrap(r.name, Math.max(9, Math.floor(step / 7.2)), 4), bw = Math.min(34, step - 12);
     el.append(mark(r, `${r.name}: ${r.value} active${r.extra ? `, ${r.extra} with status not stated` : ''}`,
       s('rect', { x: x - step / 2, y: 0, width: step, height: H, fill: 'transparent' }),
-      r.value ? s('path', { d: `M${x - bw / 2} ${base}V${t + 4}q0 -4 4 -4H${x + bw / 2 - 4}q4 0 4 4V${base}z`, fill: 'var(--gold)', opacity: r.dim ? .45 : 1 }) : '',
-      r.extra ? s('rect', { x: x - bw / 2 + .75, y: e + .75, width: bw - 1.5, height: Math.max(1, t - e - 3), rx: 3, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, opacity: r.dim ? .45 : 1 }) : '',
+      r.value ? s('path', { d: `M${x - bw / 2} ${base}V${t + 4}q0 -4 4 -4H${x + bw / 2 - 4}q4 0 4 4V${base}z`, fill: 'var(--gold)' }) : '',
+      r.extra ? s('rect', { x: x - bw / 2 + .75, y: e + .75, width: bw - 1.5, height: Math.max(1, t - e - 3), rx: 3, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5 }) : '',
       s('text', { x, y: e - 7, 'text-anchor': 'middle' }, r.extra ? `${r.value} + ${r.extra}` : String(r.value)),
       s('text', { y: base + 18, 'text-anchor': 'middle', class: 'q', style: 'font-size:12px' }, ...names.map((l, k) => s('tspan', { x, dy: k ? 14 : 0 }, l)))));
   });
@@ -78,11 +78,11 @@ export function treemap(items, label, W, H, text) {
     for (const r of row) {
       const len = r.a / thick, box = w >= ht ? [x, y + at, thick, len] : [x + at, y, len, thick];
       at += len;
-      const [bx, by, bw, bh] = box, room = Math.floor((bw - 20) / 8), names = room > 5 && bh > 44 ? wrap(r.p.name, room, Math.max(1, Math.floor((bh - 30) / 18))) : [];
+      const [bx, by, bw, bh] = box, room = Math.floor((bw - 20) / 8), names = room > 5 && bh > 44 ? wrap(r.p.name, room, Math.max(1, Math.floor((bh - 30) / 18))).map(l => l.length > room ? `${l.slice(0, room - 1)}…` : l) : [];
       el.append(mark(r.p, `${r.p.name}: ${text(r.p)}`,
         s('rect', { x: bx + 1, y: by + 1, width: Math.max(1, bw - 2), height: Math.max(1, bh - 2), rx: 3, fill: 'var(--gold)' }),
         ...names.map((l, k) => s('text', { x: bx + 11, y: by + 24 + k * 18, class: 'on', style: 'font-size:15px;font-weight:600' }, l)),
-        names.length ? s('text', { x: bx + 11, y: by + 24 + names.length * 18, class: 'on' }, text(r.p).length <= room + 2 ? text(r.p) : '') : ''));
+        names.length ? s('text', { x: bx + 11, y: by + 24 + names.length * 18, class: 'on' }, [text(r.p), text(r.p).split(', ')[0]].find(t => t.length <= room + 2) ?? '') : ''));
     }
     if (w >= ht) { x += thick; w -= thick; } else { y += thick; ht -= thick; }
     todo = todo.slice(row.length);
@@ -112,7 +112,7 @@ function place(lon, lat) {
   const k = 1700 * Math.sqrt(2 / (1 + Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l)));
   return [433.1686 + k * Math.cos(p) * Math.sin(l), 311.3589 - k * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l))];
 }
-export function siteMap(shape, sites, openGroup) {
+export function siteMap(shape, sites, openGroup, ken) {
   const box = document.createElement('div'), el = svg(660, 640, 'Map of Japan with company sites'), back = document.createElement('button');
   box.className = 'map';
   back.className = 'btn quiet'; back.textContent = 'Show all Japan'; back.hidden = true;
@@ -128,25 +128,31 @@ export function siteMap(shape, sites, openGroup) {
     el.replaceChildren(
       s('path', { d: shape.outline, fill: 'var(--land)', stroke: 'var(--edge)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', 'fill-rule': 'evenodd' }),
       s('path', { d: shape.borders, fill: 'none', stroke: 'var(--line)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }));
+    // Prefecture names once zoomed in, where there is room for them.
+    if (view[2] < 330) for (const p of shape.prefectures) if (p.box[2] - p.box[0] > p.name.length * 8 * z) el.append(s('text', { x: p.at[0], y: p.at[1], 'text-anchor': 'middle', class: 'ken', style: `font-size:${12 * z}px` }, p.name.toUpperCase()));
     const taken = groups.map(g => [g.reduce((a, q) => a + q.x, 0) / g.length - 11 * z, g.reduce((a, q) => a + q.y, 0) / g.length - 11 * z, 22 * z, 22 * z]);
     for (const g of groups) {
       const x = g.reduce((a, q) => a + q.x, 0) / g.length, y = g.reduce((a, q) => a + q.y, 0) / g.length, many = g.length > 1;
       const xs = g.map(q => q.x), ys = g.map(q => q.y), size = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
       const cities = [...new Set(g.map(q => q.municipality))], color = g.some(q => q.group === 'Established') ? 'var(--gold)' : 'var(--ink)', planned = g.every(q => q.site_status === 'Planned');
       const open = many && size > .5 ? () => { const w = Math.max(size * 3, 24); draw([x - w / 2, y - w / 2 * 640 / 660, w, w * 640 / 660]); } : () => openGroup(g);
-      const text = many ? `${g.length} sites: ${cities.join(', ')}` : `${g[0].company}, ${g[0].site}, ${g[0].municipality}`;
+      const text = many ? `${g.length} sites: ${cities.join(', ')}` : `${g[0].company}, ${g[0].site}, ${g[0].municipality}, ${g[0].prefecture}`;
       // Put the name right, left, above or below the pin, or leave it out if none of those is free.
-      const name = cities.length > 1 ? `${cities[0]} area` : cities[0], tw = name.length * 8.6 * z, th = 17 * z;
+      const times = k => g.filter(q => q.prefecture === k).length, kens = [...new Set(g.map(q => q.prefecture))].sort((a, b) => times(b) - times(a)), name = cities.length === 1 ? `${cities[0]}, ${kens[0]}` : kens.length === 1 ? kens[0] : `${kens[0]} area`, tw = name.length * 8.6 * z, th = 17 * z;
       const spot = [[x + 15 * z, y - 9 * z], [x - 15 * z - tw, y - 9 * z], [x - tw / 2, y - 31 * z], [x - tw / 2, y + 13 * z]].find(([a, b]) => taken.every(t => a + tw < t[0] || a > t[0] + t[2] || b + th < t[1] || b > t[1] + t[3]));
       if (spot) taken.push([...spot, tw, th]);
       el.append(mark({ open }, text, s('circle', { cx: x, cy: y, r: 16 * z, fill: 'transparent' }),
-        s('circle', { cx: x, cy: y, r: (many ? 11 : 7) * z, fill: planned ? 'var(--panel)' : color, stroke: planned ? color : 'var(--panel)', 'stroke-width': 2 * z }),
+        s('circle', { cx: x, cy: y, r: (g.length > 99 ? 15 : many ? 11 : 7) * z, fill: planned ? 'var(--panel)' : color, stroke: planned ? color : 'var(--panel)', 'stroke-width': 2 * z }),
         many ? s('text', { x, y: y + 5 * z, 'text-anchor': 'middle', class: 'on', style: `font-size:${14 * z}px;font-weight:600` }, String(g.length)) : '',
         spot ? s('text', { x: spot[0], y: spot[1] + 14 * z, style: `font-size:${15 * z}px`, class: 'halo', 'stroke-width': 3 * z }, name) : ''));
     }
     back.hidden = view === HOME;
   }
-  draw(HOME);
+  const home = shape.prefectures.find(p => p.name === ken);
+  if (home) {
+    const [a, b, c, d] = home.box, w = Math.max(c - a, (d - b) * 660 / 640) * 1.25;
+    draw([(a + c) / 2 - w / 2, (b + d) / 2 - w * 320 / 660, w, w * 640 / 660]);
+  } else draw(HOME);
   box.append(el, back);
   return box;
 }
@@ -164,7 +170,7 @@ export function lineChart(series, label) {
       if (i && p.value !== null && prev.value !== null) el.append(s('line', { x1: X(i - 1), y1: Y(prev.value), x2: X(i), y2: Y(p.value), stroke: q.color, 'stroke-width': 2, ...(q.dash ? { 'stroke-dasharray': '6 5' } : {}) }));
     });
     q.points.forEach((p, i) => {
-      if (p.value === null) { el.append(mark(p, `${p.x}: N/A`, s('text', { x: X(i), y: base - 10, 'text-anchor': 'middle', class: 'o' }, 'N/A'))); return; }
+      if (p.value === null) { el.append(mark(p, `${p.x}: ${p.open ? 'N/A' : 'not collected'}`, s('text', { x: X(i), y: base - 10, 'text-anchor': 'middle', class: p.open ? 'o' : 'q' }, p.open ? 'N/A' : '–'))); return; }
       el.append(mark(p, `${p.x}: ${fmt(p.value)}%`, s('circle', { cx: X(i), cy: Y(p.value), r: 14, fill: 'transparent' }),
         s('circle', { cx: X(i), cy: Y(p.value), r: 5, fill: q.color, stroke: 'var(--panel)', 'stroke-width': 2 }),
         s('text', { x: X(i), y: Y(p.value) + (k ? 24 : -13), 'text-anchor': 'middle' }, `${fmt(p.value)}%`)));

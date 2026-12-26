@@ -38,7 +38,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-block:16px 40px;
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}h1{font-size:24px}}
 .d{white-space:nowrap}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.three .panel{margin:0}
-.split{display:grid;grid-template-columns:7fr 3fr;gap:16px;align-items:end}.split h3{margin-top:4px}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.halves h3{margin-top:4px}
 h3{font-size:16px;margin:12px 0 6px}
 svg .on{fill:#10301d}svg .halo{paint-order:stroke;stroke:var(--bg)}
 .note{border-left:3px solid var(--orange);padding-left:12px;font-size:14px}
@@ -47,6 +47,14 @@ svg .on{fill:#10301d}svg .halo{paint-order:stroke;stroke:var(--bg)}
 .key .sq{width:12px;height:12px;border:0;background:var(--gold);border-radius:2px}.key .sq.b{background:var(--ink)}
 .meter{display:block;height:8px;border-radius:4px;background:var(--line);min-width:120px;margin-bottom:4px}.meter i{display:block;height:100%;border-radius:4px;background:var(--gold)}
 .link{background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;text-align:left}
-@media(max-width:860px){.three,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.three,.halves{grid-template-columns:minmax(0,1fr)}}
 .tall{max-height:600px;overflow-y:auto}
 .map svg{overflow:hidden;border-radius:6px}.key .sq.open{background:none;border:1.5px solid var(--ink)}
+.lead{font-size:18px;max-width:none}
+.field{font-size:14px;color:var(--soft);display:grid;gap:3px}.picker{position:relative;color:var(--ink);font-size:16px}
+.picker summary{border:1px solid var(--edge);background:var(--panel);border-radius:6px;padding:8px 12px;min-height:42px;min-width:190px}
+.pop{position:absolute;z-index:5;top:46px;left:0;width:min(320px,calc(100vw - 40px));background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:12px;box-shadow:0 8px 24px #00200f99}.pop input[type=search]{width:100%}
+.options{max-height:280px;overflow-y:auto;margin:8px 0}.options label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);padding:5px 0}.options input{min-height:0;width:18px;height:18px;accent-color:var(--gold)}
+.sort{background:none;border:0;padding:0;font:inherit;text-align:inherit}.sort span{color:var(--edge)}th[aria-sort] .sort span{color:var(--gold)}
+.more{padding:10px 0;font-size:14px}summary{cursor:pointer}.absent{font-size:14px;margin-top:8px}svg .ken{fill:var(--soft);opacity:.75}
+li .val{vertical-align:top}

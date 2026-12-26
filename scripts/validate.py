@@ -9,6 +9,7 @@ REASONS = {"not disclosed", "not found", "source not readable", "not applicable"
 STATUS = {"published", "calculated", "classified", "N/A"}
 LIFECYCLE = {"Active", "In development", "Status not stated", "Ended"}
 DOMAINS = {"air", "land", "sea", "space", "cyber"}
+EVENT_TYPES = {"contract", "delivery or launch", "results", "partnership", "company change"}
 DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 VALUES = {  # columns that hold the row's value
@@ -58,6 +59,10 @@ def check():
             errors.append(f"{where}: publication date must be a date or 'undated'")
         if not DAY.fullmatch(s["checked"]):
             errors.append(f"{where}: no date checked")
+
+    for c in companies:
+        if not c["hq_country"] or c["group"] not in ("Established", "Startup"):
+            errors.append(f"companies {c['company_id']}: needs a headquarters country and a group")
 
     for name in ["companies", "events", *VALUES]:
         for i, r in enumerate(read(name), start=2):
@@ -116,6 +121,8 @@ def check():
             errors.append(f"{where}: position is not in Japan")
         if r["position_source_id"] not in ids or not r["position_basis"]:
             errors.append(f"{where}: no source for its position")
+        if not r["prefecture"] or not r["prefecture_ja"]:
+            errors.append(f"{where}: no prefecture")
         if r["site_status"] not in ("Operating", "Planned"):
             errors.append(f"{where}: unknown site status")
 
@@ -128,8 +135,8 @@ def check():
             errors.append(f"{where}: unknown issue")
         if r["decision"] not in ("include", "exclude", "needs check") or not r["reason"]:
             errors.append(f"{where}: needs a decision and a reason")
-        if r["decision"] == "include" and not (r["category"] and r["summary"]):
-            errors.append(f"{where}: included without a category or summary")
+        if r["decision"] == "include" and not (r["category"] and r["summary"] and r["event_type"] in EVENT_TYPES):
+            errors.append(f"{where}: included without a category, type or summary")
     return errors
 
 

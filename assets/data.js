@@ -41,6 +41,9 @@ export async function load() {
   const db = Object.fromEntries(names.map((n, i) => [n, lists[i]]));
   db.source = Object.fromEntries(db.sources.map(s => [s.source_id, s]));
   db.company = Object.fromEntries(db.companies.map(c => [c.company_id, c]));
+  // Facts by company and measure, newest version only, so long tables stay fast.
+  db.factsOf = {};
+  for (const f of db.facts) if (f.basis !== 'as first reported') (db.factsOf[`${f.company_id}|${f.measure}`] ??= []).push(f);
   return db;
 }
 
