@@ -95,6 +95,7 @@ mhi,defense share,Defense & Space share of revenue,,FY2024,2024-04-01,2025-03-31
 mhi,defense share,Sales to Ministry of Defense,,FY2021,2021-04-01,2022-03-31,391057,,JPY million,published,,,,S007,p.27,matched
 mhi,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2022-03-31,10.1,,%,published,,,,S007,p.27,matched
 mhi,defense share,Sales to Ministry of Defense,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,Omitted because the ministry was under 10% of sales that year.,S007,p.27,not repeated
+mhi,defense share,Ministry of Defense share of revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,Omitted because the ministry was under 10% of sales that year.,S007,p.27,not repeated
 mhi,defense share,Sales to Ministry of Defense,,FY2023,2023-04-01,2024-03-31,489778,,JPY million,published,,,,S003,p.28,matched
 mhi,defense share,Ministry of Defense share of revenue,,FY2023,2023-04-01,2024-03-31,10.5,,%,published,,,,S003,p.28,matched
 mhi,defense share,Sales to Ministry of Defense,,FY2024,2024-04-01,2025-03-31,704181,,JPY million,published,,,,S001,p.25,matched
@@ -153,8 +154,11 @@ synspective,defense share,Sales to Ministry of Defense,,FY2024,2024-01-01,2024-1
 synspective,defense share,Ministry of Defense share of revenue,,FY2024,2024-01-01,2024-12-31,36.4,,%,published,,,,S015,p.36,matched
 synspective,defense share,Sales to Ministry of Defense,,FY2025,2025-01-01,2025-12-31,647.627,,JPY million,published,,,,S015,p.36,matched
 synspective,defense share,Ministry of Defense share of revenue,,FY2025,2025-01-01,2025-12-31,27.3,,%,published,,,,S015,p.36,matched
+synspective,defense share,Sales to Ministry of Defense,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,"Only ""government agencies"" (官公庁) is given: 88.6%. That is not a defense figure.",S017,p.36,not repeated
 synspective,defense share,Ministry of Defense share of revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,"Only ""government agencies"" (官公庁) is given: 88.6%. That is not a defense figure.",S017,p.36,not repeated
+synspective,defense share,Sales to Ministry of Defense,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,"Only ""government agencies"" (官公庁) is given: 60.3%. That is not a defense figure.",S018,p.49,not repeated
 synspective,defense share,Ministry of Defense share of revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,"Only ""government agencies"" (官公庁) is given: 60.3%. That is not a defense figure.",S018,p.49,not repeated
+synspective,defense share,Sales to Ministry of Defense,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,No customer split found for this year.,S017,,not repeated
 synspective,defense share,Ministry of Defense share of revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,No customer split found for this year.,S017,,not repeated
 synspective,defense share,Foreign defense revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not disclosed,,Filing says there are some overseas sales but gives no defense figure.,S015,p.25,not repeated
 synspective,defense share,Foreign defense revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,Filing says there are some overseas sales but gives no defense figure.,S015,p.25,not repeated
