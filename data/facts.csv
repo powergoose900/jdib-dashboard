@@ -690,7 +690,7 @@ melco,plants,Segment capital spending,,FY2025,2025-04-01,2026-03-31,60780,,JPY m
 nec,plants,Segment capital spending,,FY2025,2025-04-01,2026-03-31,13697,,JPY million,published,,,"Social Infrastructure segment, which contains Aerospace & National Security.",S113,p.42,matched
 fujitsu,plants,Employees of Fujitsu Defense & National Security,,undated,,,790,,employees,published,,,"Defense subsidiary, consolidated.",S119,,matched
 qps,plants,Capital spending,,FY2025,2025-06-01,2026-05-31,9803,,JPY million,published,,,Whole company.,S122,,matched
-terradrone,plants,Capital spending,,FY2025,2025-02-01,2026-01-31,67.804,,JPY million,published,,,"Whole company, including intangible assets.",S133,,matched
+terradrone,plants,Capital spending,,FY2025,2025-02-01,2026-01-31,67.804,,JPY million,published,,,"Whole company, including intangible assets.",S133,,not repeated
 axelspace,plants,Capital spending,,FY2025,2025-06-01,2026-05-31,3680.286,,JPY million,published,,,Whole company.,S125,p.58,matched
 astroscale,plants,Capital spending,,FY2025,2025-05-01,2026-04-30,5358.867,,JPY million,published,,,"Cash paid for property, plant and equipment, whole company.",S127,p.56,matched
 qps,finances,Employees,,2026-05-31,,2026-05-31,72,,people,published,,,,S122,,matched
@@ -757,7 +757,7 @@ axelspace,defense finances,Order backlog compared with yearly revenue,,FY2025,20
 axelspace,plants,Capital spending compared with revenue,,FY2025,2025-06-01,2026-05-31,146.7,,%,calculated,,,"Capital spending 3,680.286 / revenue 2,508.363 (JPY million). Whole company.",S125,,matched
 astroscale,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-05-01,2026-04-30,4.6,,times,calculated,,,"Order backlog, all customers 27,435.451 / FY2025 revenue 5,940.615 (JPY million).",S127,,matched
 astroscale,plants,Capital spending compared with revenue,,FY2025,2025-05-01,2026-04-30,90.2,,%,calculated,,,"Capital spending 5,358.867 / revenue 5,940.615 (JPY million). Whole company.",S127,,matched
-terradrone,plants,Capital spending compared with revenue,,FY2025,2025-02-01,2026-01-31,1.4,,%,calculated,,,"Capital spending 67.804 / revenue 4,782 (JPY million). Whole company, including intangible assets.",S133,,matched
+terradrone,plants,Capital spending compared with revenue,,FY2025,2025-02-01,2026-01-31,1.4,,%,calculated,,,"Capital spending 67.804 / revenue 4,782 (JPY million). Whole company, including intangible assets.",S133,,not repeated
 khi,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,5.4,,%,calculated,,,"Segment capital spending 33,100 / segment revenue 613,691 (JPY million). Aerospace Systems segment (航空宇宙システム); includes civil aircraft and engines. Ships and submarines are in another segment.",S099,,matched
 melco,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,4.2,,%,calculated,,,"Segment capital spending 60,780 / segment revenue 1,463,400 (JPY million). Infrastructure segment, which contains defense and space along with energy and public systems.",S092,,matched
 nec,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No backlog for Aerospace & National Security was found.,S114,,not repeated
