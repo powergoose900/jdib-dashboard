@@ -197,7 +197,14 @@ def main():
     announced = read("contracts_announced")
     extra = {a["matches"]: a for a in announced if a["matches"]}
 
-    sources = [s for s in read("sources") if s["source_type"] != "contract list"]
+    # A list keeps its id from run to run, because other files cite these ids.
+    sources, kept = [], {}
+    for s in read("sources"):
+        if s["source_type"] == "contract list":
+            kept[s["url"]] = s["source_id"]
+        else:
+            sources.append(s)
+    spare = max((int(i[1:]) for i in kept.values()), default=0)
     used, found, withheld, review, missing, total = {}, [], {}, [], [], 0
     for name, url, office, method, when in catalogue(last):
         path = fetch(name, url, args.cache)
@@ -227,7 +234,10 @@ def main():
             if name not in used:
                 meta = json.loads((args.cache / (name + ".json")).read_text())
                 stamp = datetime.datetime.strptime(meta["last_modified"], "%a, %d %b %Y %H:%M:%S %Z").date().isoformat() if meta["last_modified"] else "undated"
-                used[name] = f"L{len(used) + 1:03d}"
+                if url not in kept:
+                    spare += 1
+                    kept[url] = f"L{spare:03d}"
+                used[name] = kept[url]
                 sources.append({"source_id": used[name], "title": f"{office}: {method.lower()} contracts, {when}" + (" (small)" if "kijunmiman" in name else ""), "url": url, "published": stamp,
                                 "date_note": "Date the ministry last changed the file", "checked": f"{datetime.date.today()}", "source_type": "contract list", "language": "ja"})
             press = extra.pop(key, {})

@@ -1,4 +1,4 @@
-:root{--bg:#00592d;--panel:#004a25;--ink:#f4efe0;--soft:#cfdccb;--gold:#d0bd19;--orange:#ffb852;--seg:#8fc7a4;--bank:#7fb0ff;--line:#2f7a52;--edge:#6fa287;--land:#0b6a3a;color-scheme:dark}
+:root{--bg:#00592d;--panel:#004a25;--ink:#f4efe0;--soft:#cfdccb;--gold:#d0bd19;--orange:#ffb852;--seg:#8fc7a4;--bank:#7fb0ff;--house:#ff7f6e;--line:#2f7a52;--edge:#6fa287;--land:#0b6a3a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
 a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
@@ -62,3 +62,4 @@ li .val{vertical-align:top}
 header .tag{font-weight:400;margin-left:6px;vertical-align:2px}
 .key .sq.seg{background:var(--seg)}.readout{min-height:3em}details.panel summary{padding:4px 0}
 svg .dim{opacity:.35}
+.key .tick{width:0;height:16px;border:0;border-left:3px solid var(--orange);border-radius:0;background:none}

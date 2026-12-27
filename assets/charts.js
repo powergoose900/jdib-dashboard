@@ -127,6 +127,33 @@ export function overviewBars(rows, label, mid) {
   return el;
 }
 
+// One row per group and one dot per company on a scale of powers of ten. The tick is the middle company. Names are drawn where there is room.
+export function stripPlot(rows, label, phone) {
+  const W = phone ? 340 : 1060, row = phone ? 84 : 70, x0 = phone ? 8 : 230, x1 = W - (phone ? 12 : 40), H = rows.length * row + 30, el = svg(W, H, label), v = rows.flatMap(r => r.points.map(p => p.value)).filter(q => q > 0);
+  if (!v.length) return document.createElement('div');
+  const lo = Math.floor(Math.log10(Math.min(...v))), hi = Math.max(lo + 1, Math.ceil(Math.log10(Math.max(...v)))), X = q => x0 + (Math.log10(q) - lo) / (hi - lo) * (x1 - x0);
+  const name = q => q >= 1000 ? `¥${(q / 1000).toLocaleString('en-US')} billion` : `¥${q.toLocaleString('en-US')} million`, short = q => q >= 1000 ? `¥${q / 1000}bn` : `¥${q}m`;
+  for (let k = lo; k <= hi; k++) el.append(s('line', { x1: X(10 ** k), x2: X(10 ** k), y1: 4, y2: H - 24, stroke: 'var(--line)' }), s('text', { x: X(10 ** k), y: H - 6, 'text-anchor': k === hi ? 'end' : k === lo && phone ? 'start' : 'middle', class: 'q' }, (phone ? short : name)(10 ** k)));
+  rows.forEach((r, i) => {
+    const y = i * row + (phone ? 54 : 38), taken = [];
+    el.append(s('text', { x: 0, y: phone ? y - 34 : y + 5, class: 'halo', 'stroke-width': 4, style: 'font-weight:600;stroke:var(--panel)' }, r.name));
+    if (r.middle) el.append(s('line', { x1: X(r.middle), x2: X(r.middle), y1: y - 16, y2: y + 16, stroke: 'var(--orange)', 'stroke-width': 2.5 }, s('title', {}, 'Middle company')));
+    const list = r.points.filter(p => p.value > 0).sort((a, b) => b.value - a.value), names = [], spots = [];
+    // Dots that would cover each other are moved apart, one up and one down.
+    for (const p of list) { const x = X(p.value), last = spots.at(-1); if (last && last[0] - x < 8 && last[1] === 0) { last[1] = -6; spots.push([x, 6]); } else spots.push([x, 0]); }
+    for (const [k, p] of list.entries()) {
+      const [dotX, dy] = spots[k], w = p.name.length * 6.9, x = Math.min(Math.max(X(p.value), x0 + w / 2 - 4), W - w / 2), at = [y - 13, y + 24].find(q => taken.every(t => t[0] !== q || x + w / 2 + 6 < t[1] || x - w / 2 - 6 > t[2]));
+      if (at) { taken.push([at, x - w / 2, x + w / 2]); names.push(s('text', { x, y: at, 'text-anchor': 'middle', class: 'halo', 'stroke-width': 4, 'pointer-events': 'none', style: 'font-size:12.5px;stroke:var(--panel)' }, p.name)); }
+      else if (dotX - w - 12 > x0 && spots.every(([q], j) => j === k || q > dotX - 1 || q < dotX - w - 18)) names.push(s('text', { x: dotX - 11, y: y + dy + 4.5, 'text-anchor': 'end', class: 'halo', 'stroke-width': 4, 'pointer-events': 'none', style: 'font-size:12.5px;stroke:var(--panel)' }, p.name));
+      el.append(mark(p, `${p.name}: ${p.text}`, s('circle', { cx: dotX, cy: y + dy, r: 9, fill: 'transparent' }), s('circle', { cx: dotX, cy: y + dy, r: 6.5, fill: 'var(--gold)', stroke: 'var(--panel)', 'stroke-width': 2 })));
+    }
+    el.append(...names);
+  });
+  const box = document.createElement('div'), key = document.createElement('div'), tick = document.createElement('i'), say = document.createElement('span');
+  key.className = 'key'; tick.className = 'tick'; say.append(tick, 'Middle company in the field'); key.append(say); box.append(key, el);
+  return box;
+}
+
 // Horizontal bars around zero, one per company.
 export function rankBars(rows, label, text) {
   const W = 340, row = 48, el = svg(W, rows.length * row + 4, label), v = rows.map(r => r.value ?? 0), max = Math.max(0, ...v), min = Math.min(0, ...v), span = max - min || 1;
@@ -325,7 +352,7 @@ export function relationMap(nodes, links, wideness, hint) {
   });
   el.addEventListener('pointerleave', () => point(null));
   // Names go where nothing else is. Companies first, then shared owners by number of links. The rest are named when pointed at.
-  const size = 13 * z, count = id => links.filter(l => l.a === id || l.b === id).length, wanted = nodes.filter(k => k.big || k.mid || count(k.id) > 1), taken = nodes.map(n => { const [x, y] = spot.get(n.id), r = n.big ? 14 : n.mid ? 10 : 6; return [x - r, y - r, 2 * r, 2 * r, !n.big]; }), names = [], named = new Map(), shares = s('g', { 'pointer-events': 'none' });
+  const size = 13 * z, count = id => links.filter(l => l.a === id || l.b === id).length, wanted = nodes.filter(k => k.big || k.mid || count(k.id) > 1), taken = nodes.map(n => { const [x, y] = spot.get(n.id), r = n.big ? 14 : n.mid ? 10 : 6; return [x - r, y - r, 2 * r, 2 * r, !n.big && !n.mid]; }), names = [], named = new Map(), shares = s('g', { 'pointer-events': 'none' });
   const free = (q, loose) => q[0] > left && q[0] + q[2] < left + W && q[1] > y0 - 6 && q[1] + q[3] < y1 + 6 && taken.every(t => (loose && t[4]) || q[0] + q[2] < t[0] || q[0] > t[0] + t[2] || q[1] + q[3] < t[1] || q[1] > t[1] + t[3]);
   for (const n of wanted.sort((a, b) => !!b.big - !!a.big || !!b.mid - !!a.mid || count(b.id) - count(a.id))) {
     const [x, y, r] = spot.get(n.id), text = n.label ?? n.name, w = text.length * size * .56, k = size * 1.15, g = n.big ? 15 : n.mid ? 12 : 8;
