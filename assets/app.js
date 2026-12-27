@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, rankBars, shareBars, siteMap, treemap } from './charts.js';
 
-const VERSION = '0.4';
+const VERSION = '0.4.1';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -521,7 +521,7 @@ function report(m) {
 }
 
 // ---- Essential documents ----
-const DOC_GROUPS = [['strategy', 'National security strategy and plans', 'What Japan intends to buy and build, and how much it plans to spend.'], ['industry', 'Defense industry', 'Rules and plans aimed at the companies that make equipment.'], ['export', 'Exports and foreign investment', 'What may be sold abroad, who approves it, and who may invest in defense companies.'], ['secrecy', 'Secrets and economic security', 'Clearances, protected information and supply chains.']];
+const DOC_GROUPS = [['strategy', 'National security strategy and plans', 'What Japan intends to buy and build, and how much it plans to spend.'], ['industry', 'Defense industry', 'Rules and plans aimed at the companies that make equipment.'], ['export', 'Exports, partner countries and foreign investment', 'What may be sold or given abroad, who approves it, and who may invest in defense companies.'], ['secrecy', 'Secrets, cybersecurity and economic security', 'Clearances, protected information and supply chains.']];
 function documents() {
   const link2 = (url, text, lang) => url ? h('a', { href: url, target: '_blank', rel: 'noopener', class: 'doc', 'aria-label': `${text} (${lang})` }, lang) : null;
   return [
