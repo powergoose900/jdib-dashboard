@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, rankBars, shareBars, siteMap, stackBars, treemap } from './charts.js';
 
-const VERSION = '0.5';
+const VERSION = '0.5.1';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -324,7 +324,7 @@ function contracts() {
       con.month ? null : h('div', { class: 'panel' }, h('h2', {}, `Value signed by ${span ? 'month' : 'fiscal year'}, ¥ billion`), h('p', { class: 'soft small' }, `Ministry lists only. ${span ? 'Select a month to list its contracts.' : `${partYear(fiscal()[0])} only, so the last bar is not a full year. Select a year to see its months.`}`),
         barChart(over.map(p => ({ ...p, value: worth(p.some) })), 'Contract value signed', { width: innerWidth < 860 ? 420 : 900 })),
       h('div', { class: 'panel' }, h('h2', {}, 'Awards by company'), h('p', { class: 'soft small' }, AWARDS), awardBars(picked(), con.year, c => openContracts([c.company_id], con.year))),
-      h('div', { class: 'panel' }, h('h2', {}, 'Every contract'), h('p', { class: 'soft small' }, 'Values are in millions of yen, newest first. English titles are our own translations; titles not translated yet are shown in Japanese. Select a title or value for its source.'), rows.length ? contractTable(rows) : h('p', {}, 'No contract matches these filters.')),
+      h('div', { class: 'panel' }, h('h2', {}, 'Every contract'), h('p', { class: 'soft small' }, 'Values are in millions of yen, newest first. English titles are our own translations, with the ministry’s Japanese below. Marks such as 3国 are copied as listed; the lists do not explain them. Select a title or value for its source.'), rows.length ? contractTable(rows) : h('p', {}, 'No contract matches these filters.')),
       matched(), covered());
   };
   const search = h('input', { id: 'f-q', type: 'search', placeholder: 'English or 日本語', oninput: e => { con.q = e.target.value; draw(); } });
