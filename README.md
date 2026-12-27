@@ -7,6 +7,7 @@ The version number shown at the top and bottom of the page is `VERSION` in `asse
 Every figure has a source and a date checked. Where nothing is published, the value is N/A with a reason. Nothing is estimated.
 
 - **Data:** CSV files in `data/`, joined by `company_id` and `source_id`.
+- **Analysis:** charts that compare groups of companies go on the Analysis tab, not the Overview.
 - **Startup fields:** `field` in `data/companies.csv` is our own grouping of startups by main product. Leave it blank for established companies.
 - **Contracts:** `data/contracts.csv` has one row per award. It is written by `scripts/import_contracts.py`, so do not edit it by hand. `data/contract_totals.csv` holds ATLA's yearly totals, which the checks compare with the sum of the lists.
 - **Systems:** `data/platforms.csv` has one row per distinct system or service. `lifecycle` is Active only when a source says so (`lifecycle_basis`, `lifecycle_source_id`). Units built are not counted.

@@ -982,22 +982,22 @@ jisda,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N
 jisda,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S285,,not repeated
 jisda,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S285,,not repeated
 aster,finances,Revenue,,FY2021,2021-10-01,2022-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
-aster,finances,Net profit,,FY2021,2021-10-01,2022-09-30,12.748,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database.",S287,,not repeated
+aster,finances,Net profit,,FY2021,2021-10-01,2022-09-30,12.748,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,not repeated
 aster,defense share,Ministry of Defense share of revenue,,FY2021,2021-10-01,2022-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
 aster,finances,Revenue,,FY2022,2022-10-01,2023-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
-aster,finances,Net profit,,FY2022,2022-10-01,2023-09-30,-1065.61,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database.",S287,,not repeated
+aster,finances,Net profit,,FY2022,2022-10-01,2023-09-30,-1065.61,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,not repeated
 aster,defense share,Ministry of Defense share of revenue,,FY2022,2022-10-01,2023-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
 aster,finances,Revenue,,FY2023,2023-10-01,2024-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
-aster,finances,Net profit,,FY2023,2023-10-01,2024-09-30,-1018.495,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database.",S287,,not repeated
+aster,finances,Net profit,,FY2023,2023-10-01,2024-09-30,-1018.495,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,not repeated
 aster,defense share,Ministry of Defense share of revenue,,FY2023,2023-10-01,2024-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
 aster,finances,Revenue,,FY2024,2024-10-01,2025-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
-aster,finances,Net profit,,FY2024,2024-10-01,2025-09-30,-487.419,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database.",S287,,not repeated
+aster,finances,Net profit,,FY2024,2024-10-01,2025-09-30,-487.419,,JPY million,published,,,Parent company only. Checked against the original notice.,S314,p.75,matched
 aster,defense share,Ministry of Defense share of revenue,,FY2024,2024-10-01,2025-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
 aster,finances,Revenue,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
 aster,finances,Net profit,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,Private company. No figure for this year was found.,S287,,not repeated
 aster,defense share,Ministry of Defense share of revenue,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
-aster,finances,Net assets,,FY2021,2021-10-01,2022-09-30,626.448,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database.",S287,,not repeated
-aster,finances,Net assets,,FY2024,2024-10-01,2025-09-30,-845.277,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database.",S287,,not repeated
+aster,finances,Net assets,,FY2021,2021-10-01,2022-09-30,626.448,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen.",S287,,not repeated
+aster,finances,Net assets,,FY2024,2024-10-01,2025-09-30,-845.277,,JPY million,published,,,Parent company only. Checked against the original notice.,S314,p.75,matched
 aster,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S287,,not repeated
 aster,plants,Production capacity,,latest,,,,,,N/A,not found,,No published production capacity was found.,S287,,not repeated
 aster,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S287,,not repeated
@@ -1011,16 +1011,16 @@ digitalrecipe,finances,Revenue,,FY2022,2022-02-01,2023-01-31,,,,N/A,not found,,P
 digitalrecipe,finances,Net profit,,FY2022,2022-02-01,2023-01-31,,,,N/A,not found,,Private company. No figure for this year was found.,S295,,not repeated
 digitalrecipe,defense share,Ministry of Defense share of revenue,,FY2022,2022-02-01,2023-01-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S295,,not repeated
 digitalrecipe,finances,Revenue,,FY2023,2023-02-01,2024-01-31,,,,N/A,not found,,Private company. No published revenue was found.,S295,,not repeated
-digitalrecipe,finances,Net profit,,FY2023,2023-02-01,2024-01-31,-192.8,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S295,,not repeated
+digitalrecipe,finances,Net profit,,FY2023,2023-02-01,2024-01-31,-192.8,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. Two databases give the same figure.",S295,,matched
 digitalrecipe,defense share,Ministry of Defense share of revenue,,FY2023,2023-02-01,2024-01-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S295,,not repeated
 digitalrecipe,finances,Revenue,,FY2024,2024-02-01,2025-01-31,,,,N/A,not found,,Private company. No published revenue was found.,S295,,not repeated
-digitalrecipe,finances,Net profit,,FY2024,2024-02-01,2025-01-31,-103.2,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S295,,not repeated
+digitalrecipe,finances,Net profit,,FY2024,2024-02-01,2025-01-31,-103.228,,JPY million,published,,,Parent company only. Checked against the original notice.,S317,p.75,matched
 digitalrecipe,defense share,Ministry of Defense share of revenue,,FY2024,2024-02-01,2025-01-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S295,,not repeated
 digitalrecipe,finances,Revenue,,FY2025,2025-02-01,2026-01-31,,,,N/A,not found,,Private company. No published revenue was found.,S295,,not repeated
 digitalrecipe,finances,Net profit,,FY2025,2025-02-01,2026-01-31,,,,N/A,not found,,Private company. No figure for this year was found.,S295,,not repeated
 digitalrecipe,defense share,Ministry of Defense share of revenue,,FY2025,2025-02-01,2026-01-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S295,,not repeated
-digitalrecipe,finances,Total assets,,FY2023,2023-02-01,2024-01-31,204.8,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S295,,not repeated
-digitalrecipe,finances,Total assets,,FY2024,2024-02-01,2025-01-31,143.5,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S295,,not repeated
+digitalrecipe,finances,Total assets,,FY2023,2023-02-01,2024-01-31,204.8,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. Two databases give the same figure.",S295,,matched
+digitalrecipe,finances,Total assets,,FY2024,2024-02-01,2025-01-31,143.453,,JPY million,published,,,Parent company only. Checked against the original notice.,S317,p.75,matched
 digitalrecipe,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S295,,not repeated
 digitalrecipe,plants,Production capacity,,latest,,,,,,N/A,not applicable,,A software and services company.,S295,,not repeated
 digitalrecipe,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S295,,not repeated
@@ -1034,18 +1034,18 @@ jni,finances,Revenue,,FY2022,2022-11-01,2023-10-31,,,,N/A,not found,,Private com
 jni,finances,Net profit,,FY2022,2022-11-01,2023-10-31,,,,N/A,not found,,Private company. No figure for this year was found.,S297,,not repeated
 jni,defense share,Ministry of Defense share of revenue,,FY2022,2022-11-01,2023-10-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S297,,not repeated
 jni,finances,Revenue,,FY2023,2023-11-01,2024-10-31,,,,N/A,not found,,Private company. No published revenue was found.,S297,,not repeated
-jni,finances,Net profit,,FY2023,2023-11-01,2024-10-31,-81.7,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S297,,matched
+jni,finances,Net profit,,FY2023,2023-11-01,2024-10-31,-81.733,,JPY million,published,,,Parent company only. Checked against the original notice.,S316,p.53,matched
 jni,defense share,Ministry of Defense share of revenue,,FY2023,2023-11-01,2024-10-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S297,,not repeated
 jni,finances,Revenue,,FY2024,2024-11-01,2025-10-31,,,,N/A,not found,,Private company. No published revenue was found.,S297,,not repeated
-jni,finances,Net profit,,FY2024,2024-11-01,2025-10-31,131.0,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S297,,not repeated
+jni,finances,Net profit,,FY2024,2024-11-01,2025-10-31,131.039,,JPY million,published,,,Parent company only. Checked against the original notice.,S315,p.77,matched
 jni,defense share,Ministry of Defense share of revenue,,FY2024,2024-11-01,2025-10-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S297,,not repeated
 jni,finances,Revenue,,FY2025,2025-11-01,2026-10-31,,,,N/A,not found,,Private company. No published revenue was found.,S297,,not repeated
 jni,finances,Net profit,,FY2025,2025-11-01,2026-10-31,,,,N/A,not found,,Private company. No figure for this year was found.,S297,,not repeated
 jni,defense share,Ministry of Defense share of revenue,,FY2025,2025-11-01,2026-10-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S297,,not repeated
-jni,finances,Total assets,,FY2023,2023-11-01,2024-10-31,189.4,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S297,,matched
-jni,finances,Total assets,,FY2024,2024-11-01,2025-10-31,1107.9,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S297,,not repeated
-jni,finances,Net assets,,FY2023,2023-11-01,2024-10-31,-61.5,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S297,,matched
-jni,finances,Net assets,,FY2024,2024-11-01,2025-10-31,423.3,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S297,,not repeated
+jni,finances,Total assets,,FY2023,2023-11-01,2024-10-31,189.407,,JPY million,published,,,Parent company only. Checked against the original notice.,S316,p.53,matched
+jni,finances,Total assets,,FY2024,2024-11-01,2025-10-31,1107.911,,JPY million,published,,,Parent company only. Checked against the original notice.,S315,p.77,matched
+jni,finances,Net assets,,FY2023,2023-11-01,2024-10-31,-61.5,,JPY million,published,,,Parent company only. Checked against the original notice.,S316,p.53,matched
+jni,finances,Net assets,,FY2024,2024-11-01,2025-10-31,423.319,,JPY million,published,,,Parent company only. Checked against the original notice.,S315,p.77,matched
 jni,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S297,,not repeated
 jni,plants,Production capacity,,latest,,,,,,N/A,not applicable,,A software and services company.,S297,,not repeated
 jni,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S297,,not repeated
@@ -1056,20 +1056,20 @@ exfusion,finances,Revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,Privat
 exfusion,finances,Net profit,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,Private company. No figure for this year was found.,S302,,not repeated
 exfusion,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
 exfusion,finances,Revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
-exfusion,finances,Net profit,,FY2022,2022-04-01,2023-03-31,-97,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S302,,not repeated
+exfusion,finances,Net profit,,FY2022,2022-04-01,2023-03-31,-97,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. It is consistent with the accumulated loss in the January 2026 notice.",S302,,not repeated
 exfusion,defense share,Ministry of Defense share of revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
 exfusion,finances,Revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
-exfusion,finances,Net profit,,FY2023,2023-04-01,2024-03-31,-640,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S302,,not repeated
+exfusion,finances,Net profit,,FY2023,2023-04-01,2024-03-31,-640,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. It is consistent with the accumulated loss in the January 2026 notice.",S302,,not repeated
 exfusion,defense share,Ministry of Defense share of revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
 exfusion,finances,Revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
-exfusion,finances,Net profit,,FY2024,2024-04-01,2025-03-31,-830,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S302,,not repeated
+exfusion,finances,Net profit,,FY2024,2024-04-01,2025-03-31,-834.51,,JPY million,published,,,Parent company only. Checked against the original notice.,S313,p.154,matched
 exfusion,defense share,Ministry of Defense share of revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
 exfusion,finances,Revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
 exfusion,finances,Net profit,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,Private company. No figure for this year was found.,S302,,not repeated
 exfusion,defense share,Ministry of Defense share of revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
-exfusion,finances,Total assets,,FY2022,2022-04-01,2023-03-31,36,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S302,,not repeated
-exfusion,finances,Total assets,,FY2023,2023-04-01,2024-03-31,1250,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S302,,not repeated
-exfusion,finances,Total assets,,FY2024,2024-04-01,2025-03-31,1600,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S302,,not repeated
+exfusion,finances,Total assets,,FY2022,2022-04-01,2023-03-31,36,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen.",S302,,not repeated
+exfusion,finances,Total assets,,FY2023,2023-04-01,2024-03-31,1250,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen.",S302,,not repeated
+exfusion,finances,Total assets,,FY2024,2024-04-01,2025-03-31,1584.103,,JPY million,published,,,Parent company only. Checked against the original notice.,S313,p.154,matched
 exfusion,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S302,,not repeated
 exfusion,plants,Production capacity,,latest,,,,,,N/A,not found,,No published production capacity was found.,S302,,not repeated
 exfusion,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S302,,not repeated
@@ -1101,3 +1101,10 @@ metroweather,ownership,Ownership label,,undated,,,,"Private company, Japan-headq
 aster,defense share,"Defense work, share of revenue",,2026,,,10,,%,published,,,"“A tenth of revenue”, from a Reuters report of 2026-11-24. The period is not stated. It is not the share sold to the Ministry of Defense.",S289,,not repeated
 metroweather,finances,Total funding raised,,2026-09,,2026-09-03,3560,,JPY million,published,,,Total since the company was founded.,S305,,matched
 exfusion,finances,Total funding raised,,2025-06,,2025-06-05,5600,,JPY million,published,,,"Total since the company was founded, including loans. A further ¥400 million was announced on 2025-10-14.",S299,,not repeated
+aster,finances,Total assets,,FY2024,2024-10-01,2025-09-30,4414.038,,JPY million,published,,,Parent company only. Checked against the original notice.,S314,p.75,matched
+exfusion,finances,Net assets,,FY2024,2024-04-01,2025-03-31,1464.398,,JPY million,published,,,Parent company only. Checked against the original notice.,S313,p.154,matched
+digitalrecipe,finances,Net assets,,FY2024,2024-02-01,2025-01-31,13.006,,JPY million,published,,,Parent company only. Checked against the original notice.,S317,p.75,matched
+acsl,defense share,"Almo, share of revenue",,FY2025,2025-01-01,2025-12-31,32.1,,%,published,,,U.S. distributor.,S257,,not repeated
+acsl,defense share,"Type S, share of revenue",,FY2025,2025-01-01,2025-12-31,25.3,,%,published,,,"タイプエス, a company in Gunma. ¥656.307 million. What it buys is not stated.",S257,,not repeated
+acsl,defense share,"Nihon Tokuso, share of revenue",,FY2025,2025-01-01,2025-12-31,15.6,,%,published,,,"日本特装, a Tokyo supplier to the Ministry of Defense. ¥404.650 million, up from ¥10.220 million the year before. What it buys is not stated.",S257,,not repeated
+acsl,defense finances,Defense and security sales,,FY2025,2025-01-01,2025-12-31,920,,JPY million,calculated,,,SOTEN drones for the ministry: about ¥550 million from 2025 orders and about ¥370 million from the 2024 order. About 35% of revenue. The company gives rounded figures.,S320,p.11,not repeated

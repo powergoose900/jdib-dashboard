@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.8.0';
+const VERSION = '0.9.0';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -394,7 +394,6 @@ function overview() {
         tile(systems.filter(p => p.lifecycle === 'Active').length, 'active system or service', 'active systems and services'), tile(systems.filter(p => p.lifecycle === 'In development').length, 'system in development', 'systems in development'), tile(db.facilities.filter(f => ids.has(f.company_id) && f.site_status === 'Operating').length, 'operating site mapped', 'operating sites mapped')),
       sizes(list),
       leadPanel(list),
-      fieldPanel(list),
       h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, 'What they make: systems by platform type'), h('a', { href: '#platforms' }, 'See every system')),
         h('p', { class: 'soft small' }, `${COUNTED} Select a column to see the systems.`),
         tally(systems, 'category').length ? byCategory(systems, name => { core.category = name; location.hash = 'platforms'; }) : h('p', {}, 'No systems match these filters.')),
@@ -413,6 +412,14 @@ function overview() {
   };
   draw();
   return [h('h1', {}, 'Magpie JDIB Tracker'), h('p', { class: 'lead' }, SUMMARY), filterBar(draw), out];
+}
+
+// ---- Analysis ----
+// Charts that compare groups of companies go here, so the Overview stays short.
+function analysis() {
+  const out = h('div'), draw = () => out.replaceChildren(fieldPanel(picked()) || h('p', { role: 'status' }, 'This comparison needs startups from at least two fields. Clear a filter to see it.'));
+  draw();
+  return [h('h1', {}, 'Analysis'), h('p', {}, 'Comparisons between groups of companies. Every figure is worked out from the data in this tracker.'), filterBar(draw), out];
 }
 
 // ---- Platforms ----
@@ -880,10 +887,10 @@ function coverage() {
       { t: 'Missing for', f: r => r.no.length ? r.no.slice(0, 5).map(c => `${c.name_en} (${why(c, r.f)})`).join('; ') + (r.no.length > 5 ? `; and ${r.no.length - 5} more` : '') : h('span', { class: 'soft' }, 'None') }], rows));
 }
 
-// ---- Routing: #overview, #contracts, #companies, #platforms, #relationships, #relationships-<id>, #company-<id>, #reports, #report-<yyyy-mm>, #documents, #data ----
+// ---- Routing: #overview, #analysis, #contracts, #companies, #platforms, #relationships, #relationships-<id>, #company-<id>, #reports, #report-<yyyy-mm>, #documents, #data ----
 function route() {
   const hash = decodeURIComponent(location.hash.slice(1)) || 'overview';
-  const [view, nav] = hash.startsWith('company-') ? [() => company(hash.slice(8)), 'companies'] : hash.startsWith('report-') ? [() => report(hash.slice(7)), 'reports'] : hash.startsWith('relationships-') ? [() => relation(hash.slice(14)), 'relationships'] : [{ overview, contracts, companies, platforms, relationships, reports, documents, data }[hash] ?? overview, hash];
+  const [view, nav] = hash.startsWith('company-') ? [() => company(hash.slice(8)), 'companies'] : hash.startsWith('report-') ? [() => report(hash.slice(7)), 'reports'] : hash.startsWith('relationships-') ? [() => relation(hash.slice(14)), 'relationships'] : [{ overview, analysis, contracts, companies, platforms, relationships, reports, documents, data }[hash] ?? overview, hash];
   main.replaceChildren(...view().flat().filter(Boolean));
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === `#${nav}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
