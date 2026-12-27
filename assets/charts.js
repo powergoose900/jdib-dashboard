@@ -84,10 +84,45 @@ export function treemap(items, label, W, H, text) {
         s('rect', { x: bx + 1, y: by + 1, width: Math.max(1, bw - 2), height: Math.max(1, bh - 2), rx: 3, fill: 'var(--gold)' }),
         ...names.map((l, k) => s('text', { x: bx + 11, y: by + 24 + k * 18, class: 'on', style: 'font-size:15px;font-weight:600' }, l)),
         names.length ? s('text', { x: bx + 11, y: by + 24 + names.length * 18, class: 'on' }, [text(r.p), text(r.p).split(', ')[0]].find(t => t.length <= room + 2) ?? '') : ''));
+      if (r.p.part) {
+        const q = r.p.part, ph = Math.max(1, (bh - 2) * Math.min(1, q.share)), py = by + bh - 1 - ph, label = ph > 17 && by + 24 + names.length * 18 < py + 4 && [q.short, q.short.split(' ')[1]].find(t => t.length <= room + 2);
+        el.append(mark(q, `${r.p.name}. ${q.text}`, s('rect', { x: bx + 1, y: Math.min(py, by + bh - 15), width: Math.max(1, bw - 2), height: Math.max(14, ph), fill: 'transparent' }),
+          s('rect', { x: bx + 1, y: py, width: Math.max(1, bw - 2), height: ph, rx: Math.min(3, ph / 2), fill: q.segment ? 'var(--seg)' : 'var(--ink)' }),
+          label ? s('text', { x: bx + 11, y: py + ph / 2 + 5, class: 'on' }, label) : ''));
+      }
     }
     if (w >= ht) { x += thick; w -= thick; } else { y += thick; ht -= thick; }
     todo = todo.slice(row.length);
   }
+  return el;
+}
+
+// One stacked bar per company. parts are drawn in a fixed order and color.
+export function stackBars(rows, label, text) {
+  const W = innerWidth < 860 ? 340 : 520, row = 46, el = svg(W, rows.length * row + 4, label), max = Math.max(...rows.map(r => r.value)) || 1, room = W - 150, color = ['var(--gold)', 'var(--ink)', 'var(--seg)'];
+  rows.forEach((r, i) => {
+    const y = i * row;
+    let x = 0;
+    const bars = r.parts.map((v, k) => { if (!v) return ''; const w = Math.max(2, v / max * room), b = s('rect', { x, y: y + 20, width: w, height: 16, rx: Math.min(3, w / 2), fill: color[k] }); x += w + 2; return b; });
+    el.append(mark(r, `${r.name}: ${text(r)}`, s('rect', { x: 0, y, width: W, height: 42, fill: 'transparent' }), s('text', { x: 0, y: y + 14 }, r.name), ...bars, s('text', { x: x + 6, y: y + 33 }, text(r))));
+  });
+  return el;
+}
+
+// Columns with no names, one per company, so any number fits. pick() names the selected one; mid draws the middle value.
+export function overviewBars(rows, label, mid) {
+  const W = 340, H = 300, top = 20, v = rows.map(r => r.value), max = Math.max(0, ...v), min = Math.min(0, ...v), span = max - min || 1, full = H - top - 20, base = top + max / span * full, step = W / rows.length, bw = Math.max(1, Math.min(26, step - 2));
+  const el = svg(W, H, label), marks = [];
+  const pick = i => { rows[i].pick(); marks.forEach((g, k) => g.classList.toggle('dim', k !== i)); };
+  rows.forEach((r, i) => {
+    const len = Math.max(2, Math.abs(r.value) / span * full), g = mark({ open: () => pick(i) }, `${r.name}: ${fmt(r.value)}%`, s('rect', { x: i * step, y: 0, width: step, height: H, fill: 'transparent' }),
+      s('rect', { x: i * step + (step - bw) / 2, y: r.value < 0 ? base : base - len, width: bw, height: len, rx: Math.min(3, bw / 3), fill: r.value < 0 ? 'var(--ink)' : 'var(--gold)' }));
+    g.addEventListener('pointerenter', () => pick(i));
+    g.addEventListener('focus', () => pick(i));
+    marks.push(g);
+  });
+  el.append(...marks, s('line', { x1: 0, x2: W, y1: base, y2: base, stroke: 'var(--edge)' }), s('text', { x: 0, y: 12, class: 'q' }, `Highest ${fmt(max ? Math.max(...v) : v[0])}%`), s('text', { x: W, y: H - 3, 'text-anchor': 'end', class: 'q' }, `Lowest ${fmt(Math.min(...v))}%`));
+  if (mid !== null) { const y = base - mid / span * full; el.append(s('line', { x1: 0, x2: W, y1: y, y2: y, stroke: 'var(--orange)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4', 'pointer-events': 'none' }), s('text', { x: W, y: y - 5, 'text-anchor': 'end', class: 'o', 'pointer-events': 'none' }, `Middle company ${fmt(mid)}%`)); }
   return el;
 }
 
@@ -168,13 +203,19 @@ export function lineChart(series, label) {
     // A missing year breaks the line instead of being bridged.
     q.points.forEach((p, i) => {
       const prev = q.points[i - 1];
-      if (i && p.value !== null && prev.value !== null) el.append(s('line', { x1: X(i - 1), y1: Y(prev.value), x2: X(i), y2: Y(p.value), stroke: q.color, 'stroke-width': 2, ...(q.dash ? { 'stroke-dasharray': '6 5' } : {}) }));
+      // Restated year: the old series ends at the figure first reported, and the new one starts at the restated figure.
+      if (p.first) {
+        const y = Y(p.first.value);
+        if (prev?.value != null) el.append(s('line', { x1: X(i - 1), y1: Y(prev.value), x2: X(i), y2: y, stroke: q.color, 'stroke-width': 2, ...(q.dash ? { 'stroke-dasharray': '6 5' } : {}) }));
+        if (!k) el.append(s('line', { x1: X(i), x2: X(i), y1: 14, y2: base, stroke: 'var(--orange)', 'stroke-width': 1.5, 'stroke-dasharray': '3 4' }), s('text', { x: X(i) + 8, y: 14, class: 'o' }, 'Restated from here'));
+        el.append(mark(p.first, `${p.x}, as first reported: ${fmt(p.first.value)}%`, s('circle', { cx: X(i), cy: y, r: 5, fill: 'var(--panel)', stroke: q.color, 'stroke-width': 2 }), s('text', { x: X(i) - 9, y: y + (k ? 20 : -9), 'text-anchor': 'end' }, `${fmt(p.first.value)}%`)));
+      } else if (i && p.value !== null && prev.value !== null) el.append(s('line', { x1: X(i - 1), y1: Y(prev.value), x2: X(i), y2: Y(p.value), stroke: q.color, 'stroke-width': 2, ...(q.dash ? { 'stroke-dasharray': '6 5' } : {}) }));
     });
     q.points.forEach((p, i) => {
       if (p.value === null) { el.append(mark(p, `${p.x}: ${p.open ? 'N/A' : 'not collected'}`, s('text', { x: X(i), y: base - 10, 'text-anchor': 'middle', class: p.open ? 'o' : 'q' }, p.open ? 'N/A' : '–'))); return; }
       el.append(mark(p, `${p.x}: ${fmt(p.value)}%`, s('circle', { cx: X(i), cy: Y(p.value), r: 14, fill: 'transparent' }),
         s('circle', { cx: X(i), cy: Y(p.value), r: 5, fill: q.color, stroke: 'var(--panel)', 'stroke-width': 2 }),
-        s('text', { x: X(i), y: Y(p.value) + (k ? 24 : -13), 'text-anchor': 'middle' }, `${fmt(p.value)}%`)));
+        s('text', p.first ? { x: X(i) + 9, y: Y(p.value) + (k ? 21 : -9) } : { x: X(i), y: Y(p.value) + (k ? 24 : -13), 'text-anchor': 'middle' }, `${fmt(p.value)}%`)));
     });
   });
   return wide(el);

@@ -1,0 +1,18 @@
+company_id,fiscal_year,value_jpy_million,contract_count,status,na_reason,footnote,source_id,location,second_check
+mhi,FY2023,1680300,255,published,,"Contract awards, not revenue. Rank 1.",S010,top-20 table,matched
+mhi,FY2024,1456700,238,published,,"Contract awards, not revenue. Rank 1.",S011,top-20 table,matched
+mhi,FY2025,972400,210,published,,"Contract awards, not revenue. Rank 1.",S012,top-20 table,matched
+mhi,FY2021,,,N/A,not found,The FY2023 list gives only ranks for these years (1 and 1). The older lists were not at the matching addresses.,S010,top-20 table,not repeated
+mhi,FY2022,,,N/A,not found,The FY2023 list gives only ranks for these years (1 and 1). The older lists were not at the matching addresses.,S010,top-20 table,not repeated
+melco,FY2023,268500,126,published,,"Contract awards, not revenue. Rank 4.",S010,top-20 table,matched
+melco,FY2024,495600,139,published,,"Contract awards, not revenue. Rank 3.",S011,top-20 table,matched
+melco,FY2025,528400,122,published,,"Contract awards, not revenue. Rank 2.",S012,top-20 table,matched
+khi,FY2023,388600,155,published,,"Contract awards, not revenue. Rank 2.",S010,top-20 table,matched
+khi,FY2024,638300,133,published,,"Contract awards, not revenue. Rank 2.",S011,top-20 table,matched
+khi,FY2025,330800,84,published,,"Contract awards, not revenue. Rank 3.",S012,top-20 table,matched
+nec,FY2023,295400,271,published,,"Contract awards, not revenue. Rank 3.",S010,top-20 table,matched
+nec,FY2024,311700,282,published,,"Contract awards, not revenue. Rank 4.",S011,top-20 table,matched
+nec,FY2025,290200,192,published,,"Contract awards, not revenue. Rank 4.",S012,top-20 table,matched
+fujitsu,FY2023,209600,139,published,,"Contract awards, not revenue. Rank 5.",S010,top-20 table,matched
+fujitsu,FY2024,173600,144,published,,"Contract awards, not revenue. Rank 5.",S011,top-20 table,matched
+fujitsu,FY2025,136200,115,published,,"Contract awards, not revenue. Rank 6.",S012,top-20 table,matched

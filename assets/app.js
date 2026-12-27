@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
-import { barChart, countChart, lineChart, rankBars, shareBars, siteMap, treemap } from './charts.js';
+import { barChart, countChart, lineChart, overviewBars, rankBars, shareBars, siteMap, stackBars, treemap } from './charts.js';
 
-const VERSION = '0.4.1';
+const VERSION = '0.5';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -17,7 +17,7 @@ const FIELDS = {
   'Defense segment finances': { file: 'facts', test: r => r.topic === 'defense finances' },
   'Foreign defense revenue': { file: 'facts', test: r => r.measure === 'Foreign defense revenue' },
   'Sector split': { file: 'sector_shares', test: () => true },
-  'Contracts': { file: 'contracts', test: r => r.status !== 'N/A' || r.kind === 'award' },
+  'Contracts': { file: 'contracts', test: () => true },
   'Systems and services': { file: 'platforms', test: () => true },
   'Defense subsidiaries': { file: 'subsidiaries', test: () => true },
   'Facilities': { file: 'facilities', test: () => true },
@@ -30,7 +30,7 @@ let db, japan;
 const core = { companies: [], sector: '', category: '', group: '', hq: '' };
 // Filters that belong to one page only.
 const extra = { q: '', company_type: '', ownership_category: '', has: '', year: '' }, sys = { q: '', lifecycle: '', kind: '' };
-const size = { by: 'Revenue' }, ken = { name: '' };
+const con = { q: '', year: '', customer: '', month: '' }, ken = { name: '' }, lead = { year: '' };
 
 // Text always goes in as text nodes, so nothing in the data can become markup.
 function h(tag, props = {}, ...kids) {
@@ -50,17 +50,18 @@ const bn = r => bnText(r.value_num / 1000);
 
 // ---- Source details ----
 function show(title, r) {
-  const s = db.source[r.source_id], also = db.source[r.lifecycle_source_id ?? r.position_source_id];
+  const s = db.source[r.source_id], also = db.source[r.lifecycle_source_id ?? r.position_source_id ?? r.announced_source_id];
   const row = (k, v) => v ? [h('dt', {}, k), h('dd', {}, v)] : [];
   detail.replaceChildren(
     h('h2', {}, title),
     h('dl', {},
       row('Status', r.status === 'N/A' ? `N/A: ${r.na_reason}` : cap(r.status ?? 'published')),
       row('Period', [r.period_label ?? r.as_of, r.period_start && r.period_end && r.period_label !== r.period_end ? `(${r.period_start} to ${r.period_end})` : ''].join(' ').trim()),
+      row('Date', r.contract_id && `${r.contract_date || r.fiscal_year} (${r.date_basis})`), row('Value', r.contract_id && r.value_jpy && `¥${Number(r.value_jpy).toLocaleString('en-US')}`), row('Original amount', r.value_original), row('Method', r.method),
       row('Unit', r.unit === 'JPY million' ? 'Shown in billions of yen; stored in millions of yen' : r.unit),
-      row('Basis', r.basis), row('System status', r.lifecycle && `${r.lifecycle}. ${r.lifecycle_basis}`), row('Map position', r.position_basis), row('Tax', r.tax_basis), row('Note', r.footnote),
+      row('Basis', r.basis), row('System status', r.lifecycle && `${r.lifecycle}. ${r.lifecycle_basis}`), row('Map position', r.position_basis), row('Tax', r.tax_basis === 'as listed' ? 'As listed. Lists do not state it; two contracts we could compare include consumption tax.' : r.tax_basis), row('Note', r.footnote),
       row('Source', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)),
-      also && also !== s ? row(r.lifecycle ? 'Status source' : 'Position source', h('a', { href: also.url, target: '_blank', rel: 'noopener' }, also.title)) : [],
+      also && also !== s ? row(r.lifecycle ? 'Status source' : r.contract_id ? 'Also announced' : 'Position source', h('a', { href: also.url, target: '_blank', rel: 'noopener' }, also.title)) : [],
       row('Where', r.location), row('Published', s.published + (s.date_note ? ` (${s.date_note.toLowerCase()})` : '')),
       row('Checked', s.checked), row('Source type', s.source_type),
       row('Second check', { matched: 'Read again and matched', 'not repeated': 'Read once' }[r.second_check])),
@@ -127,7 +128,7 @@ const link = c => h('a', { href: `#company-${c.company_id}`, class: 'co' }, c.na
 
 const inState = (id, state) => db.platforms.filter(p => p.company_id === id && p.lifecycle === state).length;
 const subsOf = id => db.subsidiaries.filter(x => x.company_id === id && x.status !== 'N/A');
-const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 const newest = (id, m) => latest(id, m) ?? factsOf(id, m).at(-1);
 const labelled = (name, el) => h('label', {}, name, el);
 function select(state, key, opts, any, draw) {
@@ -145,7 +146,7 @@ const picked = () => db.companies.filter(inCore);
 const systemsOf = list => { const ids = new Set(list.map(c => c.company_id)); return db.platforms.filter(p => ids.has(p.company_id) && (!core.sector || p.domain === core.sector) && (!core.category || p.category === core.category)); };
 const uniq = (list, k) => [...new Set(list.map(r => r[k]).filter(Boolean))].sort();
 const reset = (...sets) => sets.forEach(o => Object.keys(o).forEach(k => { o[k] = Array.isArray(o[k]) ? [] : ''; }));
-function only(o) { reset(core, extra, sys); Object.assign(core, o); }
+function only(o) { reset(core, extra, sys, con); Object.assign(core, o); }
 // A searchable checklist, so it still works with hundreds of companies.
 function companyPicker(draw) {
   const head = h('summary', {}), list = h('div', { class: 'options' });
@@ -183,29 +184,37 @@ function popup(title, ...kids) {
 }
 // Each company with its newest figure, and what selecting it opens.
 const newestFor = (list, m) => list.map(c => { const r = newest(c.company_id, m); return { c, r, name: c.name_en, known: !!r && has(r), value: r && has(r) ? +r.value_num : null, open: () => r ? show(`${c.name_en}: ${m}`, r) : go(c) }; });
+// Known defense revenue for the same year as the revenue figure. Ministry sales come first because the segment figure also holds space and exports.
+function defenseOf(id, year) {
+  for (const m of ['Sales to Ministry of Defense', 'Defense & Space revenue']) { const r = at(id, m, year); if (r && has(r)) return { r, m, segment: m === 'Defense & Space revenue' }; }
+  return null;
+}
 function sizes(list) {
-  const out = h('div'), phone = innerWidth < 860;
-  const draw = () => {
-    const rows = newestFor(list, size.by);
-    const groups = [['Established', 'Established'], ['Startup', 'Startups and newcomers']].filter(([g]) => list.some(c => c.group === g));
-    // Only as many boxes as can carry a readable name. The rest are one line that opens a table.
-    const most = phone ? 8 : groups.length > 1 ? 12 : 24;
-    const box = (group, name) => {
-      const some = rows.filter(x => x.c.group === group && x.value > 0).sort((a, b) => b.value - a.value), rest = some.slice(most);
-      const sum = a => a.reduce((t, x) => t + x.value, 0) / 1000;
-      const items = some.slice(0, most).map(x => ({ name: x.name, value: x.value / 1000, note: x.r.period_label, open: x.open }));
-      return h('div', {}, h('h3', {}, `${name}: ${some.length ? `${yen(sum(some))} across ${plural(some.length, 'company', 'companies')}` : 'none reported'}`),
-        items.length ? treemap(items, `${name} by ${size.by.toLowerCase()}`, phone ? 320 : groups.length > 1 ? 540 : 1100, phone ? 260 : 340, x => `${yen(x.value)}, ${x.note}`) : null,
-        rest.length ? h('p', { class: 'small', style: 'margin-top:8px' }, `The ${most} largest are drawn. `, h('button', { class: 'link', onclick: () => popup(`${name}: all ${some.length}`, table([{ t: 'Company', f: x => link(x.c) }, { t: `${size.by}, ¥\u00a0billion`, n: 1, f: x => val(bn(x.r), x.name, x.r) }], some)) }, `${rest.length} more companies`), ` add ${yen(sum(rest))}.`) : null);
-    };
-    out.replaceChildren(
-      h('div', { class: groups.length > 1 ? 'halves' : undefined }, groups.map(g => box(...g))),
-      h('p', { class: 'soft small', style: 'margin-top:10px' }, 'Bigger box, bigger figure. Each group has its own scale, so do not compare box sizes between the two groups. Latest published year; fiscal years differ. Select a box for its source.'),
-      absent(rows.filter(x => !x.known), 'Not reported, so not drawn') ?? '',
-      h('p', { class: 'note' }, 'Private companies and startups often do not report revenue. They may be underrepresented here, and their figures are not reported rather than zero.'));
+  const phone = innerWidth < 860, rows = newestFor(list, 'Revenue').map(x => ({ ...x, def: x.known ? defenseOf(x.c.company_id, x.r.period_label) : null }));
+  const groups = [['Established', 'Established'], ['Startup', 'Startups and newcomers']].filter(([g]) => list.some(c => c.group === g));
+  const share = x => x.def.r.value_num / x.value * 100, kind = x => x.def.segment ? `${x.def.r.subject || 'Defense & Space'} segment` : 'Ministry of Defense';
+  // Only as many boxes as can carry a readable name. The rest are one line that opens a table.
+  const most = phone ? 8 : groups.length > 1 ? 12 : 24;
+  const cols = [{ t: 'Company', s: x => x.name, f: x => link(x.c) }, { t: 'Revenue, ¥\u00a0billion', n: 1, s: x => x.value, f: x => [val(bn(x.r), `${x.name}: Revenue`, x.r), h('span', { class: 'ja' }, x.r.period_label)] },
+    { t: 'Known defense revenue, ¥\u00a0billion', n: 1, s: x => x.def && +x.def.r.value_num, f: x => x.def ? [val(bn(x.def.r), `${x.name}: ${x.def.m}`, x.def.r), h('span', { class: 'ja' }, kind(x))] : h('span', { class: 'soft small' }, 'Not reported') },
+    { t: 'Part of revenue, %', n: 1, s: x => x.def && share(x), f: x => x.def ? `${fmt(share(x))}%` : '' }];
+  const box = (group, name) => {
+    const some = rows.filter(x => x.c.group === group && x.value > 0).sort((a, b) => b.value - a.value), rest = some.slice(most);
+    const sum = a => a.reduce((t, x) => t + x.value, 0) / 1000;
+    const items = some.slice(0, most).map(x => ({ name: x.name, value: x.value / 1000, note: x.r.period_label, open: x.open,
+      part: x.def && { share: share(x) / 100, segment: x.def.segment, open: () => show(`${x.name}: ${x.def.m}`, x.def.r), text: `${kind(x)}: ${yen(x.def.r.value_num / 1000)}, ${fmt(share(x))}% of revenue`, short: `Defense ${fmt(share(x))}%` } }));
+    return h('div', {}, h('h3', {}, `${name}: ${some.length ? `${yen(sum(some))} across ${plural(some.length, 'company', 'companies')}` : 'none reported'}`),
+      items.length ? treemap(items, `${name} by revenue`, phone ? 320 : groups.length > 1 ? 540 : 1100, phone ? 260 : 340, x => `${yen(x.value)}, ${x.note}`) : null,
+      rest.length ? h('p', { class: 'small', style: 'margin-top:8px' }, `The ${most} largest are drawn. `, h('button', { class: 'link', onclick: () => popup(`${name}: all ${some.length}`, table(cols, some)) }, `${rest.length} more companies`), ` add ${yen(sum(rest))}.`) : null);
   };
-  draw();
-  return h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, 'Companies by size'), h('div', { class: 'filters', style: 'margin:0' }, labelled('Size boxes by', select(size, 'by', [['Revenue', 'Company revenue'], ['Sales to Ministry of Defense', 'Sales to Ministry of Defense']], '', draw)))), out);
+  return h('div', { class: 'panel' }, h('h2', {}, 'Companies by revenue, and how much of it is defense'),
+    h('p', { class: 'soft small' }, 'Box size is total revenue. The section at the bottom of a box is the defense revenue the company reports, drawn to the same scale.'),
+    h('div', { class: 'key' }, h('span', {}, h('i', { class: 'sq' }), 'Total revenue'), h('span', {}, h('i', { class: 'sq b' }), 'Sales to the Ministry of Defense'), h('span', {}, h('i', { class: 'sq seg' }), 'Defense and space segment sales (also holds space and other work)')),
+    h('div', { class: groups.length > 1 ? 'halves' : undefined }, groups.map(g => box(...g))),
+    h('p', { class: 'soft small', style: 'margin-top:10px' }, 'Each group has its own scale, so do not compare box sizes between the two groups. Latest published year; fiscal years differ. No colored section means no defense figure is published, not that there is none.'),
+    h('details', { class: 'absent' }, h('summary', {}, 'Show these figures as a table'), table(cols, rows.filter(x => x.known).sort((a, b) => b.value - a.value))),
+    absent(rows.filter(x => !x.known), 'Revenue not reported, so not drawn') ?? '',
+    h('p', { class: 'note' }, 'Private companies and startups often do not report revenue. They may be underrepresented here, and their figures are not reported rather than zero.'));
 }
 // Active systems counted once each, whatever the number of units built.
 function tally(rows, key) {
@@ -250,6 +259,100 @@ function ratio(list, m, title, text, about) {
     absent(rows.filter(x => !x.known), 'No published figure'));
 }
 
+// Every company as one unnamed bar. Pointing at, tapping or focusing a bar names it.
+function profits(list) {
+  const rows = newestFor(list, MARGIN), known = rows.filter(x => x.known).sort((a, b) => b.value - a.value), read = h('p', { class: 'readout', role: 'status' });
+  const above = known.filter(x => x.value > 0).length, mid = known.length % 2 ? known[known.length >> 1]?.value : known.length ? (known[known.length / 2 - 1].value + known[known.length / 2].value) / 2 : 0;
+  const pick = x => read.replaceChildren(...x ? [h('b', {}, x.name), ` ${fmt(x.value)}% of revenue, ${x.r.period_label}. `, h('button', { class: 'link', onclick: x.open }, 'See source')] : ['Select a bar to see the company.']);
+  pick();
+  return h('div', { class: 'panel' }, h('h2', {}, 'Is it profitable?'), h('p', { class: 'soft small' }, 'Net profit as % of revenue, latest year. One bar per company, highest first. Below the line is a loss.'),
+    known.length ? [h('p', {}, `${above} of ${known.length} made a profit.`), read, overviewBars(known.map(x => ({ name: x.name, value: x.value, pick: () => pick(x) })), 'Net profit as % of revenue, one bar per company', known.length > 2 ? mid : null)] : h('p', {}, 'No published figures for these companies.'),
+    absent(rows.filter(x => !x.known), 'No published figure'));
+}
+
+// ---- Contracts ----
+const million = v => fmt(v / 1e6, v < 1e7 ? 2 : v < 1e9 ? 1 : 0), listed = c => c.source_id[0] === 'L';
+const kindOf = c => !listed(c) ? 2 : c.customer === 'ATLA central procurement' ? 0 : 1;
+const KINDS = ['ATLA central procurement', 'Other ministry offices', 'Announced by companies only'];
+const lastMonth = () => db.contracts.filter(listed).map(c => c.contract_date.slice(0, 7)).sort().at(-1);
+const fiscal = () => uniq(db.contracts.filter(listed), 'fiscal_year').reverse();
+const partYear = y => { const m = lastMonth(); return +m.slice(0, 4) - (m.slice(5) < '04') === +y.slice(2) && m.slice(5) !== '03' ? `${y}, April to ${new Date(`${m}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' })}` : y; };
+const full = () => fiscal().find(y => partYear(y) === y);
+const worth = list => list.reduce((t, c) => t + (c.counts_toward_total === 'yes' ? +c.value_jpy : 0), 0) / 1e9;
+const contractKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'sq' }), KINDS[0]), h('span', {}, h('i', { class: 'sq b' }), KINDS[1]), h('span', {}, h('i', { class: 'sq seg' }), KINDS[2]));
+function openContracts(ids, year = '', month = '') { only({ companies: ids }); Object.assign(con, { q: '', customer: '', year, month }); if (location.hash === '#contracts') route(); else location.hash = 'contracts'; }
+// Awards by company for one year, split by where the contract was found.
+function awardBars(list, year, open) {
+  const mine = db.contracts.filter(c => !year || c.fiscal_year === year), groups = [['Established', 'Established'], ['Startup', 'Startups and newcomers']].filter(([g]) => list.some(c => c.group === g));
+  const per = list.map(c => { const some = mine.filter(x => x.company_id === c.company_id), parts = [0, 1, 2].map(k => worth(some.filter(x => kindOf(x) === k))); return { c, name: c.name_en, some, parts, value: parts[0] + parts[1] + parts[2], open: () => open(c) }; });
+  const silent = list.flatMap(c => mine.filter(x => x.company_id === c.company_id && x.status === 'N/A').map(x => ({ name: `${c.name_en}: ${x.title_en}`, open: () => show(`${c.name_en}: ${x.title_en}`, x) })));
+  return h('div', {}, contractKey(),
+    h('div', { class: groups.length > 1 ? 'halves' : undefined }, groups.map(([g, name]) => { const some = per.filter(x => x.c.group === g && x.value).sort((a, b) => b.value - a.value); return h('div', {}, h('h3', {}, `${name}, ¥ billion`), some.length ? expand(some, 10, q => stackBars(q, `${name}: contract awards, ¥ billion`, x => `${bnText(x.value)} (${plural(x.some.filter(k => k.status !== 'N/A').length, 'contract')})`)) : h('p', {}, 'No awards found.')); })),
+    silent.length ? h('details', { class: 'absent' }, h('summary', {}, `Announced without an amount, so not drawn: ${silent.length}`), h('div', { class: 'chips' }, silent.map(x => h('button', { onclick: x.open }, x.name)))) : null,
+    absent(per.filter(x => !x.some.length).map(x => ({ name: x.name, open: x.open })), 'No awards found'));
+}
+const AWARDS = 'Awards are the full value of contracts signed that year, not revenue. A contract can be paid over several years. Subsidiaries are included in the parent.';
+function leadPanel(list) {
+  const out = h('div');
+  lead.year ||= full();
+  const draw = () => {
+    const ids = new Set(list.map(c => c.company_id)), some = db.contracts.filter(c => ids.has(c.company_id) && c.fiscal_year === lead.year && listed(c));
+    out.replaceChildren(h('p', { class: 'lead' }, h('b', {}, `${yen(worth(some))}`), ` in ${plural(some.length, 'contract')} on the Ministry of Defense’s published lists.`),
+      awardBars(list, lead.year, c => openContracts([c.company_id], lead.year)),
+      partYear(lead.year) !== lead.year ? h('p', { class: 'note' }, 'This year is not complete. Many of the largest contracts are signed in February and March, so do not compare it with a full year.') : '');
+  };
+  draw();
+  return h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, 'Defense contract awards by company'), h('div', { class: 'filters', style: 'margin:0' }, labelled('Fiscal year (April to March)', select(lead, 'year', fiscal().map(y => [y, partYear(y)]), '', draw)))),
+    h('p', { class: 'soft small' }, `${AWARDS} Select a bar to see the contracts.`), out, h('p', { class: 'small' }, h('button', { class: 'link', onclick: () => openContracts(core.companies, lead.year) }, 'See every contract')));
+}
+function contractTable(rows, named = true, step = 50) {
+  const title = c => `${db.company[c.company_id].name_en}: ${c.title_en || c.title_ja}`;
+  return table([{ t: 'Date', s: c => c.contract_date || null, f: c => c.contract_date ? [h('span', { class: 'd' }, c.contract_date), c.date_basis !== 'signed' ? h('span', { class: 'ja' }, cap(c.date_basis)) : null] : c.fiscal_year === 'Not stated' ? 'Not stated' : [c.fiscal_year, h('span', { class: 'ja' }, 'Year only')] },
+    { t: 'Contract', s: c => c.title_en || c.title_ja, f: c => [c.title_en ? val(c.title_en, title(c), { ...c, status: 'published' }) : h('span', { lang: 'ja' }, val(c.title_ja, title(c), { ...c, status: 'published' })), c.title_en && c.title_ja ? h('span', { class: 'ja', lang: 'ja' }, c.title_ja) : null, c.subsidiary ? h('span', { class: 'ja' }, `By ${c.subsidiary}`) : null] },
+    ...(named ? [{ t: 'Company', s: c => db.company[c.company_id].name_en, f: c => link(db.company[c.company_id]) }] : []),
+    { t: 'Buyer', s: c => c.customer, f: c => [c.customer, c.role !== 'prime' ? h('span', { class: 'ja' }, `Role: ${c.role}`) : null] }, { t: 'How it was awarded', s: c => c.method, f: c => c.method },
+    { t: 'Value, ¥\u00a0million', n: 1, s: c => c.value_jpy === '' ? null : +c.value_jpy, f: c => [val(million(+c.value_jpy), title(c), c), c.value_original ? h('span', { class: 'ja' }, c.value_original) : null, listed(c) || c.status === 'N/A' ? null : h('span', { class: 'ja' }, c.tax_basis === 'not stated' ? 'Tax basis not stated' : cap(c.tax_basis))] }], rows, step);
+}
+function contracts() {
+  const out = h('div'), months = uniq(db.contracts.filter(listed).map(c => ({ m: c.contract_date.slice(0, 7) })), 'm').reverse();
+  const rowsNow = () => { const ids = new Set(picked().map(c => c.company_id)), q = con.q.toLowerCase();
+    return db.contracts.filter(c => ids.has(c.company_id) && (!con.year || c.fiscal_year === con.year) && (!con.month || c.contract_date.startsWith(con.month)) && (!con.customer || KINDS[kindOf(c)] === con.customer) && (!q || `${c.title_en} ${c.title_ja} ${c.customer} ${c.subsidiary} ${db.company[c.company_id].name_en}`.toLowerCase().includes(q))); };
+  const draw = () => {
+    const rows = rowsNow(), lists = rows.filter(listed), span = con.year ? months.filter(m => rows.some(c => c.contract_date.startsWith(m)) || +m.slice(0, 4) - (m.slice(5) < '04') === +con.year.slice(2)).reverse() : null;
+    const over = span ? span.map(m => ({ x: new Date(`${m}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }), some: lists.filter(c => c.contract_date.startsWith(m)), open: () => { con.month = con.month === m ? '' : m; route(); } })) : fiscal().reverse().map(y => ({ x: y, some: lists.filter(c => c.fiscal_year === y), open: () => { con.year = y; route(); } }));
+    out.replaceChildren(h('p', { role: 'status' }, h('b', {}, yen(worth(lists))), ` in ${plural(lists.length, 'contract')} on ministry lists`, rows.length > lists.length ? `, and ${rows.length - lists.length} more announced only by companies` : '', '.'),
+      con.month ? null : h('div', { class: 'panel' }, h('h2', {}, `Value signed by ${span ? 'month' : 'fiscal year'}, ¥ billion`), h('p', { class: 'soft small' }, `Ministry lists only. ${span ? 'Select a month to list its contracts.' : `${partYear(fiscal()[0])} only, so the last bar is not a full year. Select a year to see its months.`}`),
+        barChart(over.map(p => ({ ...p, value: worth(p.some) })), 'Contract value signed', { width: innerWidth < 860 ? 420 : 900 })),
+      h('div', { class: 'panel' }, h('h2', {}, 'Awards by company'), h('p', { class: 'soft small' }, AWARDS), awardBars(picked(), con.year, c => openContracts([c.company_id], con.year))),
+      h('div', { class: 'panel' }, h('h2', {}, 'Every contract'), h('p', { class: 'soft small' }, 'Values are in millions of yen, newest first. English titles are our own translations; titles not translated yet are shown in Japanese. Select a title or value for its source.'), rows.length ? contractTable(rows) : h('p', {}, 'No contract matches these filters.')),
+      matched(), covered());
+  };
+  const search = h('input', { id: 'f-q', type: 'search', placeholder: 'English or 日本語', oninput: e => { con.q = e.target.value; draw(); } });
+  search.value = con.q;
+  draw();
+  return [h('div', { class: 'head' }, h('h1', {}, 'Contracts'), csvBtn('jdib-contracts', rowsNow)),
+    h('p', {}, `Contracts signed from April 2023 to ${monthName(lastMonth())}, from the Ministry of Defense’s monthly lists, with other contracts the companies announced.`),
+    filterBar(draw, [labelled('Fiscal year', select(con, 'year', fiscal().map(y => [y, partYear(y)]), 'All', () => { con.month = ''; route(); })), labelled('Month', select(con, 'month', months.filter(m => !con.year || +m.slice(0, 4) - (m.slice(5) < '04') === +con.year.slice(2)).map(m => [m, monthName(m)]), 'All', route)), labelled('Found in', select(con, 'customer', KINDS, 'All', draw)), labelled('Search contracts', search)], con), out];
+}
+// Our sum of the monthly lists beside the agency's own yearly ranking.
+function matched() {
+  const rows = db.contract_totals.filter(has).map(t => { const some = db.contracts.filter(c => c.company_id === t.company_id && !c.subsidiary && c.fiscal_year === t.fiscal_year && kindOf(c) === 0), sum = worth(some); return { t, some, sum, gap: (sum / (t.value_jpy_million / 1000) - 1) * 100 }; }).sort((a, b) => a.t.fiscal_year < b.t.fiscal_year ? 1 : a.t.fiscal_year > b.t.fiscal_year ? -1 : b.t.value_jpy_million - a.t.value_jpy_million);
+  const worst = Math.max(...rows.map(r => Math.abs(r.gap)));
+  return h('details', { class: 'panel' }, h('summary', {}, h('b', {}, 'Check: do the monthly lists add up?')),
+    h('p', { class: 'small' }, `Each year the Acquisition, Technology & Logistics Agency (ATLA) publishes totals for its 20 largest contractors. Our sum of the monthly lists is within ${fmt(worst)}% in every case. The reason for the remaining gaps is not known. Parent companies only, central procurement only.`),
+    table([{ t: 'Year', f: r => r.t.fiscal_year }, { t: 'Company', f: r => link(db.company[r.t.company_id]) }, { t: 'ATLA total, ¥\u00a0billion', n: 1, f: r => val(bnText(r.t.value_jpy_million / 1000), `${db.company[r.t.company_id].name_en}: ATLA total, ${r.t.fiscal_year}`, r.t) }, { t: 'Our sum, ¥\u00a0billion', n: 1, f: r => bnText(r.sum) }, { t: 'Difference, %', n: 1, f: r => fmt(Math.abs(r.gap) < .05 ? 0 : r.gap) }, { t: 'ATLA contracts, count', n: 1, f: r => r.t.contract_count }, { t: 'Our contracts, count', n: 1, f: r => String(r.some.length) }], rows));
+}
+function covered() {
+  const w = db.contracts_withheld, n = w.reduce((t, r) => t + +r.contract_count, 0), v = w.reduce((t, r) => t + +r.value_jpy, 0) / 1e9;
+  return h('div', { class: 'panel' }, h('h2', {}, 'What these lists cover'), h('ul', {}, [
+    'Included: ATLA central procurement from April 2023; ATLA headquarters, its research centers and the ministry’s internal bureau from April 2024.',
+    'Not included: contracts signed by Self-Defense Force units, regional defense bureaus and test stations.',
+    `The ministry left the supplier’s name blank on ${n} contracts worth ${yen(v)}. They are not assigned to any company.`,
+    `The latest list is for ${monthName(lastMonth())}. Newer months are added when the ministry publishes them.`,
+    'Companies are matched by their government corporate number. Where a company also announced a listed contract, it is counted once.',
+    'Subcontracts, contracts with foreign governments and other announced contracts are shown in their own color because the ministry’s lists do not hold them.'].map(t => h('li', {}, t))));
+}
+
 // ---- Overview ----
 function overview() {
   const out = h('div'), issue = db.issues.map(i => i.issue).sort().at(-1);
@@ -257,16 +360,17 @@ function overview() {
   const draw = () => {
     const list = picked(), systems = systemsOf(list), ids = new Set(list.map(c => c.company_id)), count = g => list.filter(c => c.group === g).length;
     if (!list.length) return out.replaceChildren(h('p', { role: 'status' }, 'No company matches these filters.'));
-    const shares = newestFor(list, MOD), known = shares.filter(x => x.known).sort((a, b) => b.value - a.value), news = issueEvents(issue).filter(e => ids.has(e.company_id));
+    const shares = newestFor(list, MOD), known = shares.filter(x => x.known).sort((a, b) => b.value - a.value), news = issueEvents(issue).filter(e => about(e).some(id => ids.has(id)));
     out.replaceChildren(
       h('div', { class: 'tiles', role: 'status' }, tile(count('Established'), 'established company', 'established companies'), tile(count('Startup'), 'startup or newcomer', 'startups and newcomers'),
         tile(systems.filter(p => p.lifecycle === 'Active').length, 'active system or service', 'active systems and services'), tile(systems.filter(p => p.lifecycle === 'In development').length, 'system in development', 'systems in development'), tile(db.facilities.filter(f => ids.has(f.company_id) && f.site_status === 'Operating').length, 'operating site mapped', 'operating sites mapped')),
+      leadPanel(list),
       sizes(list),
       h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, 'What they make: systems by platform type'), h('a', { href: '#platforms' }, 'See every system')),
         h('p', { class: 'soft small' }, `${COUNTED} Select a column to see the systems.`),
         tally(systems, 'category').length ? byCategory(systems, name => { core.category = name; location.hash = 'platforms'; }) : h('p', {}, 'No systems match these filters.')),
       h('div', { class: 'three' },
-        ratio(list, MARGIN, 'Is it profitable?', v => `${fmt(v)}%`, 'Net profit as % of revenue, latest year. Below zero is a loss.'),
+        profits(list),
         ratio(list, BACKLOG, 'How much work is already ordered?', v => `${fmt(v)} times`, 'Order backlog divided by one year of revenue. A small company with one large contract gets a very high number.'),
         ratio(list, CAPEX, 'Is it investing in capacity?', v => `${fmt(v)}%`, 'Capital spending as % of revenue, latest year. Above 100% means it spent more than it earned in sales.')),
       h('p', { class: 'soft small' }, 'For the large manufacturers, backlog and capital spending cover the business segment that contains defense, where one is published. Select a bar to see what a figure covers.'),
@@ -275,7 +379,7 @@ function overview() {
         h('p', { class: 'soft small' }, 'Latest year with a published figure. Exports and other government customers are not included.'),
         known.length ? expand(known, 10, some => shareBars(some.map(x => ({ ...x, note: x.r.period_label })))) : h('p', {}, 'No published figures for these companies.'),
         absent(shares.filter(x => !x.known), 'No published figure') ?? ''),
-      h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, `Latest report: ${monthName(issue)}`), h('a', { href: `#report-${issue}` }, 'Open report')),
+      h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, `Latest report: ${monthName(issue)}`), h('a', { href: `#report-${issue}` }, 'Open report')), h('p', { class: 'soft small' }, RECENT),
         news.length ? news.slice(0, 5).map(e => eventRow(e)) : h('p', {}, 'No items for these companies.'), news.length > 5 ? h('p', { class: 'small' }, `${news.length - 5} more in the report.`) : null));
   };
   draw();
@@ -367,12 +471,16 @@ function company(id) {
   const c = db.company[id];
   if (!c) return [h('h1', {}, 'Company not found')];
   const ys = years().slice(-5), name = m => `${c.name_en}: ${m}`;
-  const series = m => ys.map(y => { const r = at(id, m, y); return { x: y.replace('FY20', 'FY'), value: r && has(r) ? +r.value_num : null, open: r && (() => show(name(`${m}, ${y}`), r)) }; });
-  const money = m => series(m).map(p => ({ ...p, value: p.value === null ? null : p.value / 1000 }));
+  // A figure as first reported, kept beside the restated one.
+  const before = (m, y) => { const r = db.facts.find(f => f.company_id === id && f.measure === m && f.period_label === y && f.basis === 'as first reported'); return r && { value: +r.value_num, open: () => show(name(`${m}, ${y}, as first reported`), r) }; };
+  const series = m => ys.map(y => { const r = at(id, m, y); return { x: y.replace('FY20', 'FY'), value: r && has(r) ? +r.value_num : null, open: r && (() => show(name(`${m}, ${y}`), r)), first: before(m, y) }; });
+  const money = m => series(m).map(p => ({ ...p, value: p.value === null ? null : p.value / 1000, first: p.first && { ...p.first, value: p.first.value / 1000 } }));
   const any = s => s.some(p => p.value !== null);
   const none = (m) => { const r = factsOf(id, m)[0]; return h('p', {}, r ? val('', name(m), r) : blank(), ` for every year. ${r?.footnote ?? ''}`); };
   const panel = (key, title, ...kids) => h('section', { class: 'panel', id: `s-${key}` }, h('h2', {}, title), ...kids);
   const mod = series(MOD), line = series(LINE), def = money('Defense & Space revenue'), modSales = money('Sales to Ministry of Defense');
+  // Says in words where a restatement breaks the series, with both figures.
+  const changed = (points, text) => { const p = points.find(q => q.first); return p ? h('p', { class: 'note' }, `${p.x} changed after it was first reported: `, h('button', { class: 'val', onclick: p.first.open }, text(p.first.value)), ' as first reported, ', h('button', { class: 'val', onclick: p.open }, text(p.value)), ` restated. ${at(id, 'Revenue', p.x.replace('FY', 'FY20'))?.footnote ?? ''} Earlier years were not restated, so do not compare across this line.`) : null; };
   const useLine = any(def);
   const line1 = factsOf(id, 'Defense & Space revenue')[0], lineName = line1?.subject || 'Defense & Space';
   const defTitle = useLine ? `${lineName} revenue, ¥ billion` : 'Sales to Ministry of Defense, ¥ billion';
@@ -387,6 +495,8 @@ function company(id) {
   const unitOf = m => { const u = finRows.find(r => r.measure === m && r.unit)?.unit ?? (/share|margin/i.test(m) ? '%' : m === BACKLOG ? 'times' : 'JPY million'); return u === 'JPY million' ? '¥ billion' : u === '%' ? (m.includes('share') || m === MARGIN ? '% of revenue' : '%') : u; };
   const firsts = finRows.filter(r => r.basis === 'as first reported');
 
+  const asOf = of('people').map(r => r.as_of).filter(d => /^\d{4}/.test(d)).sort().at(-1);
+  const timeline = db.events.filter(e => e.decision === 'include' && about(e).includes(id)).sort((a, b) => a.event_date < b.event_date ? 1 : -1);
   const body = [
     add('finances', 'Finances by year', 'finances', finRows,
       h('p', { class: 'small' }, 'Money is in billions of Japanese yen (¥ billion). ', h('span', { class: 'soft' }, c.fiscal_note)),
@@ -402,13 +512,10 @@ function company(id) {
       systemTable(of('platforms'), false, true)),
     add('sites', 'Facilities', 'facilities', of('facilities'), h('p', { class: 'soft small' }, 'Pins mark the city or town, not the exact address.'), h('div', { class: 'grid', style: 'margin-bottom:0' }, siteMap(japan, siteRows(of('facilities')), openSites), of('facilities').length ? siteTable(of('facilities'), false) : h('p', {}, 'No named site in Japan found in the sources read so far.'))),
     add('plants', 'Plants and capabilities', 'plants', facts('plants'), plants(facts('plants'), name, show1)),
-    add('contracts', 'Contracts', 'contracts', of('contracts'), h('p', { class: 'soft small' }, 'Values are in billions of Japanese yen. Contract awards are not revenue. Rows that repeat another award are marked and left out of totals.'),
-      table([{ t: 'Date or year', f: r => r.award_date || r.period_label }, { t: 'Contract', f: r => [r.title, r.subsidiary ? h('span', { class: 'ja' }, `By ${r.subsidiary}`) : null, r.contract_count ? h('span', { class: 'ja' }, `${r.contract_count} contracts`) : null, r.status !== 'N/A' && r.counts_toward_total === 'no' ? h('span', { class: 'ja' }, 'Not counted in totals') : null] }, { t: 'Customer', f: r => r.customer }, { t: 'Role', f: r => cap(r.role) },
-        { t: 'Value, ¥ billion', n: 1, f: r => [val(bnText(r.value_jpy_million / 1000), name(r.title), r), r.tax_basis !== 'not stated' ? h('span', { class: 'ja' }, r.tax_basis) : null] }],
-        of('contracts').sort((a, b) => (a.award_date || a.period_end) < (b.award_date || b.period_end) ? 1 : -1))),
-    add('people', 'Executives and board', 'people', of('people'), table([{ t: 'Name', f: r => [r.subsidiary ? h('span', { class: 'ja' }, r.subsidiary) : null, r.name_en || h('span', { lang: 'ja' }, r.name_ja), r.name_en && r.name_ja && r.name_ja !== r.name_en ? h('span', { class: 'ja', lang: 'ja' }, r.name_ja) : null] }, { t: 'Role', f: r => val(r.role, name(r.name_en || r.name_ja), r) }, { t: 'As of', f: r => r.as_of || '' }], of('people'))),
+    add('contracts', 'Contracts', 'contracts', of('contracts'), ...companyContracts(c, of('contracts'))),
+    add('people', 'Executives and board', 'people', of('people'), h('p', { class: 'soft small' }, `A snapshot, not a live list. ${asOf ? `The latest date in the sources is ${asOf}.` : 'The sources give no date.'}`), table([{ t: 'Name', f: r => [r.subsidiary ? h('span', { class: 'ja' }, r.subsidiary) : null, r.name_en || h('span', { lang: 'ja' }, r.name_ja), r.name_en && r.name_ja && r.name_ja !== r.name_en ? h('span', { class: 'ja', lang: 'ja' }, r.name_ja) : null] }, { t: 'Role', f: r => val(r.role, name(r.name_en || r.name_ja), r) }, { t: 'As of', f: r => cap(r.as_of || 'undated') }], of('people'))),
     add('owners', 'Largest shareholders', 'shareholders', of('shareholders'), h('p', { class: 'small' }, c.ownership_note), of('shareholders').length ? table([{ t: 'Shareholder', f: r => r.holder }, { t: 'Share, % of shares', n: 1, f: r => val(`${fmt(r.percent, 2)}%`, name(r.holder), r) }, { t: 'As of', f: r => r.as_of }], of('shareholders')) : null),
-    add('timeline', 'Timeline', 'timeline', of('events').filter(e => e.decision === 'include'), of('events').some(e => e.decision === 'include') ? of('events').filter(e => e.decision === 'include').sort((a, b) => a.event_date < b.event_date ? 1 : -1).map(e => eventRow(e, false)) : h('p', {}, 'No defense items found in the months covered so far.')),
+    add('timeline', 'Timeline', 'timeline', timeline, timeline.length ? timeline.map(e => eventRow(e, false, id)) : h('p', {}, 'No defense items found in the months covered so far.')),
   ];
   return [
     h('h1', {}, c.name_en, ' ', h('span', { lang: 'ja' }, c.name_ja)),
@@ -416,14 +523,22 @@ function company(id) {
     h('p', {}, `${c.makes}. Headquarters: ${c.hq_country}. Included because: `, why(c)),
     h('div', { class: 'jump' }, sections.map(([k, t]) => h('button', { onclick: () => document.getElementById(`s-${k}`).scrollIntoView() }, t))),
     h('div', { class: 'grid' },
-      panel('rev', 'Company revenue, ¥ billion', any(money('Revenue')) ? barChart(money('Revenue'), 'Company revenue') : none('Revenue')),
+      panel('rev', 'Company revenue, ¥ billion', any(money('Revenue')) ? [barChart(money('Revenue'), 'Company revenue'), changed(money('Revenue'), v => yen(v))] : none('Revenue')),
       panel('def', defTitle, useLine ? h('p', { class: 'soft small' }, line1.footnote) : null, any(useLine ? def : modSales) ? barChart(useLine ? def : modSales, defTitle) : none(MOD))),
     any(mod) || any(line) ? h('div', { class: 'panel' }, h('h2', {}, 'Defense share of company revenue, %'),
       any(line) ? h('div', { class: 'key' }, h('span', {}, h('i'), `${lineName} (calculated)`), h('span', {}, h('i', { class: 'dash' }), 'Ministry of Defense (published)')) : h('p', { class: 'soft small' }, 'Ministry of Defense sales, as published.'),
-      lineChart(any(line) ? [{ points: line, color: 'var(--gold)' }, { points: mod, color: 'var(--ink)', dash: true }] : [{ points: mod, color: 'var(--gold)' }], 'Defense share of company revenue')) : null,
+      lineChart(any(line) ? [{ points: line, color: 'var(--gold)' }, { points: mod, color: 'var(--ink)', dash: true }] : [{ points: mod, color: 'var(--gold)' }], 'Defense share of company revenue'), changed(any(line) ? line : mod, v => `${fmt(v)}%`)) : null,
     glance(id, c, money, any, name, facts('plants')),
     ...body,
   ];
+}
+function companyContracts(c, rows) {
+  if (!rows.length) return [h('p', {}, 'No contract was found in the ministry’s lists or the company’s announcements.')];
+  const years = [...fiscal(), ...uniq(rows, 'fiscal_year').filter(y => !fiscal().includes(y))], of = (y, k) => rows.filter(r => r.fiscal_year === y && kindOf(r) === k && r.status !== 'N/A');
+  const cell = k => ({ t: `${KINDS[k]}, ¥\u00a0billion`, n: 1, f: y => { const s = of(y, k); const silent = rows.filter(r => r.fiscal_year === y && kindOf(r) === k && r.status === 'N/A').length, more = silent ? h('span', { class: 'ja' }, `${silent} without an amount`) : null;
+    return s.length ? [bnText(worth(s)), h('span', { class: 'ja' }, plural(s.length, 'contract')), more] : more ?? h('span', { class: 'soft small' }, k === 1 && y === 'FY2023' ? 'Lists start April 2024' : 'None found'); } });
+  return [h('p', { class: 'soft small' }, AWARDS), table([{ t: 'Fiscal year signed', f: y => /^FY/.test(y) ? h('button', { class: 'link', onclick: () => openContracts([c.company_id], fiscal().includes(y) ? y : '') }, partYear(y)) : y }, cell(0), cell(1), cell(2)], years),
+    h('h3', {}, 'Newest contracts'), contractTable(rows, false, 10), h('p', { class: 'small' }, h('button', { class: 'link', onclick: () => openContracts([c.company_id]) }, 'Search and filter these contracts'))];
 }
 // Subsidiaries named by a source as doing defense or government security work. Their figures are already inside the parent's.
 function subsidiaries(id, name) {
@@ -467,12 +582,14 @@ function plants(rows, name, show1) {
 
 // ---- Monthly reports ----
 const monthName = m => new Date(`${m}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const issueEvents = (m, d = 'include') => db.events.filter(e => e.issue === m && e.decision === d).sort((a, b) => a.event_date < b.event_date ? -1 : 1);
+const RECENT = 'Most recent events, newest first. They are not ranked by importance.';
+const about = e => [e.company_id, ...(e.also_company_ids ? e.also_company_ids.split(';') : [])];
+const issueEvents = (m, d = 'include') => db.events.filter(e => e.issue === m && e.decision === d).sort((a, b) => a.event_date < b.event_date ? 1 : a.event_date > b.event_date ? -1 : 0);
 const cite = e => val(e.headline, e.headline, { ...e, status: 'published', period_label: e.event_date });
-function eventRow(e, named = true) {
-  const c = db.company[e.company_id];
+function eventRow(e, named = true, here = e.company_id) {
+  const others = named === false ? about(e).filter(id => id !== here) : about(e), tags = others.flatMap((id, i) => [i ? ', ' : ' ', link(db.company[id])]);
   return h('div', { class: 'event' },
-    h('div', {}, h('span', { class: 'soft small' }, `${e.event_date} `), e.category ? h('span', { class: 'tag' }, cap(e.category)) : null, named === false ? null : [' ', link(c)]),
+    h('div', {}, h('span', { class: 'soft small' }, `${e.event_date} `), e.category ? h('span', { class: 'tag' }, cap(e.category)) : null, named === false && tags.length ? h('span', { class: 'soft small' }, ' With') : null, tags),
     h('p', {}, h('b', {}, cite(e))), e.summary ? h('p', {}, e.summary) : null,
     h('p', { class: 'soft small' }, e.subsidiary ? `Subsidiary: ${e.subsidiary}. ` : '', `Published ${e.published_date}.`, named === 'reason' ? ` ${e.reason}` : ''));
 }
@@ -483,13 +600,13 @@ function compare() {
   const months = db.issues.map(i => i.issue).sort().slice(-12), n = (m, test) => issueEvents(m).filter(test).length;
   const points = k => months.map(m => ({ x: shortMonth(m), value: n(m, e => e.category === k), open: () => { location.hash = `report-${m}`; } }));
   const counts = (first, rows, test) => table([first, ...months.map(m => ({ t: shortMonth(m), n: 1, f: r => String(n(m, e => test(r, e))) }))], rows, 15);
-  const named = db.companies.filter(c => months.some(m => n(m, e => e.company_id === c.company_id)));
-  return h('div', { class: 'panel' }, h('h2', {}, 'How the months compare'), h('p', { class: 'soft small' }, 'Number of items in each report. More items means more news was found, not more spending.'),
+  const named = db.companies.filter(c => months.some(m => n(m, e => about(e).includes(c.company_id))));
+  return h('div', { class: 'panel' }, h('h2', {}, 'How the months compare'), h('p', { class: 'soft small' }, 'Number of items in each report. More items means more news was found, not more spending. An event about two companies counts once in the totals and is shown for both companies.'),
     h('div', { class: 'three', style: 'margin-bottom:0' },
       h('div', {}, h('div', { class: 'key' }, h('span', {}, h('i', { class: 'sq' }), 'Defense'), h('span', {}, h('i', { class: 'sq b' }), 'Government security')),
         barChart([{ name: 'Defense', points: points('defense'), color: 'var(--gold)' }, { name: 'Government security', points: points('government security'), color: 'var(--ink)' }], 'Items by month', { digits: 0, width: 340 })),
       counts({ t: 'Kind of item', f: t => cap(t) }, ['all items', ...TYPES], (t, e) => t === 'all items' || e.event_type === t),
-      counts({ t: 'Company', f: link }, named, (c, e) => e.company_id === c.company_id)));
+      counts({ t: 'Company', f: link }, named, (c, e) => about(e).includes(c.company_id))));
 }
 function reports() {
   const cell = i => {
@@ -498,11 +615,20 @@ function reports() {
     return h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, h('a', { href: `#report-${i.issue}` }, monthName(i.issue))), h('a', { href: `#report-${i.issue}` }, 'Open report')),
       h('p', { class: 'soft small' }, `${plural(items.length, 'item')}: ${Object.entries(kinds).map(([k, n]) => `${n} ${k}`).join(', ')}.`),
       h('p', {}, i.summary),
-      h('h3', {}, 'Highlights'),
-      h('ul', {}, items.slice(0, 5).map(e => h('li', {}, cite(e), h('span', { class: 'soft small' }, ` ${db.company[e.company_id].name_en}, ${e.event_date}`)))),
+      i.issue <= lastMonth() ? h('p', { class: 'small' }, `Contracts signed: ${yen(worth(db.contracts.filter(c => listed(c) && c.contract_date.startsWith(i.issue))))}, from the ministry’s lists.`) : null,
+      h('h3', {}, 'Most recent items'), h('p', { class: 'soft small' }, RECENT),
+      h('ul', {}, items.slice(0, 5).map(e => h('li', {}, cite(e), h('span', { class: 'soft small' }, ` ${about(e).map(id => db.company[id].name_en).join(' and ')}, ${e.event_date}`)))),
       items.length > 5 ? h('p', { class: 'small' }, `And ${items.length - 5} more in the report.`) : null);
   };
   return [h('h1', {}, 'Monthly reports'), compare(), db.issues.slice().sort((a, b) => a.issue < b.issue ? 1 : -1).map(cell)];
+}
+// Contracts the ministry lists for one month, largest first.
+function signed(m) {
+  const rows = db.contracts.filter(c => listed(c) && c.contract_date.startsWith(m)).sort((a, b) => b.value_jpy - a.value_jpy);
+  const title = h('h2', {}, 'Contracts signed this month');
+  if (m > lastMonth()) return h('section', { class: 'panel' }, title, h('p', {}, `The Ministry of Defense had not published its ${monthName(m)} contract lists when this was last checked. The latest is ${monthName(lastMonth())}.`));
+  return h('section', { class: 'panel' }, h('div', { class: 'head' }, title, h('button', { class: 'link', onclick: () => openContracts([], '', m) }, 'Open in Contracts')),
+    h('p', {}, `${yen(worth(rows))} in ${plural(rows.length, 'contract')} with ${plural(new Set(rows.map(c => c.company_id)).size, 'company', 'companies')} covered here. Largest first.`), contractTable(rows, true, 10));
 }
 function report(m) {
   const i = db.issues.find(x => x.issue === m);
@@ -512,7 +638,9 @@ function report(m) {
     h('div', { class: 'head' }, h('h1', {}, monthName(m)), csvBtn(`jdib-report-${m}`, () => db.events.filter(e => e.issue === m))),
     h('p', { class: 'soft' }, `Items published ${i.covers_from} to ${i.covers_to}.`),
     i.summary ? h('p', {}, i.summary) : null,
+    h('p', { class: 'soft small' }, 'An event about two companies appears once, under the first, with a link to the other.'),
     db.companies.filter(c => now.some(e => e.company_id === c.company_id)).map(c => h('section', { class: 'panel' }, h('h2', {}, link(c)), now.filter(e => e.company_id === c.company_id).map(e => eventRow(e, false)))),
+    signed(m),
     late.length ? h('section', { class: 'panel' }, h('h2', {}, 'Late additions'), h('p', { class: 'soft small' }, 'Older events first published this month.'), late.map(e => eventRow(e))) : null,
     check.length ? h('section', { class: 'panel' }, h('h2', {}, 'Needs check'), check.map(e => eventRow(e, 'reason'))) : null,
     i.note ? h('p', { class: 'small' }, i.note) : null,
@@ -539,13 +667,15 @@ function documents() {
 
 // ---- Data and sources ----
 function data() {
-  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'awards and yearly totals', people: 'executives and board', shareholders: 'largest holders', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
+  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
   return [
     h('h1', {}, 'Data and sources'),
     coverage(),
     h('div', { class: 'panel' }, h('h2', {}, 'How figures are defined'), h('ul', {},
       [['Ministry of Defense share', 'sales to the ministry divided by company revenue, as published in annual reports. Used for comparisons. Companies may omit customers below 10% of sales.'],
         ['Defense & Space share', 'the company’s own Defense & Space revenue divided by company revenue. Calculated here, and it includes space.'],
+        ['Contract award', 'the full value of a contract in the year it was signed. It is not revenue and is not added to revenue.'],
+        ['Contract lists', 'read from the ministry’s own files and matched by corporate number. Values are as listed.'],
         ['Active system', 'a source says it is in use, in production, ordered, or a service it now runs. “Status not stated” means the company lists it but no source found says so.'],
         ['System count', 'distinct systems and services, not units built. Different versions named separately by the company count separately.'],
         ['Sector of a system', 'where it is used from. A missile fired from an aircraft counts as air. Cyber covers software, networks and computing.'],
@@ -560,7 +690,7 @@ function data() {
         ['Sector on the Companies page', 'based on the systems and services listed for the company, not on its share of revenue.'],
         ['SIPRI figures', 'a third-party estimate. Information from the Stockholm International Peace Research Institute (SIPRI), sipri.org.'],
         ['EDINET filings', 'figures were selected and edited for this site from filings on EDINET.']].map(([k, v]) => h('li', {}, h('b', {}, `${k}: `), v)))),
-    h('div', { class: 'panel' }, h('h2', {}, 'Download everything'), table([{ t: 'File', f: k => FILES[k] }, { t: 'Contains', f: k => about[k] }, { t: 'Rows, count', n: 1, f: k => String(db[k].length) }, { t: '', f: k => h('button', { class: 'btn quiet', onclick: () => download(`jdib-${k}`, db[k], !['sources', 'issues'].includes(k)) }, 'CSV') }], Object.keys(FILES))),
+    h('div', { class: 'panel' }, h('h2', {}, 'Download everything'), table([{ t: 'File', f: k => FILES[k] }, { t: 'Contains', f: k => about[k] }, { t: 'Rows, count', n: 1, f: k => String(db[k].length) }, { t: '', f: k => h('button', { class: 'btn quiet', onclick: () => download(`jdib-${k}`, db[k], !['sources', 'issues', 'contracts_withheld'].includes(k)) }, 'CSV') }], Object.keys(FILES))),
     h('div', { class: 'panel' }, h('h2', {}, `Sources (${db.sources.length})`), table([{ t: 'Document', f: s => h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title) }, { t: 'Type', f: s => cap(s.source_type) }, { t: 'Published', f: s => s.published }, { t: 'Checked', f: s => s.checked }], db.sources)),
   ];
 }
@@ -578,15 +708,16 @@ function coverage() {
       { t: 'Missing for', f: r => r.no.length ? r.no.slice(0, 5).map(c => `${c.name_en} (${why(c, r.f)})`).join('; ') + (r.no.length > 5 ? `; and ${r.no.length - 5} more` : '') : h('span', { class: 'soft' }, 'None') }], rows));
 }
 
-// ---- Routing: #overview, #companies, #platforms, #company-<id>, #reports, #report-<yyyy-mm>, #documents, #data ----
+// ---- Routing: #overview, #contracts, #companies, #platforms, #company-<id>, #reports, #report-<yyyy-mm>, #documents, #data ----
 function route() {
   const hash = decodeURIComponent(location.hash.slice(1)) || 'overview';
-  const [view, nav] = hash.startsWith('company-') ? [() => company(hash.slice(8)), 'companies'] : hash.startsWith('report-') ? [() => report(hash.slice(7)), 'reports'] : [{ overview, companies, platforms, reports, documents, data }[hash] ?? overview, hash];
+  const [view, nav] = hash.startsWith('company-') ? [() => company(hash.slice(8)), 'companies'] : hash.startsWith('report-') ? [() => report(hash.slice(7)), 'reports'] : [{ overview, contracts, companies, platforms, reports, documents, data }[hash] ?? overview, hash];
   main.replaceChildren(...view().flat().filter(Boolean));
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === `#${nav}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
 try {
   [db, japan] = await Promise.all([load(), fetch('assets/japan.json').then(r => r.json())]);
+  document.getElementById('version-top').textContent = `Version ${VERSION}, in progress`;
   document.getElementById('version').textContent = `Version ${VERSION}. ${db.companies.length} companies, ${db.issues.length} monthly reports. Sources last checked ${db.sources.map(s => s.checked).sort().at(-1)}.`;
   route();
   matchMedia('(max-width:860px)').addEventListener('change', route);

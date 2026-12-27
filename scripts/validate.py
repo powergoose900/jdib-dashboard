@@ -14,7 +14,8 @@ DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 VALUES = {  # columns that hold the row's value
     "facts": ["value_num", "value_text"],
-    "contracts": ["value_jpy_million"],
+    "contracts": ["value_jpy"],
+    "contract_totals": ["value_jpy_million"],
     "sector_shares": ["air_pct", "land_pct", "sea_pct", "space_pct"],
     "people": ["name_ja"],
     "shareholders": ["percent"],
@@ -117,6 +118,42 @@ def check():
         for i, r in enumerate(read(name), start=2):
             if r["subsidiary"] and (r["company_id"], r["subsidiary"]) not in owned:
                 errors.append(f"{name} line {i}: subsidiary {r['subsidiary']!r} is not in subsidiaries.csv")
+
+    contracts = read("contracts")
+    seen = set()
+    for i, r in enumerate(contracts, start=2):
+        where = f"contracts line {i}"
+        if r["contract_id"] in seen:
+            errors.append(f"{where}: repeats {r['contract_id']}")
+        seen.add(r["contract_id"])
+        if not r["title_en"] and not r["title_ja"]:
+            errors.append(f"{where}: no title")
+        if r["contract_date"]:
+            if not DAY.fullmatch(r["contract_date"]):
+                errors.append(f"{where}: bad date")
+            elif r["fiscal_year"] != f"FY{int(r['contract_date'][:4]) - (r['contract_date'][5:7] < '04')}":
+                errors.append(f"{where}: fiscal year does not match its date")
+        elif r["date_basis"] not in ("year only", "not stated"):
+            errors.append(f"{where}: no date and no reason")
+        if r["announced_source_id"] and r["announced_source_id"] not in ids:
+            errors.append(f"{where}: unknown announcement source")
+        if r["value_jpy"] and is_number(r["value_jpy"]) and float(r["value_jpy"]) <= 0:
+            errors.append(f"{where}: value must be positive")
+
+    # The monthly lists must add up to the agency's own yearly totals.
+    for t in read("contract_totals"):
+        if t["status"] == "N/A":
+            continue
+        rows = [r for r in contracts if r["company_id"] == t["company_id"] and not r["subsidiary"]
+                and r["fiscal_year"] == t["fiscal_year"] and r["customer"] == "ATLA central procurement"]
+        total, listed = float(t["value_jpy_million"]) * 1e6, sum(float(r["value_jpy"]) for r in rows)
+        if abs(listed / total - 1) > 0.03 or abs(len(rows) - int(t["contract_count"])) > 3:
+            errors.append(f"contracts: {t['company_id']} {t['fiscal_year']} is {listed:.0f} in {len(rows)} contracts, but the yearly total is {total:.0f} in {t['contract_count']}")
+
+    for r in read("events"):
+        for other in filter(None, r["also_company_ids"].split(";")):
+            if other not in company_ids or other == r["company_id"]:
+                errors.append(f"events {r['event_id']}: unknown second company {other!r}")
 
     for i, r in enumerate(read("documents"), start=2):
         where = f"documents line {i}"
