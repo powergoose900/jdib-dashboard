@@ -796,3 +796,13 @@ terradrone,ownership,Foreign shareholding,,2026-05-25,,2026-05-25,,Under 10%,,pu
 khi,ownership,"Foreign entities and individuals, share held",,2026-03-31,,2026-03-31,33.4,,%,calculated,,,33.32% entities + 0.11% individuals.,S099,,matched
 nec,ownership,"Foreign entities and individuals, share held",,2026-03-31,,2026-03-31,45.1,,%,calculated,,,45.02% entities + 0.06% individuals.,S113,,matched
 qps,plants,Satellites operating in orbit,,2026-10-14,,2026-10-14,11,,satellites,published,,,,S170,,matched
+mhi,group size,Subsidiaries in the group,,FY2025,,2026-03-31,246,,companies,published,,,Consolidated subsidiaries.,S001,pp.8-9,not repeated
+melco,group size,Subsidiaries in the group,,FY2025,,2026-03-31,256,,companies,published,,,Consolidated subsidiaries.,S092,p.6,not repeated
+khi,group size,Subsidiaries in the group,,FY2025,,2026-03-31,136,,companies,published,,,"All subsidiaries, as counted in the business overview.",S099,,not repeated
+nec,group size,Subsidiaries in the group,,FY2025,,2026-03-31,252,,companies,published,,,Consolidated subsidiaries.,S113,p.5,not repeated
+fujitsu,group size,Subsidiaries in the group,,FY2025,,2026-03-31,224,,companies,published,,,Consolidated subsidiaries.,S117,p.5,not repeated
+synspective,group size,Subsidiaries in the group,,FY2025,,2025-12-31,4,,companies,published,,,Consolidated subsidiaries.,S015,p.14,not repeated
+qps,group size,Subsidiaries in the group,,Year to May 2026,,2026-05-31,1,,companies,published,,,Consolidated subsidiaries.,S122,,not repeated
+axelspace,group size,Subsidiaries in the group,,Year to May 2026,,2026-05-31,2,,companies,published,,,Consolidated subsidiaries.,S125,p.8,not repeated
+astroscale,group size,Subsidiaries in the group,,Year to April 2026,,2026-04-30,6,,companies,published,,,Consolidated subsidiaries.,S127,p.8,not repeated
+terradrone,group size,Subsidiaries in the group,,Year to January 2026,,2026-01-31,10,,companies,published,,,Consolidated subsidiaries. The Ukraine and Estonia companies joined later.,S133,,not repeated

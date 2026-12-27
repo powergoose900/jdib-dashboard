@@ -24,6 +24,7 @@ VALUES = {  # columns that hold the row's value
     "facilities": ["site"],
     "subsidiaries": ["name_en"],
     "relationships": ["percent"],
+    "holding_reports": ["percent"],
 }
 
 
@@ -132,6 +133,18 @@ def check():
             errors.append(f"owners line {i}: needs a source, a known kind and a country or 'Not stated'")
         if (r["country"] == "Not stated") == bool(r["country_basis"]):
             errors.append(f"owners line {i}: a country needs a basis, and 'Not stated' has none")
+        if r["group_owner"] and (r["group_owner"] not in named or r["group_source_id"] not in ids):
+            errors.append(f"owners line {i}: its group needs its own row and a source")
+    filed = set()
+    for i, r in enumerate(read("holding_reports"), start=2):
+        if r["owner"] not in named | company_ids or not DAY.fullmatch(r["as_of"]) or not DAY.fullmatch(r["filed"]) or r["current"] not in ("yes", "no"):
+            errors.append(f"holding_reports line {i}: needs a known owner, full dates and current yes or no")
+        if r["current"] == "yes" and (r["company_id"], r["owner"]) in filed:
+            errors.append(f"holding_reports line {i}: keep only the latest report per holder")
+        if r["current"] == "yes":
+            filed.add((r["company_id"], r["owner"]))
+        elif not r["footnote"]:
+            errors.append(f"holding_reports line {i}: say why it is not drawn")
     links = set()
     for i, r in enumerate(read("relationships"), start=2):
         if not {r["owner"], r["owned"]} <= named | company_ids or r["owner"] == r["owned"]:

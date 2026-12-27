@@ -99,12 +99,13 @@ export function treemap(items, label, W, H, text) {
 
 // One stacked bar per company. parts are drawn in a fixed order and color.
 export function stackBars(rows, label, text) {
-  const W = innerWidth < 860 ? 340 : 520, row = 46, el = svg(W, rows.length * row + 4, label), max = Math.max(...rows.map(r => r.value)) || 1, room = W - 150, color = ['var(--gold)', 'var(--ink)', 'var(--seg)'];
+  const W = innerWidth < 860 ? 340 : 520, row = rows.some(r => r.ref) ? 66 : 46, el = svg(W, rows.length * row + 4, label), max = Math.max(...rows.map(r => Math.max(r.value, r.ref?.value ?? 0))) || 1, room = W - (row > 46 ? 190 : 150), color = ['var(--gold)', 'var(--ink)', 'var(--seg)'];
   rows.forEach((r, i) => {
     const y = i * row;
     let x = 0;
     const bars = r.parts.map((v, k) => { if (!v) return ''; const w = Math.max(2, v / max * room), b = s('rect', { x, y: y + 20, width: w, height: 16, rx: Math.min(3, w / 2), fill: color[k] }); x += w + 2; return b; });
     el.append(mark(r, `${r.name}: ${text(r)}`, s('rect', { x: 0, y, width: W, height: 42, fill: 'transparent' }), s('text', { x: 0, y: y + 14 }, r.name), ...bars, s('text', { x: x + 6, y: y + 33 }, text(r))));
+    if (r.ref) { const w = Math.max(3, r.ref.value / max * room); el.append(mark(r.ref, `${r.name}: ${r.ref.text}`, s('rect', { x: 0, y: y + 39, width: W, height: 18, fill: 'transparent' }), s('rect', { x: .75, y: y + 41.75, width: w - 1.5, height: 10.5, rx: 2, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5 }), s('text', { x: w + 6, y: y + 52, class: 'q' }, r.ref.text))); }
   });
   return el;
 }
@@ -249,7 +250,7 @@ export function shareBars(rows) {
 function layout(nodes, links, aspect) {
   const near = new Map(nodes.map(n => [n.id, new Set()]));
   for (const l of links) { near.get(l.a).add(l.b); near.get(l.b).add(l.a); }
-  const moves = n => n.big || near.get(n.id).size !== 1, bodies = nodes.filter(moves), at = new Map(bodies.map(n => [n.id, { n, leaves: [] }]));
+  const moves = n => n.big || n.mid || near.get(n.id).size !== 1, bodies = nodes.filter(moves), at = new Map(bodies.map(n => [n.id, { n, leaves: [] }]));
   for (const n of nodes) if (!moves(n)) { const host = at.get([...near.get(n.id)][0]); if (host) host.leaves.push(n); else { bodies.push(n); at.set(n.id, { n, leaves: [] }); } }
   const list = [...at.values()].sort((a, b) => near.get(b.n.id).size - near.get(a.n.id).size || (a.n.id < b.n.id ? -1 : 1));
   list.forEach((b, i) => {
@@ -260,7 +261,7 @@ function layout(nodes, links, aspect) {
       some.forEach((n, k) => { const t = turn + 2 * Math.PI * k / some.length - Math.PI / 2; b.ring.push([n, r * Math.cos(t), r * Math.sin(t)]); });
       r += 16; turn += .3;
     }
-    b.r = b.ring.length ? r - 6 : b.n.big ? 16 : 9;
+    b.r = b.ring.length ? r - 6 : b.n.big ? 16 : b.n.mid ? 12 : 9;
     const q = i * 2.39996, d = 46 * Math.sqrt(i);
     b.x = d * Math.cos(q) * aspect; b.y = d * Math.sin(q);
   });
@@ -291,29 +292,51 @@ export function relationMap(nodes, links, wideness, hint) {
   const x0 = Math.min(...all.map(p => p[0] - p[2])) - pad, x1 = Math.max(...all.map(p => p[0] + p[2])) + pad, y0 = Math.min(...all.map(p => p[1] - p[2])) - pad, y1 = Math.max(...all.map(p => p[1] + p[2])) + pad;
   const W = Math.max(x1 - x0, wideness * .7), H = y1 - y0, left = (x0 + x1 - W) / 2, z = W / wideness, el = s('svg', { viewBox: `${left} ${y0} ${W} ${H}`, role: 'group', 'aria-label': 'Map of ownership links between companies' });
   const lines = links.map(l => { const [a, b] = [spot.get(l.a), spot.get(l.b)]; return s('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: l.sub ? 'var(--seg)' : 'var(--ink)', 'stroke-width': 1.3, 'vector-effect': 'non-scaling-stroke', opacity: .6, ...dash(l) }); });
+  // While a dot is pointed at, each of its lines shows the share, and the name of the other end if the map has no room for it.
+  const label = n => {
+    shares.replaceChildren();
+    if (!n) return;
+    const [cx, cy] = spot.get(n.id), put = [[cx - 14, cy - 14, 28, 28], ...names.filter(g => !g.classList.contains('dim')).map(g => g.boxOf)], mine = links.filter(l => l.share && (l.a === n.id || l.b === n.id));
+    for (const l of mine.sort((a, b) => parseFloat(b.share) - parseFloat(a.share))) {
+      const id = l.a === n.id ? l.b : l.a, other = nodes.find(k => k.id === id), [x, y, r] = spot.get(id), d = Math.hypot(x - cx, y - cy) || 1, ux = (x - cx) / d, uy = (y - cy) / d, k = 14 * z;
+      const full = named.has(id) ? l.share : `${other.label ?? other.name} ${l.share}`, tries = [];
+      for (const text of [full, l.share]) {
+        const w = text.length * 13 * z * .6;
+        if (r) for (const back of [Math.min(r + 14 * z, d / 2), d / 2, d * .65]) tries.push([x - ux * back - w / 2, y - uy * back - k / 2, w, k, text]);
+        else for (const side of [ux >= -.2 ? 9 : -9 - w, ux < 0 ? 9 : -9 - w]) for (const shift of [0, uy < 0 ? -k : k]) tries.push([x + side, y - k / 2 + shift, w, k, text]);
+      }
+      const box = tries.find(q => q[0] > left && q[0] + q[2] < left + W && put.every(t => q[0] + q[2] < t[0] || q[0] > t[0] + t[2] || q[1] + q[3] < t[1] || q[1] > t[1] + t[3])) ?? tries.at(-1);
+      put.push(box);
+      shares.append(s('text', { x: box[0], y: box[1] + k * .85, class: 'halo', 'stroke-width': 5 * z, style: `font-size:${13 * z}px;font-weight:600;stroke:var(--panel)` }, box[4]));
+    }
+  };
   const point = n => {
     const on = n && new Set([n.id, ...links.flatMap(l => l.a === n.id ? [l.b] : l.b === n.id ? [l.a] : [])]);
     marks.forEach((g, i) => g.classList.toggle('dim', !!on && !on.has(nodes[i].id)));
     lines.forEach((g, i) => g.classList.toggle('dim', !!on && links[i].a !== n.id && links[i].b !== n.id));
+    names.forEach(g => g.classList.toggle('dim', !!on)); if (on) for (const id of on) if (named.has(id)) names[named.get(id)].classList.remove('dim');
+    label(n);
     hint(n);
   };
   const marks = nodes.map(n => {
-    const [x, y] = spot.get(n.id), g = mark(n, n.text, s('circle', { cx: x, cy: y, r: 8, fill: 'transparent' }), dot(n, x, y, n.big ? 13 : 5.5, n.color ? 1.5 : 1.8));
+    const [x, y] = spot.get(n.id), g = mark(n, n.text, s('circle', { cx: x, cy: y, r: 8, fill: 'transparent' }), dot(n, x, y, n.big ? 13 : n.mid ? 9 : 5.5, n.color ? 1.5 : 1.8));
     g.addEventListener('pointerenter', e => e.pointerType === 'mouse' && point(n)); g.addEventListener('focus', () => point(n));
     return g;
   });
   el.addEventListener('pointerleave', () => point(null));
   // Names go where nothing else is. Companies first, then shared owners by number of links. The rest are named when pointed at.
-  const size = 13 * z, count = id => links.filter(l => l.a === id || l.b === id).length, wanted = nodes.filter(k => k.big || count(k.id) > 1), taken = nodes.map(n => { const [x, y] = spot.get(n.id), r = n.big ? 14 : 6; return [x - r, y - r, 2 * r, 2 * r, !n.big]; }), names = [];
+  const size = 13 * z, count = id => links.filter(l => l.a === id || l.b === id).length, wanted = nodes.filter(k => k.big || k.mid || count(k.id) > 1), taken = nodes.map(n => { const [x, y] = spot.get(n.id), r = n.big ? 14 : n.mid ? 10 : 6; return [x - r, y - r, 2 * r, 2 * r, !n.big]; }), names = [], named = new Map(), shares = s('g', { 'pointer-events': 'none' });
   const free = (q, loose) => q[0] > left && q[0] + q[2] < left + W && q[1] > y0 - 6 && q[1] + q[3] < y1 + 6 && taken.every(t => (loose && t[4]) || q[0] + q[2] < t[0] || q[0] > t[0] + t[2] || q[1] + q[3] < t[1] || q[1] > t[1] + t[3]);
-  for (const n of wanted.sort((a, b) => !!b.big - !!a.big || count(b.id) - count(a.id))) {
-    const [x, y, r] = spot.get(n.id), w = n.name.length * size * .56, k = size * 1.15, g = n.big ? 15 : 8;
+  for (const n of wanted.sort((a, b) => !!b.big - !!a.big || !!b.mid - !!a.mid || count(b.id) - count(a.id))) {
+    const [x, y, r] = spot.get(n.id), text = n.label ?? n.name, w = text.length * size * .56, k = size * 1.15, g = n.big ? 15 : n.mid ? 12 : 8;
     const places = [[x - w / 2, y - r - k - 1], [x - w / 2, y + r + 2], [x + g, y - k / 2], [x - g - w, y - k / 2], [x + r + 2, y - k / 2], [x - r - 2 - w, y - k / 2], [x + g, y - k - 4], [x + g, y + 4], [x - g - w, y - k - 4], [x - g - w, y + 4], [x + r, y - r - k], [x - r - w, y - r - k], [x + r, y + r], [x - r - w, y + r]].map(p => [...p, w, k]);
     // With few companies every name is shown, even if it has to cover a small dot.
     const place = places.find(q => free(q)) ?? (wanted.length < 60 ? places.find(q => free(q, true)) : null);
     if (!place) continue;
     taken.push(place);
-    names.push(s('text', { x: place[0], y: place[1] + size * .9, class: 'halo', 'pointer-events': 'none', 'stroke-width': 3 * z, style: `font-size:${size}px;stroke:var(--panel)${n.big ? ';font-weight:600' : ''}` }, n.name));
+    named.set(n.id, names.length);
+    names.push(s('text', { x: place[0], y: place[1] + size * .9, class: 'halo', 'pointer-events': 'none', 'stroke-width': 3 * z, style: `font-size:${size}px;stroke:var(--panel)${n.big ? ';font-weight:600' : ''}` }, text));
+    names.at(-1).boxOf = place;
   }
   // A tap near a small dot counts as a tap on it.
   el.addEventListener('click', e => {
@@ -321,7 +344,7 @@ export function relationMap(nodes, links, wideness, hint) {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM().inverse()), best = nodes.map(n => [Math.hypot(spot.get(n.id)[0] - p.x, spot.get(n.id)[1] - p.y), n]).sort((a, b) => a[0] - b[0])[0];
     if (best && best[0] < 24 * z) best[1].open();
   });
-  el.append(...lines, ...marks, ...names);
+  el.append(...lines, ...marks, ...names, shares);
   return el;
 }
 
@@ -332,7 +355,7 @@ export function ownerTree(node, owners, owned, wideness) {
   const line = (d, r) => s('path', { d, fill: 'none', stroke: r.sub ? 'var(--seg)' : 'var(--ink)', 'stroke-width': 1.5, opacity: .7, ...dash(r) });
   const entry = (r, x, y, end) => {
     const most = Math.floor((end ? x - 16 : W - x - 16) / 7.6), name = r.node.name.length > most ? `${r.node.name.slice(0, most - 1)}…` : r.node.name, tx = x + (end ? -14 : 14), a = { x: tx, 'text-anchor': end ? 'end' : 'start' }, wd = Math.max(name.length * 7.6, 60);
-    return [mark(r.node, r.node.text, s('rect', { x: end ? tx - wd : x - 10, y: y - 16, width: wd + 26, height: 21, fill: 'transparent' }), dot(r.node, x, y, r.node.big ? 9 : 6), s('text', { ...a, y: y - 1, style: 'font-size:14px;font-weight:600' }, name)),
+    return [mark(r.node, r.node.text, s('rect', { x: end ? tx - wd : x - 10, y: y - 16, width: wd + 26, height: 21, fill: 'transparent' }), dot(r.node, x, y, r.node.big ? 9 : r.node.mid ? 8 : 6), s('text', { ...a, y: y - 1, style: 'font-size:14px;font-weight:600' }, name)),
       mark({ open: r.source }, `Source: ${r.node.name}, ${r.share}`, s('rect', { x: end ? tx - 220 : tx, y: y + 4, width: 220, height: 18, fill: 'transparent' }), s('text', { ...a, y: y + 16, class: 'q', style: 'text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px' }, r.share))];
   };
   if (phone) {
