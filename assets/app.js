@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
-import { barChart, countChart, lineChart, overviewBars, rankBars, shareBars, siteMap, stackBars, treemap } from './charts.js';
+import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, treemap } from './charts.js';
 
-const VERSION = '0.5.1';
+const VERSION = '0.6.0';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -30,7 +30,7 @@ let db, japan;
 const core = { companies: [], sector: '', category: '', group: '', hq: '' };
 // Filters that belong to one page only.
 const extra = { q: '', company_type: '', ownership_category: '', has: '', year: '' }, sys = { q: '', lifecycle: '', kind: '' };
-const con = { q: '', year: '', customer: '', month: '' }, ken = { name: '' }, lead = { year: '' };
+const con = { q: '', year: '', customer: '', month: '' }, ken = { name: '' }, lead = { year: '' }, web = { by: 'category', who: 'all' };
 
 // Text always goes in as text nodes, so nothing in the data can become markup.
 function h(tag, props = {}, ...kids) {
@@ -57,7 +57,7 @@ function show(title, r) {
     h('dl', {},
       row('Status', r.status === 'N/A' ? `N/A: ${r.na_reason}` : cap(r.status ?? 'published')),
       row('Period', [r.period_label ?? r.as_of, r.period_start && r.period_end && r.period_label !== r.period_end ? `(${r.period_start} to ${r.period_end})` : ''].join(' ').trim()),
-      row('Date', r.contract_id && `${r.contract_date || r.fiscal_year} (${r.date_basis})`), row('Value', r.contract_id && r.value_jpy && `¥${Number(r.value_jpy).toLocaleString('en-US')}`), row('Original amount', r.value_original), row('Method', r.method),
+      row('Date', r.contract_id && `${r.contract_date || r.fiscal_year} (${r.date_basis})`), row('Value', r.contract_id && r.value_jpy && `¥${Number(r.value_jpy).toLocaleString('en-US')}`), row('Share owned', r.share_text), row('Original amount', r.value_original), row('Method', r.method),
       row('Unit', r.unit === 'JPY million' ? 'Shown in billions of yen; stored in millions of yen' : r.unit),
       row('Basis', r.basis), row('System status', r.lifecycle && `${r.lifecycle}. ${r.lifecycle_basis}`), row('Map position', r.position_basis), row('Tax', r.tax_basis === 'as listed' ? 'As listed. Lists do not state it; two contracts we could compare include consumption tax.' : r.tax_basis), row('Note', r.footnote),
       row('Source', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)),
@@ -417,6 +417,99 @@ function systemTable(rows, named = true, sub = false) {
     { t: 'Sector', s: p => p.domain, f: p => cap(p.domain) }, { t: 'Customer or user', s: p => p.customer, f: p => p.customer || h('span', { class: 'soft small' }, 'Not stated') }, { t: 'Status', s: p => p.lifecycle, f: p => [p.lifecycle, h('span', { class: 'ja' }, p.lifecycle_basis)] }], sorted);
 }
 
+// ---- Relationships ----
+const OWNERS = [['all', 'Companies, funds and governments'], ['shared', 'Only owners linked to two or more'], ['people', 'Also people and employee groups']];
+const PERSONAL = ['Person', 'Employee or partner group'];
+const KEYS = { category: [['Established', 'var(--gold)'], ['Startup', 'var(--ink)', 'Startup or newcomer'], ['Subsidiary', 'var(--seg)'], ['Outside', null, 'Outside owner or joint company']], place: [['Japan', 'var(--gold)'], ['Overseas', 'var(--orange)'], ['Not stated', null, 'Location not stated in the source']] };
+// Every ownership link, once each, from the subsidiary, shareholder and relationship files.
+let allLinks, things;
+function links() {
+  if (allLinks) return allLinks;
+  things = {}; allLinks = [];
+  const where = v => v === 'Japan' ? v : !v || v === 'Not stated' ? 'Not stated' : 'Overseas', seen = new Set();
+  for (const c of db.companies) things[c.company_id] = { id: c.company_id, name: c.name_en, ja: c.name_ja, category: c.group, type: c.group === 'Startup' ? 'Startup or newcomer' : 'Established company', place: where(c.hq_country), country: c.hq_country, big: true };
+  for (const o of db.owners) things[o.owner] = { id: o.owner, name: o.owner, ja: o.name_ja, category: 'Outside', type: o.kind, place: where(o.country), country: o.country, basis: o };
+  const add = (a, b, type, share, row) => { if (seen.has(`${a}|${b}`)) return; seen.add(`${a}|${b}`); allLinks.push({ a, b, type, share, row, sub: type === 'Subsidiary', known: share !== '' }); };
+  const subs = db.subsidiaries.filter(has);
+  for (const x of subs) if (!x.linked_company_id) things[x.name_en] = { id: x.name_en, name: x.name_en, ja: x.name_ja, category: 'Subsidiary', type: 'Subsidiary', place: where(x.country), country: x.country, parent: x.company_id };
+  for (const x of subs) add(subs.some(y => y.company_id === x.company_id && y.name_en === x.held_through) ? x.held_through : x.company_id, x.linked_company_id || x.name_en, 'Subsidiary', x.owned_pct, { ...x, source_id: x.owned_source_id || x.source_id, location: x.owned_source_id && x.owned_source_id !== x.source_id ? '' : x.location });
+  for (const x of db.shareholders) if (x.owner) add(x.owner, x.company_id, 'Shareholder', x.percent, x);
+  for (const x of db.relationships) add(x.owner, x.owned, things[x.owned].type === 'Joint company' ? 'Joint company owner' : 'Investor', x.percent, x);
+  return allLinks;
+}
+const owns = id => links().filter(l => l.a === id), ownedBy = id => links().filter(l => l.b === id);
+const shareText = l => l.known ? `${fmt(l.share, 2).replace(/\.?0+$/, '')}%` : 'Share not published';
+const openLink = l => show(`${things[l.a].name} and ${things[l.b].name}`, { ...l.row, share_text: l.known ? shareText(l) : '', period_label: dated(l), status: l.known ? 'published' : 'N/A', na_reason: l.known ? '' : l.row.na_reason || 'not found', footnote: [l.row.held_through && l.row.held_through !== l.a && `Held through: ${l.row.held_through}.`, l.row.footnote].filter(Boolean).join(' ') });
+const openThing = id => { location.hash = `relationships-${encodeURIComponent(id)}`; };
+function drawn(id) {
+  const t = things[id], n = [[owns(id).length, 'holding'], [ownedBy(id).length, 'owner']].filter(([k]) => k).map(([k, w]) => plural(k, w)).join(' and ');
+  return { ...t, color: KEYS[web.by].find(([k]) => k === t[web.by])[1] ?? undefined, text: `${t.name}: ${t.type.toLowerCase()}, ${n} shown`, open: () => openThing(id) };
+}
+const mapKey = () => h('div', { class: 'key' }, KEYS[web.by].map(([k, color, name]) => h('span', {}, h('i', { class: 'dot', style: color ? `background:${color};border-color:${color}` : 'background:none;border-color:var(--ink)' }), name ?? k)),
+  h('span', {}, h('i', { style: 'border-color:var(--seg)' }), 'Subsidiary'), h('span', {}, h('i', { style: 'border-color:var(--ink)' }), 'Shareholding'), h('span', {}, h('i', { class: 'dash' }), 'Share not published'));
+const colorBy = draw => labelled('Color by', select(web, 'by', [['category', 'Category'], ['place', 'Location']], '', draw));
+const linkTable = rows => table([{ t: 'Owner', s: l => things[l.a].name, f: l => thing(l.a) }, { t: 'Owns or invests in', s: l => things[l.b].name, f: l => thing(l.b) }, { t: 'Type', s: l => l.type, f: l => [l.type, l.row.held_through ? h('span', { class: 'ja' }, `Through: ${l.row.held_through}`) : null] },
+  { t: 'Share, %', n: 1, s: l => l.known ? +l.share : null, f: l => h('button', { class: l.known ? 'val' : 'val na', onclick: () => openLink(l) }, l.known ? shareText(l) : 'N/A') }, { t: 'As of', s: l => dated(l), f: l => dated(l) }], rows, 25);
+// The date of the holding, or of the source. An undated page shows when it was read.
+const dated = l => { const s = db.source[l.row.source_id]; return !l.sub && /^\d{4}/.test(l.row.as_of) ? l.row.as_of : s.published === 'undated' ? `Undated, read ${s.checked}` : s.published; };
+const thing = id => h('a', { href: `#relationships-${encodeURIComponent(id)}` }, things[id].name);
+const linkRows = rows => rows.map(l => ({ owner: things[l.a].name, owner_ja: things[l.a].ja, owner_type: things[l.a].type, owner_country: things[l.a].country || 'Not stated', owned: things[l.b].name, owned_ja: things[l.b].ja, owned_type: things[l.b].type, owned_country: things[l.b].country || 'Not stated', link: l.type, percent: l.known ? l.share : 'N/A', held_through: l.row.held_through ?? '', as_of: dated(l), footnote: l.row.footnote, source_id: l.row.source_id }));
+// Links to draw for the chosen companies. A joint company brings all of its owners with it.
+function chosen() {
+  const ids = new Set(picked().map(c => c.company_id)), linked = id => new Set([...owns(id).map(l => l.b), ...ownedBy(id).map(l => l.a)]).size;
+  const core1 = l => ids.has(l.a) || ids.has(l.b) || ids.has(things[l.a].parent), joint = new Set(links().filter(core1).flatMap(l => [l.a, l.b]).filter(id => things[id].type === 'Joint company'));
+  return links().filter(l => (core1(l) || joint.has(l.b)) && (web.who === 'people' || !PERSONAL.includes(things[l.a].type)) && (web.who !== 'shared' || things[l.a].category !== 'Outside' || linked(l.a) > 1));
+}
+const roomy = () => Math.min(1104, main.clientWidth - 76);
+function relationships() {
+  const out = h('div');
+  const draw = () => {
+    links();
+    const list = picked(), rows = chosen(), ids = [...new Set([...rows.flatMap(l => [l.a, l.b])])], read = h('p', { class: 'readout', role: 'status' });
+    const hint = n => read.replaceChildren(...n ? [h('b', {}, n.name), `. ${n.type}${n.country && n.country !== 'Not stated' ? `, ${n.country}` : ''}. `, summary(n.id)] : [h('b', {}, `${plural(rows.length, 'link')} between ${plural(ids.length, 'company or owner', 'companies and owners')}. `), 'Select a dot to see its owners and what it owns.']);
+    hint();
+    const shared = ids.map(id => ({ id, to: rows.filter(l => l.a === id && l.type !== 'Subsidiary') })).filter(x => x.to.length > 1).sort((a, b) => b.to.length - a.to.length || (things[a.id].name < things[b.id].name ? -1 : 1));
+    out.replaceChildren(h('div', { class: 'panel' }, mapKey(), read, rows.length ? relationMap(ids.map(drawn), rows, roomy(), hint) : h('p', {}, 'No links match these filters.'),
+      absent(list.filter(c => !ids.includes(c.company_id)).map(c => ({ name: c.name_en, open: () => go(c) })), 'No link found, so not drawn') ?? ''),
+    shared.length ? h('div', { class: 'panel' }, h('h2', {}, 'Who holds stakes in more than one company'), h('p', { class: 'soft small' }, 'Subsidiaries are not counted here.'),
+      table([{ t: 'Owner', s: x => things[x.id].name, f: x => thing(x.id) }, { t: 'Type', s: x => things[x.id].type, f: x => things[x.id].type }, { t: 'Holds stakes in', f: x => x.to.flatMap((l, i) => [i ? ', ' : '', thing(l.b), ' ', h('button', { class: 'val soft', onclick: () => openLink(l) }, l.known ? shareText(l) : 'share N/A')]) }, { t: 'Companies, count', n: 1, s: x => x.to.length, f: x => String(x.to.length) }], shared, 12)) : '',
+    h('div', { class: 'panel' }, h('h2', {}, 'Every link shown'), h('p', { class: 'soft small' }, 'Select a share to see its source. N/A means the source names the owner but not the share.'), linkTable(rows)),
+    h('div', { class: 'panel' }, h('h2', {}, 'What the map covers'), h('ul', {}, ['Subsidiaries: only those a source ties to defense or government security work, not every subsidiary.',
+      'Shareholders: the ten largest named in each company’s filings. Holdings outside the ten largest are not shown unless a company announced them.',
+      'Investors in private companies: those the company or its investors named. The shares they hold are not published.',
+      'Trust banks, custodians and shared securities accounts are left out. They hold shares for others, so drawing them would link companies that may have no owner in common. They are listed on each company’s page.',
+      'Location is where the company or owner is based, as far as a source shows it.'].map(t => h('li', {}, t)))));
+  };
+  draw();
+  return [h('div', { class: 'head' }, h('h1', {}, 'Relationships'), h('button', { class: 'btn', onclick: () => download('jdib-relationships', linkRows(chosen())) }, 'Download CSV')),
+    h('p', {}, 'Who owns whom. Each dot is a company or an owner, and each line is an ownership link. Large dots are the companies tracked here.'),
+    filterBar(draw, [labelled('Owners shown', select(web, 'who', OWNERS, '', draw)), colorBy(draw)]), out];
+}
+const summary = id => [[ownedBy(id), 'Owned by', 'a'], [owns(id), 'Holds stakes in', 'b']].filter(([l]) => l.length).map(([l, text, end]) => `${text} ${l.slice(0, 4).map(x => things[x[end]].name).join(', ')}${l.length > 4 ? ` and ${l.length - 4} more` : ''}.`).join(' ');
+// One company or owner with its direct links. Subsidiaries of subsidiaries are indented under the company that holds them.
+function family(id, first = 12) {
+  const row = (l, node, depth = 0) => ({ node: drawn(node), share: `${shareText(l)}, ${l.type.toLowerCase()}`, known: l.known, sub: l.sub, depth, source: () => openLink(l) }), far = l => things[l.a === id ? l.b : l.a], big = (a, b) => (b.known - a.known) || b.share - a.share || !!far(b).big - !!far(a).big || (far(a).name < far(b).name ? -1 : 1);
+  const up = ownedBy(id).slice().sort(big), down = owns(id).slice().sort(big).flatMap(l => [row(l, l.b), ...(l.sub ? owns(l.b).filter(k => k.sub).map(k => row(k, k.b, 1)) : [])]), box = h('div');
+  const most = Math.max(up.length, down.length), draw = all => { const n = all ? most : first; box.replaceChildren(ownerTree(drawn(id), up.slice(0, n).map(l => row(l, l.a)), down.slice(0, n), roomy()), most > first ? h('button', { class: 'btn quiet', onclick: () => draw(!all) }, all ? 'Show fewer' : `Show all: ${[[up.length, 'owner'], [down.length, 'holding']].filter(([k]) => k).map(([k, w]) => plural(k, w)).join(' and ')}`) : ''); };
+  draw(false);
+  return box;
+}
+function hidden(id) {
+  const some = db.shareholders.filter(x => x.company_id === id && has(x) && !x.owner);
+  return some.length ? h('p', { class: 'note' }, `Not drawn: ${plural(some.length, 'trust bank, custodian or shared account', 'trust banks, custodians and shared accounts')} among the ten largest shareholders. They hold shares for others, and the true owners are not named. `, h('a', { href: `#company-${id}` }, 'See the full list')) : null;
+}
+function relation(id) {
+  links();
+  const t = things[id];
+  if (!t) return [h('h1', {}, 'Company not found'), h('p', {}, h('a', { href: '#relationships' }, 'Show the whole map'))];
+  const out = h('div'), rows = [...ownedBy(id), ...owns(id)], draw = () => out.replaceChildren(mapKey(), family(id), hidden(id) ?? '');
+  draw();
+  return [h('p', { style: 'margin-top:20px' }, h('a', { href: '#relationships' }, 'Back to the whole map')), h('h1', {}, t.name, ' ', t.ja && t.ja !== t.name ? h('span', { lang: 'ja' }, t.ja) : ''),
+    h('p', { class: 'soft' }, `${t.type} · ${t.country && t.country !== 'Not stated' ? t.country : 'Location not stated'}`), t.big ? h('p', {}, h('a', { href: `#company-${id}` }, 'Open company page')) : null,
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, 'Owners and holdings'), h('div', { class: 'filters', style: 'margin:0' }, colorBy(draw))), h('p', { class: 'soft small' }, `${innerWidth < 860 ? 'Owners are above and holdings below.' : 'Owners are on the left and holdings on the right.'} Select a name to move to it, or a share to see its source.`), out),
+    h('div', { class: 'panel' }, h('h2', {}, 'As a table'), linkTable(rows))];
+}
+
 // ---- Companies ----
 function matches(c) {
   const f = extra;
@@ -514,7 +607,7 @@ function company(id) {
     add('plants', 'Plants and capabilities', 'plants', facts('plants'), plants(facts('plants'), name, show1)),
     add('contracts', 'Contracts', 'contracts', of('contracts'), ...companyContracts(c, of('contracts'))),
     add('people', 'Executives and board', 'people', of('people'), h('p', { class: 'soft small' }, `A snapshot, not a live list. ${asOf ? `The latest date in the sources is ${asOf}.` : 'The sources give no date.'}`), table([{ t: 'Name', f: r => [r.subsidiary ? h('span', { class: 'ja' }, r.subsidiary) : null, r.name_en || h('span', { lang: 'ja' }, r.name_ja), r.name_en && r.name_ja && r.name_ja !== r.name_en ? h('span', { class: 'ja', lang: 'ja' }, r.name_ja) : null] }, { t: 'Role', f: r => val(r.role, name(r.name_en || r.name_ja), r) }, { t: 'As of', f: r => cap(r.as_of || 'undated') }], of('people'))),
-    add('owners', 'Largest shareholders', 'shareholders', of('shareholders'), h('p', { class: 'small' }, c.ownership_note), of('shareholders').length ? table([{ t: 'Shareholder', f: r => r.holder }, { t: 'Share, % of shares', n: 1, f: r => val(`${fmt(r.percent, 2)}%`, name(r.holder), r) }, { t: 'As of', f: r => r.as_of }], of('shareholders')) : null),
+    add('owners', 'Largest shareholders', 'shareholders', of('shareholders'), h('p', { class: 'small' }, c.ownership_note, ' ', h('a', { href: `#relationships-${id}` }, 'See owners and holdings as a map')), of('shareholders').length ? table([{ t: 'Shareholder', f: r => r.holder }, { t: 'Share, % of shares', n: 1, f: r => val(`${fmt(r.percent, 2)}%`, name(r.holder), r) }, { t: 'As of', f: r => r.as_of }], of('shareholders')) : null),
     add('timeline', 'Timeline', 'timeline', timeline, timeline.length ? timeline.map(e => eventRow(e, false, id)) : h('p', {}, 'No defense items found in the months covered so far.')),
   ];
   return [
@@ -667,7 +760,7 @@ function documents() {
 
 // ---- Data and sources ----
 function data() {
-  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
+  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', owners: 'who the shareholders and investors are, and where they are based', relationships: 'investors and joint companies not in the shareholder lists', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
   return [
     h('h1', {}, 'Data and sources'),
     coverage(),
@@ -708,10 +801,10 @@ function coverage() {
       { t: 'Missing for', f: r => r.no.length ? r.no.slice(0, 5).map(c => `${c.name_en} (${why(c, r.f)})`).join('; ') + (r.no.length > 5 ? `; and ${r.no.length - 5} more` : '') : h('span', { class: 'soft' }, 'None') }], rows));
 }
 
-// ---- Routing: #overview, #contracts, #companies, #platforms, #company-<id>, #reports, #report-<yyyy-mm>, #documents, #data ----
+// ---- Routing: #overview, #contracts, #companies, #platforms, #relationships, #relationships-<id>, #company-<id>, #reports, #report-<yyyy-mm>, #documents, #data ----
 function route() {
   const hash = decodeURIComponent(location.hash.slice(1)) || 'overview';
-  const [view, nav] = hash.startsWith('company-') ? [() => company(hash.slice(8)), 'companies'] : hash.startsWith('report-') ? [() => report(hash.slice(7)), 'reports'] : [{ overview, contracts, companies, platforms, reports, documents, data }[hash] ?? overview, hash];
+  const [view, nav] = hash.startsWith('company-') ? [() => company(hash.slice(8)), 'companies'] : hash.startsWith('report-') ? [() => report(hash.slice(7)), 'reports'] : hash.startsWith('relationships-') ? [() => relation(hash.slice(14)), 'relationships'] : [{ overview, contracts, companies, platforms, relationships, reports, documents, data }[hash] ?? overview, hash];
   main.replaceChildren(...view().flat().filter(Boolean));
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === `#${nav}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }

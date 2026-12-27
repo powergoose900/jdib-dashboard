@@ -1,102 +1,102 @@
-company_id,rank,holder,percent,as_of,status,footnote,source_id,location,second_check
-mhi,1,Master Trust Bank of Japan (trust account),15.69,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
-mhi,2,Custody Bank of Japan (trust account),5.23,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
-mhi,3,"Bank of New York Mellon (DR holders, via Mizuho)",3.4,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
-mhi,4,State Street Bank and Trust 505001,3.19,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
-mhi,5,"Bank of New York Mellon (DR holders, via MUFG)",1.68,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
-mhi,6,Government of Norway,1.53,2026-03-31,published,,S001,p.43,matched
-mhi,7,Meiji Yasuda Life Insurance,1.44,2026-03-31,published,,S001,p.43,matched
-mhi,8,JP Morgan Chase Bank 385781,1.38,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
-mhi,9,BNYM AS AGT/CLTS 10 PERCENT,1.17,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
-mhi,10,MHI employee shareholding association (三菱重工持株会),1.02,2026-03-31,published,,S001,p.43,matched
-synspective,1,Hulic (ヒューリック),12.17,2025-12-31,published,,S015,p.65,matched
-synspective,2,Mitsubishi Electric (三菱電機),9.5,2025-12-31,published,Also its counterparty on the MoD project.,S015,p.65,matched
-synspective,3,Motoyuki Arai (新井 元行),6.85,2025-12-31,published,,S015,p.65,matched
-synspective,4,Space Ace Start No.1 fund,6.54,2025-12-31,published,,S015,p.65,matched
-synspective,5,Custody Bank of Japan (trust account),6.28,2025-12-31,published,,S015,p.65,matched
-synspective,6,Shimizu Corporation (清水建設),5.27,2025-12-31,published,,S015,p.65,matched
-synspective,7,SP Ace Start No.1 fund,4.91,2025-12-31,published,,S015,p.65,matched
-synspective,8,白坂 成功,3.42,2025-12-31,published,,S015,p.65,matched
-synspective,9,Master Trust Bank of Japan (trust account),2.84,2025-12-31,published,,S015,p.65,matched
-synspective,10,Japan Growth Capital Investment Corporation,2.37,2025-12-31,published,,S015,p.65,matched
-infostellar,1,Mitsubishi Electric (三菱電機),100,2026-07-01,published,,S028,,matched
-melco,1,Master Trust Bank of Japan (trust account),16.15,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
-melco,2,Custody Bank of Japan (trust account),5.85,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
-melco,3,State Street 505001,4.52,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
-melco,4,Meiji Yasuda Life (明治安田生命),4.0,2026-03-31,published,,S092,p.52,matched
-melco,5,Chase Manhattan London,2.37,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
-melco,6,Employee shareholding group,1.92,2026-03-31,published,,S092,p.52,matched
-melco,7,State Street 505223,1.91,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
-melco,8,Government of Norway,1.59,2026-03-31,published,,S092,p.52,matched
-melco,9,JPM 385642,1.53,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
-melco,10,JPM 385781,1.52,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
-khi,1,Master Trust Bank of Japan (trust account),13.57,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
-khi,2,Custody Bank of Japan (trust account),8.0,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
-khi,3,Nippon Life (日本生命),3.42,2026-03-31,published,,S099,p.50,matched
-khi,4,Employee shareholding group,2.67,2026-03-31,published,,S099,p.50,matched
-khi,5,Business partner shareholding group (共栄会),2.12,2026-03-31,published,,S099,p.50,matched
-khi,6,State Street 505001,2.08,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
-khi,7,JPM 385781,1.34,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
-khi,8,Mizuho Bank,1.33,2026-03-31,published,,S099,p.50,matched
-khi,9,HSBC Hong Kong,1.24,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
-khi,10,Northern Trust,1.2,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
-nec,1,Master Trust Bank of Japan (trust account),15.37,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
-nec,2,Custody Bank of Japan (trust account),7.84,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
-nec,3,NTT,4.9,2026-03-31,published,,S113,p.49,matched
-nec,4,State Street 505001,2.24,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
-nec,5,Sumitomo Life (住友生命),2.16,2026-03-31,published,,S113,p.49,matched
-nec,6,Chase London,1.9,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
-nec,7,Government of Norway,1.6,2026-03-31,published,,S113,p.49,matched
-nec,8,JPM 385781,1.4,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
-nec,9,HSBC Hong Kong,1.27,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
-nec,10,State Street 505025,1.22,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
-fujitsu,1,Master Trust Bank of Japan (trust account),16.23,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
-fujitsu,2,Custody Bank of Japan (trust account),6.68,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
-fujitsu,3,State Street 505001,2.77,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
-fujitsu,4,Chase London,2.61,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
-fujitsu,5,State Street 505103,1.95,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
-fujitsu,6,Employee shareholding group,1.61,2026-03-31,published,,S117,p.75,matched
-fujitsu,7,State Street 505223,1.6,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
-fujitsu,8,Asahi Life (朝日生命),1.52,2026-03-31,published,,S117,p.75,matched
-fujitsu,9,Government of Norway,1.47,2026-03-31,published,,S117,p.75,matched
-fujitsu,10,JPM 385781,1.44,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
-qps,1,SKY Perfect JSAT (スカパーJSAT),13.17,2026-05-31,published,,S123,,matched
-qps,2,Shunsuke Onishi (大西 俊輔),7.16,2026-05-31,published,,S123,,matched
-qps,3,US Bank,4.34,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S123,,matched
-qps,4,八坂 哲雄,3.81,2026-05-31,published,,S123,,matched
-qps,5,State Street 505019,2.92,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S123,,matched
-qps,6,JP JPMSE Lux,2.65,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S123,,matched
-qps,7,Mitsui Sumitomo Insurance (三井住友海上),2.5,2026-05-31,published,,S123,,matched
-qps,8,Mitsuuroko (ミツウロコ),2.5,2026-05-31,published,,S123,,matched
-qps,9,Custody Bank of Japan (trust account),2.36,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S123,,matched
-qps,10,Nippon Koei (日本工営),2.04,2026-05-31,published,,S123,,matched
-axelspace,1,Rakuten Securities (楽天証券),4.96,2026-05-31,published,,S126,,matched
-axelspace,2,Yuya Nakamura (中村 友哉),4.35,2026-05-31,published,,S126,,matched
-axelspace,3,永島 隆,3.39,2026-05-31,published,,S126,,matched
-axelspace,4,UntroD and Nomura fund,3.2,2026-05-31,published,,S126,,matched
-axelspace,5,JPMorgan Securities,3.16,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S126,,matched
-axelspace,6,Space Compass,2.88,2026-05-31,published,,S126,,matched
-axelspace,7,Kepple,2.54,2026-05-31,published,,S126,,matched
-axelspace,8,SBI Ventures Three,2.24,2026-05-31,published,,S126,,matched
-axelspace,9,SMBC Trust Bank,2.2,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S126,,matched
-axelspace,10,BNYM,2.17,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S126,,matched
-astroscale,1,Mitsunobu Okada (岡田 光信),18.28,2026-04-30,published,,S128,,matched
-astroscale,2,Custody Bank of Japan (trust account),3.48,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
-astroscale,3,BNY GCM,3.3,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
-astroscale,4,Master Trust Bank of Japan (trust account),3.29,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
-astroscale,5,Goonies,2.82,2026-04-30,published,,S128,,matched
-astroscale,6,CEPLUX,2.8,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
-astroscale,7,Hulic (ヒューリック),2.7,2026-04-30,published,,S128,,matched
-astroscale,8,State Street 505019,2.51,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
-astroscale,9,BNYM,2.45,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
-astroscale,10,JP JPMSE,2.35,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
-terradrone,1,Terra Inc.,39.67,2026-05-25,published,,S132,,matched
-terradrone,2,Toru Tokushige (徳重 徹),13.57,2026-05-25,published,,S132,,matched
-terradrone,3,Saudi Aramco Entrepreneurship Ventures,4.69,2026-05-25,published,,S132,,matched
-terradrone,4,SBI 4&5 fund,2.3,2026-05-25,published,,S132,,matched
-terradrone,5,VLI-SA,1.57,2026-05-25,published,,S132,,matched
-terradrone,6,Nanto CVC No. 2,1.34,2026-05-25,published,,S132,,matched
-terradrone,7,SBI 4&5 fund No. 2,1.3,2026-05-25,published,,S132,,matched
-terradrone,8,First Brothers,1.14,2026-05-25,published,,S132,,matched
-terradrone,9,神取 弘太,0.99,2026-05-25,published,,S132,,matched
-terradrone,10,関 鉄平,0.99,2026-05-25,published,,S132,,matched
+company_id,rank,holder,owner,percent,as_of,status,footnote,source_id,location,second_check
+mhi,1,Master Trust Bank of Japan (trust account),,15.69,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,2,Custody Bank of Japan (trust account),,5.23,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,3,"Bank of New York Mellon (DR holders, via Mizuho)",,3.4,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,4,State Street Bank and Trust 505001,,3.19,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,5,"Bank of New York Mellon (DR holders, via MUFG)",,1.68,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,6,Government of Norway,Government of Norway,1.53,2026-03-31,published,,S001,p.43,matched
+mhi,7,Meiji Yasuda Life Insurance,Meiji Yasuda Life,1.44,2026-03-31,published,,S001,p.43,matched
+mhi,8,JP Morgan Chase Bank 385781,,1.38,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,9,BNYM AS AGT/CLTS 10 PERCENT,,1.17,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S001,p.43,matched
+mhi,10,MHI employee shareholding association (三菱重工持株会),MHI employee shareholding association,1.02,2026-03-31,published,,S001,p.43,matched
+synspective,1,Hulic (ヒューリック),Hulic,12.17,2025-12-31,published,,S015,p.65,matched
+synspective,2,Mitsubishi Electric (三菱電機),melco,9.5,2025-12-31,published,Also its counterparty on the MoD project.,S015,p.65,matched
+synspective,3,Motoyuki Arai (新井 元行),Motoyuki Arai,6.85,2025-12-31,published,,S015,p.65,matched
+synspective,4,Space Ace Start No.1 fund,Space Ace Start No.1 fund,6.54,2025-12-31,published,,S015,p.65,matched
+synspective,5,Custody Bank of Japan (trust account),,6.28,2025-12-31,published,Trust banks and custodians hold for others; true owners are not named.,S015,p.65,matched
+synspective,6,Shimizu Corporation (清水建設),Shimizu Corporation,5.27,2025-12-31,published,,S015,p.65,matched
+synspective,7,SP Ace Start No.1 fund,SP Ace Start No.1 fund,4.91,2025-12-31,published,,S015,p.65,matched
+synspective,8,白坂 成功,白坂 成功,3.42,2025-12-31,published,,S015,p.65,matched
+synspective,9,Master Trust Bank of Japan (trust account),,2.84,2025-12-31,published,Trust banks and custodians hold for others; true owners are not named.,S015,p.65,matched
+synspective,10,Japan Growth Capital Investment Corporation,Japan Growth Capital Investment Corporation,2.37,2025-12-31,published,,S015,p.65,matched
+infostellar,1,Mitsubishi Electric (三菱電機),melco,100,2026-07-01,published,,S028,,matched
+melco,1,Master Trust Bank of Japan (trust account),,16.15,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
+melco,2,Custody Bank of Japan (trust account),,5.85,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
+melco,3,State Street 505001,,4.52,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
+melco,4,Meiji Yasuda Life (明治安田生命),Meiji Yasuda Life,4.0,2026-03-31,published,,S092,p.52,matched
+melco,5,Chase Manhattan London,,2.37,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
+melco,6,Employee shareholding group,Mitsubishi Electric employee group,1.92,2026-03-31,published,,S092,p.52,matched
+melco,7,State Street 505223,,1.91,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
+melco,8,Government of Norway,Government of Norway,1.59,2026-03-31,published,,S092,p.52,matched
+melco,9,JPM 385642,,1.53,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
+melco,10,JPM 385781,,1.52,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S092,p.52,matched
+khi,1,Master Trust Bank of Japan (trust account),,13.57,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
+khi,2,Custody Bank of Japan (trust account),,8.0,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
+khi,3,Nippon Life (日本生命),Nippon Life,3.42,2026-03-31,published,,S099,p.50,matched
+khi,4,Employee shareholding group,Kawasaki Heavy Industries employee group,2.67,2026-03-31,published,,S099,p.50,matched
+khi,5,Business partner shareholding group (共栄会),Kawasaki Heavy Industries business partner group,2.12,2026-03-31,published,,S099,p.50,matched
+khi,6,State Street 505001,,2.08,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
+khi,7,JPM 385781,,1.34,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
+khi,8,Mizuho Bank,Mizuho Bank,1.33,2026-03-31,published,,S099,p.50,matched
+khi,9,HSBC Hong Kong,,1.24,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
+khi,10,Northern Trust,,1.2,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S099,p.50,matched
+nec,1,Master Trust Bank of Japan (trust account),,15.37,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
+nec,2,Custody Bank of Japan (trust account),,7.84,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
+nec,3,NTT,NTT,4.9,2026-03-31,published,,S113,p.49,matched
+nec,4,State Street 505001,,2.24,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
+nec,5,Sumitomo Life (住友生命),Sumitomo Life,2.16,2026-03-31,published,,S113,p.49,matched
+nec,6,Chase London,,1.9,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
+nec,7,Government of Norway,Government of Norway,1.6,2026-03-31,published,,S113,p.49,matched
+nec,8,JPM 385781,,1.4,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
+nec,9,HSBC Hong Kong,,1.27,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
+nec,10,State Street 505025,,1.22,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S113,p.49,matched
+fujitsu,1,Master Trust Bank of Japan (trust account),,16.23,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
+fujitsu,2,Custody Bank of Japan (trust account),,6.68,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
+fujitsu,3,State Street 505001,,2.77,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
+fujitsu,4,Chase London,,2.61,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
+fujitsu,5,State Street 505103,,1.95,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
+fujitsu,6,Employee shareholding group,Fujitsu employee group,1.61,2026-03-31,published,,S117,p.75,matched
+fujitsu,7,State Street 505223,,1.6,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
+fujitsu,8,Asahi Life (朝日生命),Asahi Life,1.52,2026-03-31,published,,S117,p.75,matched
+fujitsu,9,Government of Norway,Government of Norway,1.47,2026-03-31,published,,S117,p.75,matched
+fujitsu,10,JPM 385781,,1.44,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S117,p.75,matched
+qps,1,SKY Perfect JSAT (スカパーJSAT),SKY Perfect JSAT,13.17,2026-05-31,published,,S123,,matched
+qps,2,Shunsuke Onishi (大西 俊輔),Shunsuke Onishi,7.16,2026-05-31,published,,S123,,matched
+qps,3,US Bank,,4.34,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S123,,matched
+qps,4,八坂 哲雄,八坂 哲雄,3.81,2026-05-31,published,,S123,,matched
+qps,5,State Street 505019,,2.92,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S123,,matched
+qps,6,JP JPMSE Lux,,2.65,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S123,,matched
+qps,7,Mitsui Sumitomo Insurance (三井住友海上),Mitsui Sumitomo Insurance,2.5,2026-05-31,published,,S123,,matched
+qps,8,Mitsuuroko (ミツウロコ),Mitsuuroko,2.5,2026-05-31,published,,S123,,matched
+qps,9,Custody Bank of Japan (trust account),,2.36,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S123,,matched
+qps,10,Nippon Koei (日本工営),Nippon Koei,2.04,2026-05-31,published,,S123,,matched
+axelspace,1,Rakuten Securities (楽天証券),,4.96,2026-05-31,published,A shared account that a securities company holds for others; true owners are not named.,S126,,matched
+axelspace,2,Yuya Nakamura (中村 友哉),Yuya Nakamura,4.35,2026-05-31,published,,S126,,matched
+axelspace,3,永島 隆,永島 隆,3.39,2026-05-31,published,,S126,,matched
+axelspace,4,UntroD and Nomura fund,UntroD and Nomura fund,3.2,2026-05-31,published,,S126,,matched
+axelspace,5,JPMorgan Securities,,3.16,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S126,,matched
+axelspace,6,Space Compass,Space Compass,2.88,2026-05-31,published,,S126,,matched
+axelspace,7,Kepple,Kepple Liquidity No.1 fund,2.54,2026-05-31,published,,S126,,matched
+axelspace,8,SBI Ventures Three,SBI Ventures Three,2.24,2026-05-31,published,,S126,,matched
+axelspace,9,SMBC Trust Bank,,2.2,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S126,,matched
+axelspace,10,BNYM,,2.17,2026-05-31,published,Trust banks and custodians hold for others; true owners are not named.,S126,,matched
+astroscale,1,Mitsunobu Okada (岡田 光信),Mitsunobu Okada,18.28,2026-04-30,published,,S128,,matched
+astroscale,2,Custody Bank of Japan (trust account),,3.48,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
+astroscale,3,BNY GCM,,3.3,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
+astroscale,4,Master Trust Bank of Japan (trust account),,3.29,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
+astroscale,5,Goonies,Goonies,2.82,2026-04-30,published,,S128,,matched
+astroscale,6,CEPLUX,,2.8,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
+astroscale,7,Hulic (ヒューリック),Hulic,2.7,2026-04-30,published,,S128,,matched
+astroscale,8,State Street 505019,,2.51,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
+astroscale,9,BNYM,,2.45,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
+astroscale,10,JP JPMSE,,2.35,2026-04-30,published,Trust banks and custodians hold for others; true owners are not named.,S128,,matched
+terradrone,1,Terra Inc.,Terra Inc.,39.67,2026-05-25,published,,S132,,matched
+terradrone,2,Toru Tokushige (徳重 徹),Toru Tokushige,13.57,2026-05-25,published,,S132,,matched
+terradrone,3,Saudi Aramco Entrepreneurship Ventures,Saudi Aramco Entrepreneurship Ventures,4.69,2026-05-25,published,,S132,,matched
+terradrone,4,SBI 4&5 fund,SBI 4&5 fund,2.3,2026-05-25,published,,S132,,matched
+terradrone,5,VLI-SA,VLI-SA Venture Fund No. 2,1.57,2026-05-25,published,,S132,,matched
+terradrone,6,Nanto CVC No. 2,Nanto CVC No. 2,1.34,2026-05-25,published,,S132,,matched
+terradrone,7,SBI 4&5 fund No. 2,SBI 4&5 fund No. 2,1.3,2026-05-25,published,,S132,,matched
+terradrone,8,First Brothers,First Brothers,1.14,2026-05-25,published,,S132,,matched
+terradrone,9,神取 弘太,神取 弘太,0.99,2026-05-25,published,,S132,,matched
+terradrone,10,関 鉄平,関 鉄平,0.99,2026-05-25,published,,S132,,matched

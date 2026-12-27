@@ -10,6 +10,7 @@ STATUS = {"published", "calculated", "classified", "N/A"}
 LIFECYCLE = {"Active", "In development", "Status not stated", "Ended"}
 DOMAINS = {"air", "land", "sea", "space", "cyber"}
 EVENT_TYPES = {"contract", "delivery or launch", "results", "partnership", "company change"}
+OWNER_KINDS = {"Company", "Fund or venture firm", "Government", "Joint company", "Person", "Employee or partner group"}
 DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 VALUES = {  # columns that hold the row's value
@@ -22,6 +23,7 @@ VALUES = {  # columns that hold the row's value
     "platforms": ["name_en"],
     "facilities": ["site"],
     "subsidiaries": ["name_en"],
+    "relationships": ["percent"],
 }
 
 
@@ -69,7 +71,7 @@ def check():
     for name in ["companies", "events", *VALUES]:
         for i, r in enumerate(read(name), start=2):
             where = f"{name} line {i}"
-            if r["company_id"] not in company_ids:
+            if name != "relationships" and r["company_id"] not in company_ids:
                 errors.append(f"{where}: unknown company {r['company_id']!r}")
             if r["source_id"] not in ids:
                 errors.append(f"{where}: no source")
@@ -118,6 +120,35 @@ def check():
         for i, r in enumerate(read(name), start=2):
             if r["subsidiary"] and (r["company_id"], r["subsidiary"]) not in owned:
                 errors.append(f"{name} line {i}: subsidiary {r['subsidiary']!r} is not in subsidiaries.csv")
+
+    # Every end of an ownership link must be a tracked company, a subsidiary or a named owner.
+    owners = read("owners")
+    named = {r["owner"] for r in owners}
+    clash = named & (company_ids | {c["name_en"] for c in companies} | {n for _, n in owned if n})
+    if len(named) != len(owners) or clash:
+        errors.append(f"owners: a name is repeated or already used by a company or subsidiary {sorted(clash)}")
+    for i, r in enumerate(owners, start=2):
+        if r["source_id"] not in ids or r["kind"] not in OWNER_KINDS or not r["country"]:
+            errors.append(f"owners line {i}: needs a source, a known kind and a country or 'Not stated'")
+        if (r["country"] == "Not stated") == bool(r["country_basis"]):
+            errors.append(f"owners line {i}: a country needs a basis, and 'Not stated' has none")
+    links = set()
+    for i, r in enumerate(read("relationships"), start=2):
+        if not {r["owner"], r["owned"]} <= named | company_ids or r["owner"] == r["owned"]:
+            errors.append(f"relationships line {i}: unknown owner or company")
+        if (r["owner"], r["owned"]) in links or not DATE.fullmatch(r["as_of"]):
+            errors.append(f"relationships line {i}: repeated link or no date")
+        links.add((r["owner"], r["owned"]))
+    for i, r in enumerate(read("shareholders"), start=2):
+        if r["owner"] and r["owner"] not in named | company_ids:
+            errors.append(f"shareholders line {i}: owner {r['owner']!r} is not in owners.csv")
+        if not r["owner"] and r["status"] != "N/A" and not r["footnote"]:
+            errors.append(f"shareholders line {i}: an account held for others needs a footnote")
+        if (r["owner"], r["company_id"]) in links:
+            errors.append(f"shareholders line {i}: this link is also in relationships.csv")
+    for i, r in enumerate(read("subsidiaries"), start=2):
+        if r["status"] != "N/A" and (not r["country"] or bool(r["owned_pct"]) != (r["owned_source_id"] in ids)):
+            errors.append(f"subsidiaries line {i}: needs a country, and a source for the share owned")
 
     contracts = read("contracts")
     seen = set()

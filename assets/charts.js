@@ -242,3 +242,113 @@ export function shareBars(rows) {
   });
   return wide(el);
 }
+
+// ---- Ownership network ----
+// Companies and shared owners are placed by a small force layout. Everything linked to only one of them sits on rings around it,
+// so the number of moving points stays low however many companies there are. The layout has no random part: same data, same picture.
+function layout(nodes, links, aspect) {
+  const near = new Map(nodes.map(n => [n.id, new Set()]));
+  for (const l of links) { near.get(l.a).add(l.b); near.get(l.b).add(l.a); }
+  const moves = n => n.big || near.get(n.id).size !== 1, bodies = nodes.filter(moves), at = new Map(bodies.map(n => [n.id, { n, leaves: [] }]));
+  for (const n of nodes) if (!moves(n)) { const host = at.get([...near.get(n.id)][0]); if (host) host.leaves.push(n); else { bodies.push(n); at.set(n.id, { n, leaves: [] }); } }
+  const list = [...at.values()].sort((a, b) => near.get(b.n.id).size - near.get(a.n.id).size || (a.n.id < b.n.id ? -1 : 1));
+  list.forEach((b, i) => {
+    let r = b.n.big ? 30 : 22, left = b.leaves.slice().sort((x, y) => (x.color < y.color ? -1 : x.color > y.color ? 1 : 0)), turn = 0;
+    b.ring = [];
+    while (left.length) {
+      const some = left.splice(0, Math.floor(2 * Math.PI * r / 17));
+      some.forEach((n, k) => { const t = turn + 2 * Math.PI * k / some.length - Math.PI / 2; b.ring.push([n, r * Math.cos(t), r * Math.sin(t)]); });
+      r += 16; turn += .3;
+    }
+    b.r = b.ring.length ? r - 6 : b.n.big ? 16 : 9;
+    const q = i * 2.39996, d = 46 * Math.sqrt(i);
+    b.x = d * Math.cos(q) * aspect; b.y = d * Math.sin(q);
+  });
+  const pairs = links.filter(l => at.has(l.a) && at.has(l.b)).map(l => [at.get(l.a), at.get(l.b)]), steps = list.length > 250 ? 160 : 500;
+  for (let step = 0; step < steps; step++) {
+    const heat = 1 - step / steps;
+    for (const b of list) { b.dx = -b.x * .012 / aspect; b.dy = -b.y * .012 * aspect; }
+    for (let i = 0; i < list.length; i++) for (let k = i + 1; k < list.length; k++) {
+      const a = list[i], b = list[k], x = b.x - a.x || .01, y = b.y - a.y || .01, d = Math.hypot(x, y), room = a.r + b.r + (a.n.big || b.n.big ? 36 : 40);
+      const f = (d < room ? (room - d) * .45 : 0) + 260 * heat / (d + 20);
+      a.dx -= x / d * f; a.dy -= y / d * f; b.dx += x / d * f; b.dy += y / d * f;
+    }
+    for (const [a, b] of pairs) {
+      const x = b.x - a.x, y = b.y - a.y, d = Math.hypot(x, y) || 1, f = (d - a.r - b.r - 44) * .05 * (heat + .1);
+      a.dx += x / d * f; a.dy += y / d * f; b.dx -= x / d * f; b.dy -= y / d * f;
+    }
+    for (const b of list) { const m = Math.hypot(b.dx, b.dy) || 1, cap = Math.min(m, 30 * heat + 2) / m; b.x += b.dx * cap; b.y += b.dy * cap; }
+  }
+  const spot = new Map();
+  for (const b of list) { spot.set(b.n.id, [b.x, b.y, b.r]); for (const [n, x, y] of b.ring) spot.set(n.id, [b.x + x, b.y + y, 0]); }
+  return spot;
+}
+const dash = l => l.known ? {} : { 'stroke-dasharray': '4 4' };
+const dot = (n, x, y, r, w = 2) => s('circle', { cx: x, cy: y, r, fill: n.color ?? 'var(--panel)', stroke: n.color ? 'var(--panel)' : 'var(--ink)', 'stroke-width': w });
+// nodes: { id, name, big, color (none means hollow), text, open }. links: { a, b, sub, known }. hint(node) is told which one is pointed at.
+export function relationMap(nodes, links, wideness, hint) {
+  const phone = wideness < 700, spot = layout(nodes, links, phone ? .6 : 1.45), all = [...spot.values()], pad = 26;
+  const x0 = Math.min(...all.map(p => p[0] - p[2])) - pad, x1 = Math.max(...all.map(p => p[0] + p[2])) + pad, y0 = Math.min(...all.map(p => p[1] - p[2])) - pad, y1 = Math.max(...all.map(p => p[1] + p[2])) + pad;
+  const W = Math.max(x1 - x0, wideness * .7), H = y1 - y0, left = (x0 + x1 - W) / 2, z = W / wideness, el = s('svg', { viewBox: `${left} ${y0} ${W} ${H}`, role: 'group', 'aria-label': 'Map of ownership links between companies' });
+  const lines = links.map(l => { const [a, b] = [spot.get(l.a), spot.get(l.b)]; return s('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: l.sub ? 'var(--seg)' : 'var(--ink)', 'stroke-width': 1.3, 'vector-effect': 'non-scaling-stroke', opacity: .6, ...dash(l) }); });
+  const point = n => {
+    const on = n && new Set([n.id, ...links.flatMap(l => l.a === n.id ? [l.b] : l.b === n.id ? [l.a] : [])]);
+    marks.forEach((g, i) => g.classList.toggle('dim', !!on && !on.has(nodes[i].id)));
+    lines.forEach((g, i) => g.classList.toggle('dim', !!on && links[i].a !== n.id && links[i].b !== n.id));
+    hint(n);
+  };
+  const marks = nodes.map(n => {
+    const [x, y] = spot.get(n.id), g = mark(n, n.text, s('circle', { cx: x, cy: y, r: 8, fill: 'transparent' }), dot(n, x, y, n.big ? 13 : 5.5, n.color ? 1.5 : 1.8));
+    g.addEventListener('pointerenter', e => e.pointerType === 'mouse' && point(n)); g.addEventListener('focus', () => point(n));
+    return g;
+  });
+  el.addEventListener('pointerleave', () => point(null));
+  // Names go where nothing else is. Companies first, then shared owners by number of links. The rest are named when pointed at.
+  const size = 13 * z, count = id => links.filter(l => l.a === id || l.b === id).length, wanted = nodes.filter(k => k.big || count(k.id) > 1), taken = nodes.map(n => { const [x, y] = spot.get(n.id), r = n.big ? 14 : 6; return [x - r, y - r, 2 * r, 2 * r, !n.big]; }), names = [];
+  const free = (q, loose) => q[0] > left && q[0] + q[2] < left + W && q[1] > y0 - 6 && q[1] + q[3] < y1 + 6 && taken.every(t => (loose && t[4]) || q[0] + q[2] < t[0] || q[0] > t[0] + t[2] || q[1] + q[3] < t[1] || q[1] > t[1] + t[3]);
+  for (const n of wanted.sort((a, b) => !!b.big - !!a.big || count(b.id) - count(a.id))) {
+    const [x, y, r] = spot.get(n.id), w = n.name.length * size * .56, k = size * 1.15, g = n.big ? 15 : 8;
+    const places = [[x - w / 2, y - r - k - 1], [x - w / 2, y + r + 2], [x + g, y - k / 2], [x - g - w, y - k / 2], [x + r + 2, y - k / 2], [x - r - 2 - w, y - k / 2], [x + g, y - k - 4], [x + g, y + 4], [x - g - w, y - k - 4], [x - g - w, y + 4], [x + r, y - r - k], [x - r - w, y - r - k], [x + r, y + r], [x - r - w, y + r]].map(p => [...p, w, k]);
+    // With few companies every name is shown, even if it has to cover a small dot.
+    const place = places.find(q => free(q)) ?? (wanted.length < 60 ? places.find(q => free(q, true)) : null);
+    if (!place) continue;
+    taken.push(place);
+    names.push(s('text', { x: place[0], y: place[1] + size * .9, class: 'halo', 'pointer-events': 'none', 'stroke-width': 3 * z, style: `font-size:${size}px;stroke:var(--panel)${n.big ? ';font-weight:600' : ''}` }, n.name));
+  }
+  // A tap near a small dot counts as a tap on it.
+  el.addEventListener('click', e => {
+    if (e.target.closest('[role=button]')) return;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM().inverse()), best = nodes.map(n => [Math.hypot(spot.get(n.id)[0] - p.x, spot.get(n.id)[1] - p.y), n]).sort((a, b) => a[0] - b[0])[0];
+    if (best && best[0] < 24 * z) best[1].open();
+  });
+  el.append(...lines, ...marks, ...names);
+  return el;
+}
+
+// One company in the middle, its owners on one side and what it owns on the other. On a phone they are stacked: owners above, owned below.
+// Rows: { node, share, known, sub, depth, source }.
+export function ownerTree(node, owners, owned, wideness) {
+  const phone = wideness < 700, W = phone ? 340 : 1060, row = 42;
+  const line = (d, r) => s('path', { d, fill: 'none', stroke: r.sub ? 'var(--seg)' : 'var(--ink)', 'stroke-width': 1.5, opacity: .7, ...dash(r) });
+  const entry = (r, x, y, end) => {
+    const most = Math.floor((end ? x - 16 : W - x - 16) / 7.6), name = r.node.name.length > most ? `${r.node.name.slice(0, most - 1)}…` : r.node.name, tx = x + (end ? -14 : 14), a = { x: tx, 'text-anchor': end ? 'end' : 'start' }, wd = Math.max(name.length * 7.6, 60);
+    return [mark(r.node, r.node.text, s('rect', { x: end ? tx - wd : x - 10, y: y - 16, width: wd + 26, height: 21, fill: 'transparent' }), dot(r.node, x, y, r.node.big ? 9 : 6), s('text', { ...a, y: y - 1, style: 'font-size:14px;font-weight:600' }, name)),
+      mark({ open: r.source }, `Source: ${r.node.name}, ${r.share}`, s('rect', { x: end ? tx - 220 : tx, y: y + 4, width: 220, height: 18, fill: 'transparent' }), s('text', { ...a, y: y + 16, class: 'q', style: 'text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px' }, r.share))];
+  };
+  if (phone) {
+    const mid = owners.length * row + 24, H = mid + 24 + owned.length * row + 8, el = svg(W, H, `Owners and holdings of ${node.name}`), Y = i => mid + 44 + i * row;
+    owners.forEach((r, i) => { const y = 18 + i * row; el.append(line(`M24 ${y}H10V${mid}`, r), ...entry(r, 24, y)); });
+    owned.forEach((r, i) => { const x = 24 + r.depth * 20, up = r.depth ? owned.slice(0, i).findLastIndex(q => q.depth < r.depth) : -1; el.append(line(`M${x} ${Y(i)}H${x - 14}V${up < 0 ? mid : Y(up) + 7}`, r), ...entry(r, x, Y(i))); });
+    el.append(dot(node, 14, mid, 11), s('text', { x: 34, y: mid + 5, style: 'font-size:16px;font-weight:600' }, node.name));
+    return el;
+  }
+  const H = Math.max(owners.length, owned.length, 2) * row + 16, el = svg(W, H, `Owners and holdings of ${node.name}`), mid = H / 2, words = wrap(node.name, 20, 3);
+  const start = n => mid - n * row / 2 + row / 2;
+  owners.forEach((r, i) => { const y = start(owners.length) + i * row; el.append(line(`M330 ${y}C420 ${y} 430 ${mid} 516 ${mid}`, r), ...entry(r, 330, y, true)); });
+  owned.forEach((r, i) => {
+    const y = start(owned.length) + i * row, x = 740 + r.depth * 24, up = r.depth ? owned.slice(0, i).findLastIndex(q => q.depth < r.depth) : -1;
+    el.append(line(up < 0 ? `M544 ${mid}C630 ${mid} 640 ${y} ${x} ${y}` : `M${x} ${y}H${x - 24}V${start(owned.length) + up * row + 7}`, r), ...entry(r, x, y));
+  });
+  el.append(dot(node, 530, mid, 14), ...words.map((t, k) => s('text', { x: 530, y: mid + 34 + k * 18, 'text-anchor': 'middle', class: 'halo', 'stroke-width': 5, style: 'font-size:16px;font-weight:600;stroke:var(--panel)' }, t)));
+  return el;
+}
