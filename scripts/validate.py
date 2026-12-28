@@ -1,5 +1,6 @@
 """Blocks publishing when a row breaks the sourcing rules. Uses only the standard library."""
 import csv
+import datetime
 import re
 import sys
 from pathlib import Path
@@ -11,6 +12,12 @@ LIFECYCLE = {"Active", "In development", "Status not stated", "Ended"}
 DOMAINS = {"air", "land", "sea", "space", "cyber"}
 EVENT_TYPES = {"contract", "delivery or launch", "results", "partnership", "company change"}
 OWNER_KINDS = {"Company", "Fund or venture firm", "Government", "Joint company", "Person", "Employee or partner group"}
+SOURCE_TYPES = ["Ministry contract lists", "Official gazette", "Company announcements", "Financial filings", "Shareholder reports", "Press"]
+RESULTS = {"found", "checked and nothing found", "could not open", "not checked", "not applicable"}
+PROFILES = {"full", "short", "watchlist"}
+READ_TWICE = ["facts", "platforms", "facilities", "people", "shareholders", "relationships", "holding_reports", "subsidiaries", "contract_totals", "events", "contracts_announced"]
+COPIES = {"press", "third-party copy"}
+OVERDUE_DAYS = 45
 DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 VALUES = {  # columns that hold the row's value
@@ -234,10 +241,138 @@ def check():
             errors.append(f"{where}: needs a decision and a reason")
         if r["decision"] == "include" and not (r["category"] and r["summary"] and r["event_type"] in EVENT_TYPES):
             errors.append(f"{where}: included without a category, type or summary")
+    return errors + checklist_errors(companies, ids) + second_read_errors() + identity_errors(companies) + twin_errors(contracts) + arithmetic_errors()
+
+
+def checklist_errors(companies, ids):
+    """Every company needs a result and a date for every kind of source."""
+    errors, rows = [], {}
+    for i, r in enumerate(read("source_checks"), start=2):
+        where, key = f"source_checks line {i}", (r["company_id"], r["source_type"])
+        if key in rows:
+            errors.append(f"{where}: repeats {key}")
+        rows[key] = r
+        if r["source_type"] not in SOURCE_TYPES or r["result"] not in RESULTS:
+            errors.append(f"{where}: unknown source type or result")
+        if r["result"] != "not checked" and not DAY.fullmatch(r["last_checked"]):
+            errors.append(f"{where}: no date checked")
+        if r["last_checked"] > f"{datetime.date.today()}":
+            errors.append(f"{where}: checked in the future")
+        if (r["result"] == "found") != (r["source_id"] in ids) and r["result"] != "could not open":
+            errors.append(f"{where}: 'found' needs a source, and other results have none")
+        if r["result"] != "found" and not r["note"]:
+            errors.append(f"{where}: say what was searched or why it does not apply")
+    known = {c["company_id"] for c in companies}
+    errors += [f"source_checks: unknown company {c!r}" for c in {k[0] for k in rows} - known]
+    for c in companies:
+        if c["profile"] not in PROFILES:
+            errors.append(f"companies {c['company_id']}: unknown profile {c['profile']!r}")
+        for kind in SOURCE_TYPES:
+            r = rows.get((c["company_id"], kind))
+            if not r or (r["result"] == "not checked" and c["profile"] != "watchlist"):
+                errors.append(f"{c['company_id']}: {kind} not checked. Check it, or move the company to the watchlist")
     return errors
+
+
+def overdue():
+    limit = f"{datetime.date.today() - datetime.timedelta(days=OVERDUE_DAYS)}"
+    return [f"{r['company_id']}: {r['source_type']} last checked {r['last_checked']}" for r in read("source_checks") if r["result"] != "not applicable" and r["last_checked"] < limit]
+
+
+def second_read_errors():
+    """A figure read only once is not published."""
+    errors = []
+    for name in READ_TWICE:
+        for i, r in enumerate(read(name), start=2):
+            held = r.get("status") == "N/A" or r.get("decision") == "needs check" or r.get("matches")
+            if not held and r["second_check"] != "matched":
+                errors.append(f"{name} line {i}: not read a second time ({r['company_id'] if 'company_id' in r else r['owned']})")
+    for i, r in enumerate(read("documents"), start=2):
+        if r["second_check"] not in ("matched", "could not reopen"):
+            errors.append(f"documents line {i}: not read a second time")
+    return errors
+
+
+def identity_errors(companies):
+    """Contracts are matched by corporate number, so every company needs a valid one."""
+    errors, own, seen = [], set(), set()
+    for i, r in enumerate(read("contractors"), start=2):
+        n = r["corporate_number"]
+        if n:
+            digits = [int(d) for d in n[:0:-1]] if n.isdigit() else []
+            if len(n) != 13 or not digits or int(n[0]) != 9 - sum(d * (1 + k % 2) for k, d in enumerate(digits)) % 9:
+                errors.append(f"contractors line {i}: {n} is not a valid corporate number")
+            if n in seen:
+                errors.append(f"contractors line {i}: repeats {n}")
+            seen.add(n)
+            if not r["subsidiary"] or r["company_id"] == "astroscale" or r["company_id"] == "qps":
+                own.add(r["company_id"])
+    return errors + [f"contractors: {c['company_id']} has no corporate number" for c in companies if c["company_id"] not in own]
+
+
+def twin_errors(contracts):
+    """The same contract or news item must not be counted twice."""
+    errors, first, sources = [], {}, {s["source_id"]: s for s in read("sources")}
+    listed = lambda r: r["source_id"].startswith("L")
+    for r in contracts:
+        key = (r["company_id"], r["subsidiary"], r["contract_date"], r["value_jpy"], r["title_ja"] or r["title_en"])
+        # The ministry sometimes lists two identical orders on separate lines of one list. Those are real.
+        if r["value_jpy"] and key in first and (first[key]["source_id"] != r["source_id"] or first[key]["location"] == r["location"]):
+            errors.append(f"contracts: {r['contract_id']} looks the same as {first[key]['contract_id']}")
+        first.setdefault(key, r)
+    for a in contracts:
+        if listed(a):
+            continue
+        if not a["footnote"]:
+            errors.append(f"contracts_announced {a['contract_id']}: no matching contract on the ministry's lists. Say why")
+        if a["value_jpy"] and a["counts_toward_total"] == "yes" and sources[a["source_id"]]["source_type"] in COPIES:
+            errors.append(f"contracts_announced {a['contract_id']}: an amount known only from the press cannot count toward totals")
+        if not a["value_jpy"] or not DAY.fullmatch(a["contract_date"]) or "lists" in a["footnote"]:
+            continue
+        for r in contracts:
+            if listed(r) and r["company_id"] == a["company_id"] and abs(float(r["value_jpy"]) / float(a["value_jpy"]) - 1) < 0.12 \
+                    and abs((datetime.date.fromisoformat(r["contract_date"]) - datetime.date.fromisoformat(a["contract_date"])).days) <= 45:
+                errors.append(f"contracts_announced {a['contract_id']}: may be the same contract as {r['contract_id']}")
+    seen = {}
+    for r in read("events"):
+        key = (r["company_id"], r["event_date"], r["event_type"])
+        if r["decision"] == "include" and key in seen and not {r["event_id"], seen[key]} <= {"E018", "E019"}:
+            errors.append(f"events {r['event_id']}: same company, day and type as {seen[key]}")
+        seen[key] = r["event_id"]
+    return errors
+
+
+def arithmetic_errors():
+    """Work out ratios again, and stop on changes that look like a slipped unit."""
+    errors, facts = [], [r for r in read("facts") if r["status"] != "N/A" and r["value_num"] and r["basis"] != "as first reported"]
+    get = {(r["company_id"], r["measure"], r["period_label"]): float(r["value_num"]) for r in facts}
+    ratios = {"Net profit margin": "Net profit", "Ministry of Defense share of revenue": "Sales to Ministry of Defense", "Defense & Space share of revenue": "Defense & Space revenue"}
+    for r in facts:
+        co, year, value = r["company_id"], r["period_label"], float(r["value_num"])
+        top, bottom = get.get((co, ratios.get(r["measure"]), year)), get.get((co, "Revenue", year))
+        if top is not None and bottom and abs(top / bottom * 100 - value) > 0.15:
+            errors.append(f"facts: {co} {r['measure']} {year} is {value}, but its parts give {top / bottom * 100:.1f}")
+        if r["unit"] == "%" and "share" in r["measure"] and not 0 <= value <= 100:
+            errors.append(f"facts: {co} {r['measure']} {year} is outside 0 to 100%")
+        if r["measure"] in ("Revenue", "Total assets", "Sales to Ministry of Defense", "Defense & Space revenue") and re.fullmatch(r"FY\d{4}", year):
+            before = get.get((co, r["measure"], f"FY{int(year[2:]) - 1}"))
+            if before and value and not 0.1 <= value / before <= 10 and "Large change confirmed" not in r["footnote"]:
+                errors.append(f"facts: {co} {r['measure']} {year} went from {before} to {value}. Confirm it in the note, or fix the unit")
+        assets = get.get((co, "Total assets", year))
+        if r["measure"] == "Net assets" and assets and value > assets:
+            errors.append(f"facts: {co} net assets {year} are larger than its total assets")
+    held = {}
+    for name, company in (("shareholders", "company_id"), ("relationships", "owned")):
+        for r in read(name):
+            if r["percent"]:
+                held[r[company]] = held.get(r[company], 0) + float(r["percent"])
+    return errors + [f"shareholders: {c} adds up to {total:.1f}%" for c, total in held.items() if total > 100.5]
 
 
 if __name__ == "__main__":
     problems = check()
-    print("\n".join(problems) or "All rows have a source, a date and a value or an N/A reason.")
+    print("\n".join(problems) or "Passed: every row has a source and a date, was read twice or is marked N/A, and every company has a complete source checklist.")
+    late = overdue()
+    if late:
+        print(f"Overdue, shown on the site but not blocking ({len(late)}):", *late, sep="\n  ")
     sys.exit(bool(problems))

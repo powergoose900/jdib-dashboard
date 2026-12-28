@@ -3,32 +3,45 @@ corporate_number,company_id,subsidiary,name_ja
 7180001114849,mhi,MHI Aero Engines,三菱重工航空エンジン
 2140001013316,mhi,MHI Machinery Systems,三菱重工機械システム
 6010001217454,mhi,MHI Maritime Systems,三菱重工マリタイムシステムズ
+6180001075605,mhi,MHI Logitec,エムエイチアイロジテック
+1010701015344,mhi,MHI Air-Conditioning & Refrigeration,三菱重工冷熱
+7020001122660,mhi,MHI Transportation & Construction Engineering,三菱重工交通・建設エンジニアリング
+4310001003520,mhi,MHI Oceanics,エムエイチアイオーシャニクス
 4010001008772,melco,,三菱電機
 7010701017021,melco,Mitsubishi Electric Defense & Space Technologies,三菱電機ディフェンス＆スペーステクノロジーズ
 9010401028746,melco,Mitsubishi Electric Software,三菱電機ソフトウエア
+8010601032482,melco,Mitsubishi Precision,三菱プレシジョン
+5012401007907,melco,Shimada Rika,島田理化工業
 1140001005719,khi,,川崎重工業
 1020001006613,khi,Nippi,日本飛行機
 7140001120470,khi,Kawasaki Motors,カワサキモータース
 9140001034735,khi,Kawasaki Motors Japan,カワサキモータースジャパン
 6140001006992,khi,Kawaju Shoji,川重商事
+5140001034739,khi,Kawaju Akashi Engineering,川重明石エンジニアリング
 7010401022916,nec,,日本電気
 6010001135680,nec,NEC Networks & System Integration,ＮＥＣネッツエスアイ
 7012401000240,nec,NEC Network & Sensor Systems,ＮＥＣネットワーク・センサ
 6010401022933,nec,NEC Facilities,ＮＥＣファシリティーズ
 9020001066798,nec,NEC Platforms,ＮＥＣプラットフォームズ
 7010601022674,nec,NEC Solution Innovators,ＮＥＣソリューションイノベータ
+6010001120410,nec,Cyber Defense Institute,サイバーディフェンス研究所
+3010401094918,nec,NEC Security,NECセキュリティ
 1020001071491,fujitsu,,富士通
 7020001077145,fujitsu,Fujitsu Network Solutions,富士通ネットワークソリューションズ
 9020001070098,fujitsu,Fujitsu Defense & National Security,富士通ディフェンス＆ナショナルセキュリティ
+8010401056384,fujitsu,FSAS Technologies,エフサステクノロジーズ
 4010001189902,synspective,,Synspective
 5011001108999,infostellar,,インフォステラ
 2290002030634,qps,QPS Institute,ＱＰＳ研究所
+2290001112391,qps,,QPSホールディングス
 9010601047471,astroscale,Astroscale Japan,アストロスケール
+6010603007550,astroscale,,アストロスケールホールディングス
 5011001109543,terradrone,,Ｔｅｒｒａ Ｄｒｏｎｅ
 8021001080831,oceanic,,Ｏｃｅａｎｉｃ Ｃｏｎｓｔｅｌｌａｔｉｏｎｓ
 6360001016227,waqua,,Ｗａｑｕａ
 6010401175698,sakana,,Ｓａｋａｎａ ＡＩ
 1010001159494,pfn,,Preferred Networks
+8010001222262,pfn,Preferred Robotics,Preferred Robotics
 6011101114814,,Tri-Sat Constellation,トライサット・コンステレーション
 8010801024800,hama,,ハマ
 2011001149385,airkamuy,,ＡｉｒＫａｍｕｙ
@@ -39,3 +52,6 @@ corporate_number,company_id,subsidiary,name_ja
 3011101046226,ffri,,ＦＦＲＩセキュリティ
 2120001239251,exfusion,,ＥＸ－Ｆｕｓｉｏｎ
 4130001055266,metroweather,,メトロウェザー
+1010001207963,axelspace,,アクセルスペースホールディングス
+,axelspace,,アクセルスペース
+9040001083503,acsl,,ACSL

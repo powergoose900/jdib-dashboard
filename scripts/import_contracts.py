@@ -9,10 +9,13 @@ Reads four things:
   - data/contractors.csv: corporate numbers of the companies to look for
   - data/contracts_announced.csv: contracts known only from the companies
   - data/contract_titles.csv: English titles, keyed by the Japanese title
+  - data/contract_fixes.csv: rows where the ministry printed a wrong corporate number
 
 Writes data/contracts.csv, data/contracts_withheld.csv and the list entries in
 data/sources.csv. Rows are matched by corporate number, never by a similar
-name. Anything doubtful is printed for review and left out.
+name. Anything doubtful is printed for review and left out. After checking such
+a row by hand, add it to data/contract_fixes.csv to keep it. A company with no
+number in contractors.csv is only looked for by name, and its rows are printed.
 """
 import argparse, csv, datetime, json, re, sys, time, unicodedata, urllib.error, urllib.request
 from pathlib import Path
@@ -39,7 +42,7 @@ OFFICE = {
 DATED = {(2024, 4): "_20240628", (2024, 5): "_20240709", (2024, 6): "_20240809"}
 FIELDS = ["contract_id", "company_id", "subsidiary", "contract_date", "date_basis", "fiscal_year", "title_en", "title_ja",
           "customer", "role", "method", "value_jpy", "tax_basis", "value_original", "status", "na_reason", "footnote",
-          "source_id", "location", "announced_source_id", "counts_toward_total"]
+          "source_id", "location", "announced_source_id", "counts_toward_total", "second_check"]
 
 
 def catalogue(last):
@@ -71,22 +74,36 @@ def catalogue(last):
 
 
 def fetch(name, url, cache):
-    """Return the cached file, downloading it once. None means the ministry has not published it."""
+    """Return the list, or None if the ministry has not published it.
+
+    Each file is compared with the ministry's site once a day. A file the ministry has changed is downloaded again.
+    """
     path, meta = cache / name, cache / (name + ".json")
-    if path.exists() and meta.exists():
+    today = f"{datetime.date.today()}"
+    known = json.loads(meta.read_text()) if path.exists() and meta.exists() else {}
+    if known.get("checked") == today:
         return path
-    request = urllib.request.Request(url, headers={"User-Agent": "contract-list-import"}, method="HEAD" if path.exists() else "GET")
+    ask = lambda method: urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "contract-list-import"}, method=method), timeout=60)
     try:
-        with urllib.request.urlopen(request, timeout=60) as answer:
-            if not path.exists():
+        with ask("HEAD" if known else "GET") as answer:
+            changed = answer.headers.get("Last-Modified", "")
+            body = None if known else answer.read()
+        if known and changed != known["last_modified"]:
+            with ask("GET") as answer:
                 body = answer.read()
-                if body[:2] != b"PK" and body[:4] != b"%PDF":
-                    sys.exit(f"{url} did not return a list. Stopping.")
-                path.write_bytes(body)
-            meta.write_text(json.dumps({"url": url, "last_modified": answer.headers.get("Last-Modified", "")}))
+            if body != path.read_bytes():
+                print(f"The ministry changed {name}: {known['last_modified']} is now {changed}")
+        if body is not None:
+            if body[:2] != b"PK" and body[:4] != b"%PDF":
+                sys.exit(f"{url} did not return a list. Stopping.")
+            path.write_bytes(body)
+        meta.write_text(json.dumps({"url": url, "last_modified": changed, "checked": today}))
     except urllib.error.HTTPError as error:
         if error.code != 404:
             raise
+        if known:
+            print(f"The ministry has removed {name}. The copy from {known.get('checked', 'an earlier run')} is used.")
+            return path
         return None
     finally:
         time.sleep(0.4)
@@ -190,12 +207,13 @@ def main():
     last = tuple(int(x) for x in args.to.split("-"))
 
     contractors = read("contractors")
-    by_number = {c["corporate_number"]: c for c in contractors}
+    by_number = {c["corporate_number"]: c for c in contractors if c["corporate_number"]}
     by_name = {tight(c["name_ja"]): c for c in contractors}
     company_name = lambda party: re.sub(r"^(株式会社|\(株\))|(株式会社|\(株\)).*$", "", tight(party.split("\n")[0]))
     english = {t["title_ja"]: t["title_en"] for t in read("contract_titles")}
     announced = read("contracts_announced")
     extra = {a["matches"]: a for a in announced if a["matches"]}
+    fixes = {f["contract_id"]: f for f in read("contract_fixes")}
 
     # A list keeps its id from run to run, because other files cite these ids.
     sources, kept = [], {}
@@ -213,13 +231,19 @@ def main():
             continue
         for n, row in enumerate(rows(path), 1):
             total += 1
+            key = f"{name.rsplit('.', 1)[0]}-{n}"
+            fix = fixes.pop(key, None)
+            if fix:
+                if fix["printed_number"] != row["number"] or fix["title_ja"] != row["title"]:
+                    sys.exit(f"{key} no longer matches its line in contract_fixes.csv.")
+                row["number"] = fix["corporate_number"]
             if not row["party"]:
                 w = withheld.setdefault((year_of(row["date"]), office), [0, 0])
                 w[0] += 1
                 w[1] += row["value"] or 0
                 continue
             who, named = by_number.get(row["number"]), by_name.get(company_name(row["party"]))
-            if who is None and named and len(row["number"]) != 13:
+            if who is None and named and named["corporate_number"] and len(row["number"]) != 13:
                 who = named
             if who is None:
                 if named:
@@ -228,9 +252,8 @@ def main():
             if not row["date"] or not row["value"]:
                 review.append(f"{name} {row['where']}: no date or value: {row['title']}")
                 continue
-            if not who["company_id"] and not extra.get(f"{name.rsplit('.', 1)[0]}-{n}"):
+            if not who["company_id"] and key not in extra:
                 continue
-            key = f"{name.rsplit('.', 1)[0]}-{n}"
             if name not in used:
                 meta = json.loads((args.cache / (name + ".json")).read_text())
                 stamp = datetime.datetime.strptime(meta["last_modified"], "%a, %d %b %Y %H:%M:%S %Z").date().isoformat() if meta["last_modified"] else "undated"
@@ -239,16 +262,18 @@ def main():
                     kept[url] = f"L{spare:03d}"
                 used[name] = kept[url]
                 sources.append({"source_id": used[name], "title": f"{office}: {method.lower()} contracts, {when}" + (" (small)" if "kijunmiman" in name else ""), "url": url, "published": stamp,
-                                "date_note": "Date the ministry last changed the file", "checked": f"{datetime.date.today()}", "source_type": "contract list", "language": "ja"})
+                                "date_note": "Date the ministry last changed the file", "checked": meta["checked"], "source_type": "contract list", "language": "ja"})
             press = extra.pop(key, {})
             found.append({"contract_id": key, "company_id": who["company_id"], "subsidiary": who["subsidiary"], "contract_date": row["date"], "date_basis": "signed",
                           "fiscal_year": year_of(row["date"]), "title_en": press.get("title_en") or english.get(row["title"], ""), "title_ja": row["title"], "customer": office, "role": "prime",
                           "method": method, "value_jpy": row["value"], "tax_basis": "as listed", "value_original": "", "status": "published", "na_reason": "",
-                          "footnote": press.get("footnote", ""), "source_id": used[name], "location": row["where"], "announced_source_id": press.get("source_id", ""), "counts_toward_total": "yes"})
+                          "footnote": press.get("footnote", "") or (fix["footnote"] if fix else ""), "source_id": used[name], "location": row["where"], "announced_source_id": press.get("source_id", ""), "counts_toward_total": "yes"})
     for a in announced:
         if a["matches"]:
             continue
         found.append({**{f: a.get(f, "") for f in FIELDS}, "method": "Company announcement", "fiscal_year": a["fiscal_year"] or year_of(a["contract_date"])})
+    if fixes:
+        sys.exit(f"Corrections that match nothing in the lists: {list(fixes)}")
     if extra:
         sys.exit(f"Announced contracts that match nothing in the lists: {list(extra)}")
     ids = [f["contract_id"] for f in found]
@@ -260,6 +285,16 @@ def main():
     write("contracts_withheld", ["fiscal_year", "customer", "contract_count", "value_jpy"],
           [{"fiscal_year": y, "customer": o, "contract_count": c, "value_jpy": v} for (y, o), (c, v) in sorted(withheld.items())])
     write("sources", list(sources[0]), sources)
+    checklist = read("source_checks")
+    for r in checklist:
+        if r["source_type"] != "Ministry contract lists":
+            continue
+        mine = [f for f in found if f["company_id"] == r["company_id"] and f["method"] != "Company announcement"]
+        r["last_checked"], r["covers_to"] = f"{datetime.date.today()}", f"{datetime.date(last[0] + last[1] // 12, last[1] % 12 + 1, 1) - datetime.timedelta(days=1)}"
+        r["result"], r["source_id"] = ("found", mine[0]["source_id"]) if mine else ("checked and nothing found", "")
+        if mine:
+            r["note"] = f"{len(mine):,} contract{'s' * (len(mine) > 1)}, subsidiaries included. The latest was signed on {mine[0]['contract_date']}."
+    write("source_checks", list(checklist[0]), checklist)
     print(f"{total} contracts read, {len(found)} kept, {len(used)} lists cited.")
     print(f"{len(missing)} lists not published:", ", ".join(missing))
     print(f"{len(review)} rows to review by hand:", *review, sep="\n  ")

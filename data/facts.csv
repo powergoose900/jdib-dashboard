@@ -331,10 +331,10 @@ fujitsu,finances,Operating cash flow,,FY2023,2023-04-01,2024-03-31,309221,,JPY m
 fujitsu,finances,Operating cash flow,,FY2024,2024-04-01,2025-03-31,303882,,JPY million,published,,,,S117,p.2,matched
 fujitsu,finances,Operating cash flow,,FY2025,2025-04-01,2026-03-31,338130,,JPY million,published,,,,S117,p.2,matched
 qps,finances,Revenue,,FY2021,2021-06-01,2022-05-31,18,,JPY million,published,,,"QPS Institute, before the holding company was formed.",S120,p.2,matched
-qps,finances,Revenue,,FY2022,2022-06-01,2023-05-31,372,,JPY million,published,,,"QPS Institute, before the holding company was formed.",S120,p.2,matched
+qps,finances,Revenue,,FY2022,2022-06-01,2023-05-31,372,,JPY million,published,,,"QPS Institute, before the holding company was formed. Large change confirmed against the source.",S120,p.2,matched
 qps,finances,Revenue,,FY2023,2023-06-01,2024-05-31,1653,,JPY million,published,,,"QPS Institute, before the holding company was formed.",S120,p.2,matched
 qps,finances,Revenue,,FY2024,2024-06-01,2025-05-31,2681,,JPY million,published,,,"QPS Institute, before the holding company was formed.",S120,p.2,matched
-qps,finances,Ordinary profit,,FY2021,2021-06-01,2022-05-31,-385,,JPY million,published,,,"QPS Institute, before the holding company was formed. The table prints no minus sign. It is shown as a loss because the net loss that year was JPY 387 million.",S120,p.2,not repeated
+qps,finances,Ordinary profit,,FY2021,2021-06-01,2022-05-31,-385,,JPY million,published,,,"QPS Institute, before the holding company was formed. The table prints no minus sign. It is shown as a loss because the net loss that year was JPY 387 million.",S120,p.2,matched
 qps,finances,Ordinary profit,,FY2022,2022-06-01,2023-05-31,-323,,JPY million,published,,,"QPS Institute, before the holding company was formed.",S120,p.2,matched
 qps,finances,Ordinary profit,,FY2023,2023-06-01,2024-05-31,207,,JPY million,published,,,"QPS Institute, before the holding company was formed.",S120,p.2,matched
 qps,finances,Ordinary profit,,FY2024,2024-06-01,2025-05-31,-210,,JPY million,published,,,"QPS Institute, before the holding company was formed.",S120,p.2,matched
@@ -437,46 +437,52 @@ terradrone,finances,Net profit,,FY2025,2025-02-01,2026-01-31,-2497,,JPY million,
 terradrone,finances,Total assets,,FY2025,2025-02-01,2026-01-31,6934,,JPY million,published,,,Consolidated.,S131,,matched
 terradrone,finances,Net assets,,FY2025,2025-02-01,2026-01-31,5008,,JPY million,published,,,Consolidated.,S131,,matched
 terradrone,finances,Operating cash flow,,FY2025,2025-02-01,2026-01-31,-716,,JPY million,published,,,Consolidated.,S131,,matched
-oceanic,finances,Revenue,,FY2021,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Revenue,,FY2022,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Revenue,,FY2023,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Revenue,,FY2024,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Revenue,,FY2025,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Net profit,,FY2021,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Net profit,,FY2022,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Net profit,,FY2023,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Net profit,,FY2024,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-oceanic,finances,Net profit,,FY2025,,,,,,N/A,not found,,Private company. No published accounts were found.,S139,,not repeated
-waqua,finances,Revenue,,FY2021,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Revenue,,FY2022,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Revenue,,FY2023,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Revenue,,FY2024,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Revenue,,FY2025,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Net profit,,FY2021,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Net profit,,FY2022,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Net profit,,FY2023,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Net profit,,FY2024,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-waqua,finances,Net profit,,FY2025,,,,,,N/A,not found,,Private company. No published accounts were found.,S141,,not repeated
-sakana,finances,Revenue,,FY2021,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Revenue,,FY2022,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Revenue,,FY2023,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Revenue,,FY2024,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Revenue,,FY2025,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Net profit,,FY2021,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Net profit,,FY2022,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Net profit,,FY2023,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Net profit,,FY2024,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-sakana,finances,Net profit,,FY2025,,,,,,N/A,not found,,Private company. No published accounts were found.,S143,,not repeated
-pfn,finances,Revenue,,FY2021,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Revenue,,FY2022,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Revenue,,FY2023,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Revenue,,FY2024,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Revenue,,FY2025,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Net profit,,FY2021,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Net profit,,FY2022,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Net profit,,FY2023,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Net profit,,FY2024,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
-pfn,finances,Net profit,,FY2025,,,,,,N/A,not found,,Private company. No published accounts were found.,S145,,not repeated
+oceanic,finances,Revenue,,FY2021,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Revenue,,FY2022,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Revenue,,FY2023,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Revenue,,FY2024,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Revenue,,FY2025,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Net profit,,FY2021,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Net profit,,FY2022,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Net profit,,FY2023,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Net profit,,FY2024,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+oceanic,finances,Net profit,,FY2025,,,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website (/e-public-notice/). That page was not found through search and was not read.,S328,,not repeated
+waqua,finances,Revenue,,FY2021,,,,,,N/A,not found,,Private company. Its notices in the official gazette do not give revenue.,S141,,not repeated
+waqua,finances,Revenue,,FY2022,,,,,,N/A,not found,,Private company. Its notices in the official gazette do not give revenue.,S141,,not repeated
+waqua,finances,Revenue,,FY2023,,,,,,N/A,not found,,Private company. Its notices in the official gazette do not give revenue.,S141,,not repeated
+waqua,finances,Revenue,,FY2024,,,,,,N/A,not found,,Private company. Its notices in the official gazette do not give revenue.,S141,,not repeated
+waqua,finances,Revenue,,FY2025,,,,,,N/A,not found,,Private company. Its notices in the official gazette do not give revenue.,S141,,not repeated
+waqua,finances,Net profit,,FY2021,,,,,,N/A,not found,,"Private company. Its notices in the official gazette were found for the years to August 2024, 2025 and 2026. The archive of the gazette that we can reach begins in April 2025.",S141,,not repeated
+waqua,finances,Net profit,,FY2022,,,,,,N/A,not found,,"Private company. Its notices in the official gazette were found for the years to August 2024, 2025 and 2026. The archive of the gazette that we can reach begins in April 2025.",S141,,not repeated
+waqua,finances,Net profit,,FY2023,2023-09-01,2024-08-31,-242.939,,JPY million,published,,,"Parent company only, from its notice in the official gazette.",S322,p.110,matched
+waqua,finances,Net profit,,FY2024,2024-09-01,2025-08-31,-255.670,,JPY million,published,,,"Parent company only, from its notice in the official gazette.",S323,p.59,matched
+waqua,finances,Net profit,,FY2025,2025-09-01,2026-08-31,-383.945,,JPY million,published,,,"Parent company only, from its notice in the official gazette.",S324,p.200,matched
+waqua,finances,Total assets,,FY2023,2023-09-01,2024-08-31,529.045,,JPY million,published,,,"Parent company only, from its notice in the official gazette.",S322,p.110,matched
+waqua,finances,Net assets,,FY2023,2023-09-01,2024-08-31,70.092,,JPY million,published,,,"Parent company only, from its notice in the official gazette. Shareholders’ equity plus stock acquisition rights.",S322,p.110,matched
+waqua,finances,Total assets,,FY2024,2024-09-01,2025-08-31,241.521,,JPY million,published,,,"Parent company only, from its notice in the official gazette.",S323,p.59,matched
+waqua,finances,Net assets,,FY2024,2024-09-01,2025-08-31,-185.578,,JPY million,published,,,"Parent company only, from its notice in the official gazette. Shareholders’ equity plus stock acquisition rights.",S323,p.59,matched
+waqua,finances,Total assets,,FY2025,2025-09-01,2026-08-31,205.332,,JPY million,published,,,"Parent company only, from its notice in the official gazette.",S324,p.200,matched
+waqua,finances,Net assets,,FY2025,2025-09-01,2026-08-31,-266.373,,JPY million,published,,,"Parent company only, from its notice in the official gazette. Shareholders’ equity plus stock acquisition rights.",S324,p.200,matched
+sakana,finances,Revenue,,FY2021,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Revenue,,FY2022,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Revenue,,FY2023,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Revenue,,FY2024,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Revenue,,FY2025,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Net profit,,FY2021,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Net profit,,FY2022,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Net profit,,FY2023,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Net profit,,FY2024,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+sakana,finances,Net profit,,FY2025,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently on 2026-05-19, p.19. That page could not be opened.",S327,,not repeated
+pfn,finances,Revenue,,FY2021,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Revenue,,FY2022,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Revenue,,FY2023,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Revenue,,FY2024,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Revenue,,FY2025,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Net profit,,FY2021,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Net profit,,FY2022,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Net profit,,FY2023,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Net profit,,FY2024,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
+pfn,finances,Net profit,,FY2025,,,,,,N/A,source not readable,,"Private company. It publishes its accounts in the newspaper Nikkan Kogyo, most recently seen on 2024-11-20, p.5. That page could not be opened.",S326,,not repeated
 melco,defense finances,Defense & Space revenue,Defense & Space systems,FY2024,2024-04-01,2025-03-31,353800,,JPY million,published,,,"Defense and space systems (防衛・宇宙システム), as the company reports it. Includes space.",S093,"pp.9, 17",matched
 melco,defense finances,Defense & Space operating profit,Defense & Space systems,FY2024,2024-04-01,2025-03-31,28400,,JPY million,published,,,"Defense and space systems (防衛・宇宙システム), as the company reports it. Includes space.",S093,"pp.9, 17",matched
 melco,defense finances,Defense & Space revenue,Defense & Space systems,FY2025,2025-04-01,2026-03-31,421400,,JPY million,published,,,"Defense and space systems (防衛・宇宙システム), as the company reports it. Includes space.",S093,"pp.9, 17",matched
@@ -556,7 +562,7 @@ axelspace,defense share,Sales to Ministry of Defense,,FY2025,2025-06-01,2026-05-
 axelspace,defense share,Ministry of Defense share of revenue,,FY2025,2025-06-01,2026-05-31,4.1,,%,published,,,Direct sales only. Tri-Sat Constellation was a further 27.2%.,S125,p.34,matched
 astroscale,defense share,Sales to Ministry of Defense,,FY2024,2024-05-01,2025-04-30,5.03,,JPY million,published,,,,S127,p.58,matched
 astroscale,defense share,Ministry of Defense share of revenue,,FY2024,2024-05-01,2025-04-30,0.2,,%,published,,,,S127,p.58,matched
-astroscale,defense share,Sales to Ministry of Defense,,FY2025,2025-05-01,2026-04-30,1799.511,,JPY million,published,,,,S127,p.58,matched
+astroscale,defense share,Sales to Ministry of Defense,,FY2025,2025-05-01,2026-04-30,1799.511,,JPY million,published,,,Large change confirmed against the source.,S127,p.58,matched
 astroscale,defense share,Ministry of Defense share of revenue,,FY2025,2025-05-01,2026-04-30,30.3,,%,published,,,,S127,p.58,matched
 qps,defense share,"Government agencies, share of revenue",,FY2025,2025-06-01,2026-05-31,56.1,,%,published,,,"Government agencies together (JPY 2,134 million). The Defense Ministry’s part is not given separately.",S122,,matched
 qps,defense share,"Tri-Sat Constellation, share of revenue",,FY2025,2025-06-01,2026-05-31,30.7,,%,published,,,Tri-Sat holds the ministry’s satellite constellation contract.,S122,,matched
@@ -690,7 +696,7 @@ melco,plants,Segment capital spending,,FY2025,2025-04-01,2026-03-31,60780,,JPY m
 nec,plants,Segment capital spending,,FY2025,2025-04-01,2026-03-31,13697,,JPY million,published,,,"Social Infrastructure segment, which contains Aerospace & National Security.",S113,p.42,matched
 fujitsu,plants,Employees of Fujitsu Defense & National Security,,undated,,,790,,employees,published,,,"Defense subsidiary, consolidated.",S119,,matched
 qps,plants,Capital spending,,FY2025,2025-06-01,2026-05-31,9803,,JPY million,published,,,Whole company.,S122,,matched
-terradrone,plants,Capital spending,,FY2025,2025-02-01,2026-01-31,67.804,,JPY million,published,,,"Whole company, including intangible assets.",S133,,not repeated
+terradrone,plants,Capital spending,,FY2025,2025-02-01,2026-01-31,67.804,,JPY million,published,,,"Whole company, including intangible assets.",S133,,matched
 axelspace,plants,Capital spending,,FY2025,2025-06-01,2026-05-31,3680.286,,JPY million,published,,,Whole company.,S125,p.58,matched
 astroscale,plants,Capital spending,,FY2025,2025-05-01,2026-04-30,5358.867,,JPY million,published,,,"Cash paid for property, plant and equipment, whole company.",S127,p.56,matched
 qps,finances,Employees,,2026-05-31,,2026-05-31,72,,people,published,,,,S122,,matched
@@ -757,7 +763,7 @@ axelspace,defense finances,Order backlog compared with yearly revenue,,FY2025,20
 axelspace,plants,Capital spending compared with revenue,,FY2025,2025-06-01,2026-05-31,146.7,,%,calculated,,,"Capital spending 3,680.286 / revenue 2,508.363 (JPY million). Whole company.",S125,,matched
 astroscale,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-05-01,2026-04-30,4.6,,times,calculated,,,"Order backlog, all customers 27,435.451 / FY2025 revenue 5,940.615 (JPY million).",S127,,matched
 astroscale,plants,Capital spending compared with revenue,,FY2025,2025-05-01,2026-04-30,90.2,,%,calculated,,,"Capital spending 5,358.867 / revenue 5,940.615 (JPY million). Whole company.",S127,,matched
-terradrone,plants,Capital spending compared with revenue,,FY2025,2025-02-01,2026-01-31,1.4,,%,calculated,,,"Capital spending 67.804 / revenue 4,782 (JPY million). Whole company, including intangible assets.",S133,,not repeated
+terradrone,plants,Capital spending compared with revenue,,FY2025,2025-02-01,2026-01-31,1.4,,%,calculated,,,"Capital spending 67.804 / revenue 4,782 (JPY million). Whole company, including intangible assets.",S133,,matched
 khi,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,5.4,,%,calculated,,,"Segment capital spending 33,100 / segment revenue 613,691 (JPY million). Aerospace Systems segment (航空宇宙システム); includes civil aircraft and engines. Ships and submarines are in another segment.",S099,,matched
 melco,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,4.2,,%,calculated,,,"Segment capital spending 60,780 / segment revenue 1,463,400 (JPY million). Infrastructure segment, which contains defense and space along with energy and public systems.",S092,,matched
 nec,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No backlog for Aerospace & National Security was found.,S114,,not repeated
@@ -796,128 +802,128 @@ terradrone,ownership,Foreign shareholding,,2026-05-25,,2026-05-25,,Under 10%,,pu
 khi,ownership,"Foreign entities and individuals, share held",,2026-03-31,,2026-03-31,33.4,,%,calculated,,,33.32% entities + 0.11% individuals.,S099,,matched
 nec,ownership,"Foreign entities and individuals, share held",,2026-03-31,,2026-03-31,45.1,,%,calculated,,,45.02% entities + 0.06% individuals.,S113,,matched
 qps,plants,Satellites operating in orbit,,2026-10-14,,2026-10-14,11,,satellites,published,,,,S170,,matched
-mhi,group size,Subsidiaries in the group,,FY2025,,2026-03-31,246,,companies,published,,,Consolidated subsidiaries.,S001,pp.8-9,not repeated
-melco,group size,Subsidiaries in the group,,FY2025,,2026-03-31,256,,companies,published,,,Consolidated subsidiaries.,S092,p.6,not repeated
-khi,group size,Subsidiaries in the group,,FY2025,,2026-03-31,136,,companies,published,,,"All subsidiaries, as counted in the business overview.",S099,,not repeated
-nec,group size,Subsidiaries in the group,,FY2025,,2026-03-31,252,,companies,published,,,Consolidated subsidiaries.,S113,p.5,not repeated
-fujitsu,group size,Subsidiaries in the group,,FY2025,,2026-03-31,224,,companies,published,,,Consolidated subsidiaries.,S117,p.5,not repeated
-synspective,group size,Subsidiaries in the group,,FY2025,,2025-12-31,4,,companies,published,,,Consolidated subsidiaries.,S015,p.14,not repeated
-qps,group size,Subsidiaries in the group,,Year to May 2026,,2026-05-31,1,,companies,published,,,Consolidated subsidiaries.,S122,,not repeated
-axelspace,group size,Subsidiaries in the group,,Year to May 2026,,2026-05-31,2,,companies,published,,,Consolidated subsidiaries.,S125,p.8,not repeated
-astroscale,group size,Subsidiaries in the group,,Year to April 2026,,2026-04-30,6,,companies,published,,,Consolidated subsidiaries.,S127,p.8,not repeated
-terradrone,group size,Subsidiaries in the group,,Year to January 2026,,2026-01-31,10,,companies,published,,,Consolidated subsidiaries. The Ukraine and Estonia companies joined later.,S133,,not repeated
-ffri,finances,Revenue,,FY2021,2021-04-01,2022-03-31,1779.344,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
-ffri,finances,Revenue,,FY2022,2022-04-01,2023-03-31,1952.752,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
+mhi,group size,Subsidiaries in the group,,FY2025,,2026-03-31,246,,companies,published,,,Consolidated subsidiaries.,S001,pp.8-9,matched
+melco,group size,Subsidiaries in the group,,FY2025,,2026-03-31,256,,companies,published,,,Consolidated subsidiaries.,S092,p.6,matched
+khi,group size,Subsidiaries in the group,,FY2025,,2026-03-31,136,,companies,published,,,"All subsidiaries, as counted in the business overview.",S099,,matched
+nec,group size,Subsidiaries in the group,,FY2025,,2026-03-31,252,,companies,published,,,Consolidated subsidiaries.,S113,p.5,matched
+fujitsu,group size,Subsidiaries in the group,,FY2025,,2026-03-31,224,,companies,published,,,Consolidated subsidiaries.,S117,p.5,matched
+synspective,group size,Subsidiaries in the group,,FY2025,,2025-12-31,4,,companies,published,,,Consolidated subsidiaries.,S015,p.14,matched
+qps,group size,Subsidiaries in the group,,Year to May 2026,,2026-05-31,1,,companies,published,,,Consolidated subsidiaries.,S122,,matched
+axelspace,group size,Subsidiaries in the group,,Year to May 2026,,2026-05-31,2,,companies,published,,,Consolidated subsidiaries.,S125,p.8,matched
+astroscale,group size,Subsidiaries in the group,,Year to April 2026,,2026-04-30,6,,companies,published,,,Consolidated subsidiaries.,S127,p.8,matched
+terradrone,group size,Subsidiaries in the group,,Year to January 2026,,2026-01-31,10,,companies,published,,,Consolidated subsidiaries. The Ukraine and Estonia companies joined later.,S133,,matched
+ffri,finances,Revenue,,FY2021,2021-04-01,2022-03-31,1779.344,,JPY million,published,,,Consolidated.,S268,p.2,matched
+ffri,finances,Revenue,,FY2022,2022-04-01,2023-03-31,1952.752,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Revenue,,FY2023,2023-04-01,2024-03-31,2446.904,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Revenue,,FY2024,2024-04-01,2025-03-31,3039.446,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Revenue,,FY2025,2025-04-01,2026-03-31,4348.797,,JPY million,published,,,Consolidated.,S268,p.2,matched
-ffri,finances,Ordinary profit,,FY2021,2021-04-01,2022-03-31,156.236,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
-ffri,finances,Ordinary profit,,FY2022,2022-04-01,2023-03-31,247.404,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
-ffri,finances,Ordinary profit,,FY2023,2023-04-01,2024-03-31,540.929,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
+ffri,finances,Ordinary profit,,FY2021,2021-04-01,2022-03-31,156.236,,JPY million,published,,,Consolidated.,S268,p.2,matched
+ffri,finances,Ordinary profit,,FY2022,2022-04-01,2023-03-31,247.404,,JPY million,published,,,Consolidated.,S268,p.2,matched
+ffri,finances,Ordinary profit,,FY2023,2023-04-01,2024-03-31,540.929,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Ordinary profit,,FY2024,2024-04-01,2025-03-31,880.538,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Ordinary profit,,FY2025,2025-04-01,2026-03-31,1458.655,,JPY million,published,,,Consolidated.,S268,p.2,matched
-ffri,finances,Net profit,,FY2021,2021-04-01,2022-03-31,120.978,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
-ffri,finances,Net profit,,FY2022,2022-04-01,2023-03-31,187.279,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
+ffri,finances,Net profit,,FY2021,2021-04-01,2022-03-31,120.978,,JPY million,published,,,Consolidated.,S268,p.2,matched
+ffri,finances,Net profit,,FY2022,2022-04-01,2023-03-31,187.279,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Net profit,,FY2023,2023-04-01,2024-03-31,432.173,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Net profit,,FY2024,2024-04-01,2025-03-31,687.022,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Net profit,,FY2025,2025-04-01,2026-03-31,1099.928,,JPY million,published,,,Consolidated.,S268,p.2,matched
-ffri,finances,Total assets,,FY2021,2021-04-01,2022-03-31,2453.912,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
-ffri,finances,Total assets,,FY2022,2022-04-01,2023-03-31,2627.637,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
-ffri,finances,Total assets,,FY2023,2023-04-01,2024-03-31,3381.074,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
+ffri,finances,Total assets,,FY2021,2021-04-01,2022-03-31,2453.912,,JPY million,published,,,Consolidated.,S268,p.2,matched
+ffri,finances,Total assets,,FY2022,2022-04-01,2023-03-31,2627.637,,JPY million,published,,,Consolidated.,S268,p.2,matched
+ffri,finances,Total assets,,FY2023,2023-04-01,2024-03-31,3381.074,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Total assets,,FY2024,2024-04-01,2025-03-31,4310.807,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Total assets,,FY2025,2025-04-01,2026-03-31,5879.282,,JPY million,published,,,Consolidated.,S268,p.2,matched
-ffri,finances,Net assets,,FY2021,2021-04-01,2022-03-31,1723.396,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
-ffri,finances,Net assets,,FY2022,2022-04-01,2023-03-31,1749.153,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
-ffri,finances,Net assets,,FY2023,2023-04-01,2024-03-31,2181.23,,JPY million,published,,,Consolidated.,S268,p.2,not repeated
+ffri,finances,Net assets,,FY2021,2021-04-01,2022-03-31,1723.396,,JPY million,published,,,Consolidated.,S268,p.2,matched
+ffri,finances,Net assets,,FY2022,2022-04-01,2023-03-31,1749.153,,JPY million,published,,,Consolidated.,S268,p.2,matched
+ffri,finances,Net assets,,FY2023,2023-04-01,2024-03-31,2181.23,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Net assets,,FY2024,2024-04-01,2025-03-31,2788.963,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Net assets,,FY2025,2025-04-01,2026-03-31,3777.669,,JPY million,published,,,Consolidated.,S268,p.2,matched
 ffri,finances,Operating cash flow,,FY2024,2024-04-01,2025-03-31,641.498,,JPY million,published,,,Consolidated.,S270,,matched
 ffri,finances,Operating cash flow,,FY2025,2025-04-01,2026-03-31,1360.247,,JPY million,published,,,Consolidated.,S269,,matched
 ffri,finances,Employees,,2026-03-31,,2026-03-31,236,,people,published,,,Group total.,S268,p.2,matched
-ffri,finances,Net profit margin,,FY2021,2021-04-01,2022-03-31,6.8,,%,calculated,,,"Net profit 120.978 / revenue 1,779.344 (JPY million).",S268,p.2,not repeated
-ffri,finances,Net profit margin,,FY2022,2022-04-01,2023-03-31,9.6,,%,calculated,,,"Net profit 187.279 / revenue 1,952.752 (JPY million).",S268,p.2,not repeated
-ffri,finances,Net profit margin,,FY2023,2023-04-01,2024-03-31,17.7,,%,calculated,,,"Net profit 432.173 / revenue 2,446.904 (JPY million).",S268,p.2,not repeated
-ffri,finances,Net profit margin,,FY2024,2024-04-01,2025-03-31,22.6,,%,calculated,,,"Net profit 687.022 / revenue 3,039.446 (JPY million).",S268,p.2,not repeated
-ffri,finances,Net profit margin,,FY2025,2025-04-01,2026-03-31,25.3,,%,calculated,,,"Net profit 1,099.928 / revenue 4,348.797 (JPY million).",S268,p.2,not repeated
+ffri,finances,Net profit margin,,FY2021,2021-04-01,2022-03-31,6.8,,%,calculated,,,"Net profit 120.978 / revenue 1,779.344 (JPY million).",S268,p.2,matched
+ffri,finances,Net profit margin,,FY2022,2022-04-01,2023-03-31,9.6,,%,calculated,,,"Net profit 187.279 / revenue 1,952.752 (JPY million).",S268,p.2,matched
+ffri,finances,Net profit margin,,FY2023,2023-04-01,2024-03-31,17.7,,%,calculated,,,"Net profit 432.173 / revenue 2,446.904 (JPY million).",S268,p.2,matched
+ffri,finances,Net profit margin,,FY2024,2024-04-01,2025-03-31,22.6,,%,calculated,,,"Net profit 687.022 / revenue 3,039.446 (JPY million).",S268,p.2,matched
+ffri,finances,Net profit margin,,FY2025,2025-04-01,2026-03-31,25.3,,%,calculated,,,"Net profit 1,099.928 / revenue 4,348.797 (JPY million).",S268,p.2,matched
 ffri,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,The filing for this year was not read.,S270,,not repeated
 ffri,defense finances,Defense segment revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,No defense segment. The company reports national security services instead.,S269,,not repeated
 ffri,defense share,Ministry of Defense share of revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,The filing for this year was not read.,S270,,not repeated
 ffri,defense finances,Defense segment revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,No defense segment. The company reports national security services instead.,S269,,not repeated
-ffri,defense share,Sales to Ministry of Defense,,FY2023,2023-04-01,2024-03-31,392.109,,JPY million,published,,,As listed among main customers.,S270,,not repeated
+ffri,defense share,Sales to Ministry of Defense,,FY2023,2023-04-01,2024-03-31,392.109,,JPY million,published,,,As listed among main customers.,S270,,matched
 ffri,defense share,Ministry of Defense share of revenue,,FY2023,2023-04-01,2024-03-31,16.0,,%,published,,,"Published by the company. 392.109 / 2,446.904 (JPY million).",S270,,matched
 ffri,defense finances,Defense segment revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,No defense segment. The company reports national security services instead.,S269,,not repeated
-ffri,defense share,Sales to Ministry of Defense,,FY2024,2024-04-01,2025-03-31,341.777,,JPY million,published,,,As listed among main customers.,S270,,not repeated
+ffri,defense share,Sales to Ministry of Defense,,FY2024,2024-04-01,2025-03-31,341.777,,JPY million,published,,,As listed among main customers.,S270,,matched
 ffri,defense share,Ministry of Defense share of revenue,,FY2024,2024-04-01,2025-03-31,11.2,,%,published,,,"Published by the company. 341.777 / 3,039.446 (JPY million).",S270,,matched
 ffri,defense finances,Defense segment revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,No defense segment. The company reports national security services instead.,S269,,not repeated
 ffri,defense share,Ministry of Defense share of revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,The ministry is not among the main customers named for this year. Sales below 10% need not be named.,S269,,not repeated
 ffri,defense finances,Defense segment revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,No defense segment. The company reports national security services instead.,S269,,not repeated
-ffri,defense finances,National security services revenue,,FY2023,2023-04-01,2024-03-31,813.562,,JPY million,published,,,"Research, analysis and training for government agencies and the defense industry. It is wider than defense, so it is not used as a defense share.",S271,p.16,not repeated
+ffri,defense finances,National security services revenue,,FY2023,2023-04-01,2024-03-31,813.562,,JPY million,published,,,"Research, analysis and training for government agencies and the defense industry. It is wider than defense, so it is not used as a defense share.",S271,p.16,matched
 ffri,defense finances,National security services revenue,,FY2024,2024-04-01,2025-03-31,944.388,,JPY million,published,,,"Research, analysis and training for government agencies and the defense industry. It is wider than defense, so it is not used as a defense share.",S271,p.16,matched
-ffri,defense finances,National security services revenue,,FY2025,2025-04-01,2026-03-31,1576.466,,JPY million,published,,,"Research, analysis and training for government agencies and the defense industry. It is wider than defense, so it is not used as a defense share.",S269,,not repeated
-ffri,defense share,"NEC, share of revenue",,FY2025,2025-04-01,2026-03-31,15.8,,%,published,,,Second-largest customer: ¥686.128 million. What NEC buys is not stated.,S269,,not repeated
-ffri,defense share,"Cabinet Secretariat, share of revenue",,FY2025,2025-04-01,2026-03-31,11.5,,%,published,,,¥499.916 million.,S269,,not repeated
+ffri,defense finances,National security services revenue,,FY2025,2025-04-01,2026-03-31,1576.466,,JPY million,published,,,"Research, analysis and training for government agencies and the defense industry. It is wider than defense, so it is not used as a defense share.",S269,,matched
+ffri,defense share,"NEC, share of revenue",,FY2025,2025-04-01,2026-03-31,15.8,,%,published,,,Second-largest customer: ¥686.128 million. What NEC buys is not stated.,S269,,matched
+ffri,defense share,"Cabinet Secretariat, share of revenue",,FY2025,2025-04-01,2026-03-31,11.5,,%,published,,,¥499.916 million.,S269,,matched
 ffri,defense share,Foreign defense revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S269,,not repeated
-ffri,plants,Capital spending,,FY2025,2025-04-01,2026-03-31,75.685,,JPY million,published,,,"Whole company, including software.",S269,,not repeated
-ffri,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,1.7,,%,calculated,,,"Capital spending 75.685 / revenue 4,348.797 (JPY million).",S269,,not repeated
+ffri,plants,Capital spending,,FY2025,2025-04-01,2026-03-31,75.685,,JPY million,published,,,"Whole company, including software.",S269,,matched
+ffri,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,1.7,,%,calculated,,,"Capital spending 75.685 / revenue 4,348.797 (JPY million).",S269,,matched
 ffri,plants,Production capacity,,latest,,,,,,N/A,not applicable,,A software and services company.,S269,,not repeated
 ffri,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,The filing leaves out order figures because services are delivered soon after an order.,S269,,not repeated
-ffri,ownership,Ownership label,,2026-06-29,,2026-06-29,,"Listed (TSE 3692), Japan-headquartered",,published,,,,S272,,not repeated
-ffri,ownership,Foreign shareholding,,2026-06-29,,2026-06-29,,Under 10%,,published,,,Governance report gives a band.,S272,,not repeated
-ffri,group size,Subsidiaries in the group,,At 31 March 2026,,2026-03-31,2,,companies,published,,,"Consolidated subsidiaries: Shine Tech and FFRI Security Works. N.F. Laboratories, 40% owned, is an affiliate and is not counted.",S269,,not repeated
-acsl,finances,Revenue,,FY2021,2021-04-01,2021-12-31,501.013,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,not repeated
-acsl,finances,Revenue,,FY2022,2022-01-01,2022-12-31,1635.192,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
-acsl,finances,Revenue,,FY2023,2023-01-01,2023-12-31,896.362,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
+ffri,ownership,Ownership label,,2026-06-29,,2026-06-29,,"Listed (TSE 3692), Japan-headquartered",,published,,,,S272,,matched
+ffri,ownership,Foreign shareholding,,2026-06-29,,2026-06-29,,Under 10%,,published,,,Governance report gives a band.,S272,,matched
+ffri,group size,Subsidiaries in the group,,At 31 March 2026,,2026-03-31,2,,companies,published,,,"Consolidated subsidiaries: Shine Tech and FFRI Security Works. N.F. Laboratories, 40% owned, is an affiliate and is not counted.",S269,,matched
+acsl,finances,Revenue,,FY2021,2021-04-01,2021-12-31,501.013,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,matched
+acsl,finances,Revenue,,FY2022,2022-01-01,2022-12-31,1635.192,,JPY million,published,,,Consolidated.,S255,p.2,matched
+acsl,finances,Revenue,,FY2023,2023-01-01,2023-12-31,896.362,,JPY million,published,,,Consolidated.,S255,p.2,matched
 acsl,finances,Revenue,,FY2024,2024-01-01,2024-12-31,2655.602,,JPY million,published,,,Consolidated.,S255,p.2,matched
-acsl,finances,Revenue,,FY2025,2025-01-01,2025-12-31,2598.734,,JPY million,published,,,Consolidated.,S257,,matched
-acsl,finances,Ordinary profit,,FY2021,2021-04-01,2021-12-31,-1213.748,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,not repeated
-acsl,finances,Ordinary profit,,FY2022,2022-01-01,2022-12-31,-2174.23,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
-acsl,finances,Ordinary profit,,FY2023,2023-01-01,2023-12-31,-2102.936,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
+acsl,finances,Revenue,,FY2025,2025-01-01,2025-12-31,2598,,JPY million,published,,,Consolidated.,S320,slide 9,matched
+acsl,finances,Ordinary profit,,FY2021,2021-04-01,2021-12-31,-1213.748,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,matched
+acsl,finances,Ordinary profit,,FY2022,2022-01-01,2022-12-31,-2174.23,,JPY million,published,,,Consolidated.,S255,p.2,matched
+acsl,finances,Ordinary profit,,FY2023,2023-01-01,2023-12-31,-2102.936,,JPY million,published,,,Consolidated.,S255,p.2,matched
 acsl,finances,Ordinary profit,,FY2024,2024-01-01,2024-12-31,-2188.32,,JPY million,published,,,Consolidated.,S255,p.2,matched
-acsl,finances,Ordinary profit,,FY2025,2025-01-01,2025-12-31,-1075.217,,JPY million,published,,,Consolidated.,S257,,matched
-acsl,finances,Net profit,,FY2021,2021-04-01,2021-12-31,-1225.869,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,not repeated
-acsl,finances,Net profit,,FY2022,2022-01-01,2022-12-31,-2591.834,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
-acsl,finances,Net profit,,FY2023,2023-01-01,2023-12-31,-2543.19,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
+acsl,finances,Ordinary profit,,FY2025,2025-01-01,2025-12-31,-1075,,JPY million,published,,,Consolidated.,S320,slide 9,matched
+acsl,finances,Net profit,,FY2021,2021-04-01,2021-12-31,-1225.869,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,matched
+acsl,finances,Net profit,,FY2022,2022-01-01,2022-12-31,-2591.834,,JPY million,published,,,Consolidated.,S255,p.2,matched
+acsl,finances,Net profit,,FY2023,2023-01-01,2023-12-31,-2543.19,,JPY million,published,,,Consolidated.,S255,p.2,matched
 acsl,finances,Net profit,,FY2024,2024-01-01,2024-12-31,-2371.396,,JPY million,published,,,Consolidated.,S255,p.2,matched
-acsl,finances,Net profit,,FY2025,2025-01-01,2025-12-31,-1363.939,,JPY million,published,,,Consolidated.,S257,,matched
-acsl,finances,Total assets,,FY2021,2021-04-01,2021-12-31,5715.185,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,not repeated
-acsl,finances,Total assets,,FY2022,2022-01-01,2022-12-31,4976.675,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
-acsl,finances,Total assets,,FY2023,2023-01-01,2023-12-31,5094.851,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
+acsl,finances,Net profit,,FY2025,2025-01-01,2025-12-31,-1363,,JPY million,published,,,Consolidated.,S320,slide 9,matched
+acsl,finances,Total assets,,FY2021,2021-04-01,2021-12-31,5715.185,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,matched
+acsl,finances,Total assets,,FY2022,2022-01-01,2022-12-31,4976.675,,JPY million,published,,,Consolidated.,S255,p.2,matched
+acsl,finances,Total assets,,FY2023,2023-01-01,2023-12-31,5094.851,,JPY million,published,,,Consolidated.,S255,p.2,matched
 acsl,finances,Total assets,,FY2024,2024-01-01,2024-12-31,4563.259,,JPY million,published,,,Consolidated.,S255,p.2,matched
-acsl,finances,Total assets,,FY2025,2025-01-01,2025-12-31,5665.019,,JPY million,published,,,Consolidated.,S257,,matched
-acsl,finances,Net assets,,FY2021,2021-04-01,2021-12-31,5419.419,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,not repeated
-acsl,finances,Net assets,,FY2022,2022-01-01,2022-12-31,2938.782,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
-acsl,finances,Net assets,,FY2023,2023-01-01,2023-12-31,2264.514,,JPY million,published,,,Consolidated.,S255,p.2,not repeated
+acsl,finances,Total assets,,FY2025,2025-01-01,2025-12-31,5665,,JPY million,published,,,Consolidated.,S320,slide 56,matched
+acsl,finances,Net assets,,FY2021,2021-04-01,2021-12-31,5419.419,,JPY million,published,,,"Nine months only, because the fiscal year end moved. Consolidated.",S255,p.2,matched
+acsl,finances,Net assets,,FY2022,2022-01-01,2022-12-31,2938.782,,JPY million,published,,,Consolidated.,S255,p.2,matched
+acsl,finances,Net assets,,FY2023,2023-01-01,2023-12-31,2264.514,,JPY million,published,,,Consolidated.,S255,p.2,matched
 acsl,finances,Net assets,,FY2024,2024-01-01,2024-12-31,194.605,,JPY million,published,,,Consolidated.,S255,p.2,matched
-acsl,finances,Net assets,,FY2025,2025-01-01,2025-12-31,1755.918,,JPY million,published,,,Consolidated.,S257,,matched
+acsl,finances,Net assets,,FY2025,2025-01-01,2025-12-31,1755,,JPY million,published,,,Consolidated.,S320,slide 56,matched
 acsl,finances,Operating cash flow,,FY2024,2024-01-01,2024-12-31,-1902.755,,JPY million,published,,,Consolidated.,S255,,matched
 acsl,finances,Operating cash flow,,FY2025,2025-01-01,2025-12-31,-1246.49,,JPY million,published,,,Consolidated.,S257,,matched
-acsl,finances,Employees,,2025-12-31,,2025-12-31,58,,people,published,,,Group total.,S257,,not repeated
-acsl,finances,Net profit margin,,FY2021,2021-04-01,2021-12-31,-244.7,,%,calculated,,,"Nine months only, because the fiscal year end moved. Net profit -1,225.869 / revenue 501.013 (JPY million).",S255,,not repeated
+acsl,finances,Employees,,2025-12-31,,2025-12-31,58,,people,published,,,Group total.,S257,,matched
+acsl,finances,Net profit margin,,FY2021,2021-04-01,2021-12-31,-244.7,,%,calculated,,,"Nine months only, because the fiscal year end moved. Net profit -1,225.869 / revenue 501.013 (JPY million).",S255,,matched
 acsl,defense finances,Defense segment revenue,,FY2021,2021-04-01,2021-12-31,,,,N/A,not disclosed,,The company has one segment. It gives defense sales for part of the year only.,S257,,not repeated
 acsl,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2021-12-31,,,,N/A,not disclosed,,The ministry is not named among the main customers in the filings read.,S255,,not repeated
-acsl,finances,Net profit margin,,FY2022,2022-01-01,2022-12-31,-158.5,,%,calculated,,,"Net profit -2,591.834 / revenue 1,635.192 (JPY million).",S255,,not repeated
+acsl,finances,Net profit margin,,FY2022,2022-01-01,2022-12-31,-158.5,,%,calculated,,,"Net profit -2,591.834 / revenue 1,635.192 (JPY million).",S255,,matched
 acsl,defense finances,Defense segment revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,The company has one segment. It gives defense sales for part of the year only.,S257,,not repeated
 acsl,defense share,Ministry of Defense share of revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,The ministry is not named among the main customers in the filings read.,S255,,not repeated
-acsl,finances,Net profit margin,,FY2023,2023-01-01,2023-12-31,-283.7,,%,calculated,,,"Net profit -2,543.19 / revenue 896.362 (JPY million).",S255,,not repeated
+acsl,finances,Net profit margin,,FY2023,2023-01-01,2023-12-31,-283.7,,%,calculated,,,"Net profit -2,543.19 / revenue 896.362 (JPY million).",S255,,matched
 acsl,defense finances,Defense segment revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,The company has one segment. It gives defense sales for part of the year only.,S257,,not repeated
 acsl,defense share,Ministry of Defense share of revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,The ministry is not named among the main customers in the filings read.,S255,,not repeated
-acsl,finances,Net profit margin,,FY2024,2024-01-01,2024-12-31,-89.3,,%,calculated,,,"Net profit -2,371.396 / revenue 2,655.602 (JPY million).",S255,,not repeated
+acsl,finances,Net profit margin,,FY2024,2024-01-01,2024-12-31,-89.3,,%,calculated,,,"Net profit -2,371.396 / revenue 2,655.602 (JPY million).",S255,,matched
 acsl,defense finances,Defense segment revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not disclosed,,The company has one segment. It gives defense sales for part of the year only.,S257,,not repeated
 acsl,defense share,Ministry of Defense share of revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not disclosed,,The ministry is not named among the main customers in the filings read.,S255,,not repeated
-acsl,finances,Net profit margin,,FY2025,2025-01-01,2025-12-31,-52.5,,%,calculated,,,"Net profit -1,363.939 / revenue 2,598.734 (JPY million).",S257,,not repeated
+acsl,finances,Net profit margin,,FY2025,2025-01-01,2025-12-31,-52.5,,%,calculated,,,"Net profit -1,363 / revenue 2,598 (JPY million).",S320,slide 9,matched
 acsl,defense finances,Defense segment revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,The company has one segment. It gives defense sales for part of the year only.,S257,,not repeated
 acsl,defense share,Ministry of Defense share of revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,The ministry is not named among the main customers in the filings read.,S257,,not repeated
-acsl,defense finances,Defense and security sales,,January to September 2025,2025-01-01,2025-09-30,444.26,,JPY million,published,,,About 36% of sales in the same months.,S259,p.4,not repeated
+acsl,defense finances,Defense and security sales,,January to September 2025,2025-01-01,2025-09-30,444.26,,JPY million,published,,,About 36% of sales in the same months.,S259,p.4,matched
 acsl,defense finances,Defense and security sales,,January to September 2026,2026-01-01,2026-09-30,252.073,,JPY million,published,,,About 11% of sales in the same months. The company expects its 2026 orders to be delivered later.,S259,p.4,matched
 acsl,defense share,Foreign defense revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S257,,not repeated
-acsl,defense finances,"Order backlog, all customers",,2025-12-31,,2025-12-31,1114.085,,JPY million,published,,,"All customers, not only defense.",S257,,not repeated
-acsl,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-01-01,2025-12-31,0.4,,times,calculated,,,"Order backlog, all customers 1,114.085 / FY2025 revenue 2,598.734 (JPY million).",S257,,not repeated
-acsl,plants,Capital spending,,FY2025,2025-01-01,2025-12-31,3.583,,JPY million,published,,,Whole company.,S257,,not repeated
-acsl,plants,Capital spending compared with revenue,,FY2025,2025-01-01,2025-12-31,0.1,,%,calculated,,,"Capital spending 3.583 / revenue 2,598.734 (JPY million). Partners in Japan build the drones.",S257,,not repeated
-acsl,plants,Production capacity,,latest,,,,"About 30,000 drones a year",,published,,,"The company’s own claim, as reported. Partners in Japan build the drones.",S266,,not repeated
-acsl,ownership,Ownership label,,2026-03-30,,2026-03-30,,"Listed (TSE 6232), Japan-headquartered",,published,,,,S258,,not repeated
-acsl,ownership,Foreign shareholding,,2026-03-30,,2026-03-30,,10% to under 20%,,published,,,Governance report gives a band.,S258,,not repeated
-acsl,group size,Subsidiaries in the group,,Year to December 2025,,2025-12-31,2,,companies,published,,,"Consolidated: ACSL, Inc. in California and an investment partnership. ACSL India, 49% owned, is an affiliate and is not counted.",S257,,not repeated
+acsl,defense finances,"Order backlog, all customers",,2025-12-31,,2025-12-31,1114,,JPY million,published,,,"All customers, not only defense.",S320,slide 25,matched
+acsl,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-01-01,2025-12-31,0.4,,times,calculated,,,"Order backlog, all customers 1,114 / FY2025 revenue 2,598 (JPY million).",S320,slides 9 and 25,matched
+acsl,plants,Capital spending,,FY2025,2025-01-01,2025-12-31,3.583,,JPY million,published,,,Whole company.,S257,,matched
+acsl,plants,Capital spending compared with revenue,,FY2025,2025-01-01,2025-12-31,0.1,,%,calculated,,,"Capital spending 3.583 / revenue 2,598.734 (JPY million). Partners in Japan build the drones.",S257,,matched
+acsl,plants,Production capacity,,latest,,,,"About 30,000 drones a year",,published,,,"The company’s own claim, as reported. Partners in Japan build the drones.",S266,,matched
+acsl,ownership,Ownership label,,2026-03-30,,2026-03-30,,"Listed (TSE 6232), Japan-headquartered",,published,,,,S258,,matched
+acsl,ownership,Foreign shareholding,,2026-03-30,,2026-03-30,,10% to under 20%,,published,,,Governance report gives a band.,S258,,matched
+acsl,group size,Subsidiaries in the group,,Year to December 2025,,2025-12-31,2,,companies,published,,,"Consolidated: ACSL, Inc. in California and an investment partnership. ACSL India, 49% owned, is an affiliate and is not counted.",S257,,matched
 hama,finances,Revenue,,FY2021,,,,,,N/A,not found,,Private company. No published revenue was found.,S276,,not repeated
 hama,finances,Net profit,,FY2021,,,,,,N/A,not found,,Private company. No figure for this year was found.,S276,,not repeated
 hama,defense share,Ministry of Defense share of revenue,,FY2021,,,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S276,,not repeated
@@ -938,7 +944,7 @@ hama,plants,Production capacity,,latest,,,,,,N/A,not found,,No published product
 hama,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S276,,not repeated
 hama,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S276,,not repeated
 hama,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S276,,not repeated
-hama,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S276,,not repeated
+hama,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S276,,matched
 airkamuy,finances,Revenue,,FY2021,,,,,,N/A,not found,,Private company. No published revenue was found.,S284,,not repeated
 airkamuy,finances,Net profit,,FY2021,,,,,,N/A,not found,,Private company. No figure for this year was found.,S284,,not repeated
 airkamuy,defense share,Ministry of Defense share of revenue,,FY2021,,,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S284,,not repeated
@@ -959,7 +965,7 @@ airkamuy,plants,Production capacity,,latest,,,,,,N/A,not found,,No published pro
 airkamuy,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S284,,not repeated
 airkamuy,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S284,,not repeated
 airkamuy,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S284,,not repeated
-airkamuy,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S284,,not repeated
+airkamuy,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S284,,matched
 jisda,finances,Revenue,,FY2021,,,,,,N/A,not applicable,,The company did not exist yet.,S285,,not repeated
 jisda,finances,Net profit,,FY2021,,,,,,N/A,not applicable,,The company did not exist yet.,S285,,not repeated
 jisda,defense share,Ministry of Defense share of revenue,,FY2021,,,,,,N/A,not applicable,,The company did not exist yet.,S285,,not repeated
@@ -980,15 +986,15 @@ jisda,plants,Production capacity,,latest,,,,,,N/A,not found,,No published produc
 jisda,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S285,,not repeated
 jisda,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S285,,not repeated
 jisda,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S285,,not repeated
-jisda,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S285,,not repeated
+jisda,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S285,,matched
 aster,finances,Revenue,,FY2021,2021-10-01,2022-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
-aster,finances,Net profit,,FY2021,2021-10-01,2022-09-30,12.748,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,not repeated
+aster,finances,Net profit,,FY2021,2021-10-01,2022-09-30,12.748,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,matched
 aster,defense share,Ministry of Defense share of revenue,,FY2021,2021-10-01,2022-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
 aster,finances,Revenue,,FY2022,2022-10-01,2023-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
-aster,finances,Net profit,,FY2022,2022-10-01,2023-09-30,-1065.61,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,not repeated
+aster,finances,Net profit,,FY2022,2022-10-01,2023-09-30,-1065.61,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,matched
 aster,defense share,Ministry of Defense share of revenue,,FY2022,2022-10-01,2023-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
 aster,finances,Revenue,,FY2023,2023-10-01,2024-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
-aster,finances,Net profit,,FY2023,2023-10-01,2024-09-30,-1018.495,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,not repeated
+aster,finances,Net profit,,FY2023,2023-10-01,2024-09-30,-1018.495,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. The four yearly results shown add up to the accumulated loss in the January 2026 notice.",S287,,matched
 aster,defense share,Ministry of Defense share of revenue,,FY2023,2023-10-01,2024-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
 aster,finances,Revenue,,FY2024,2024-10-01,2025-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
 aster,finances,Net profit,,FY2024,2024-10-01,2025-09-30,-487.419,,JPY million,published,,,Parent company only. Checked against the original notice.,S314,p.75,matched
@@ -996,14 +1002,14 @@ aster,defense share,Ministry of Defense share of revenue,,FY2024,2024-10-01,2025
 aster,finances,Revenue,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S287,,not repeated
 aster,finances,Net profit,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,Private company. No figure for this year was found.,S287,,not repeated
 aster,defense share,Ministry of Defense share of revenue,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S287,,not repeated
-aster,finances,Net assets,,FY2021,2021-10-01,2022-09-30,626.448,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen.",S287,,not repeated
+aster,finances,Net assets,,FY2021,2021-10-01,2022-09-30,626.448,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen.",S287,,matched
 aster,finances,Net assets,,FY2024,2024-10-01,2025-09-30,-845.277,,JPY million,published,,,Parent company only. Checked against the original notice.,S314,p.75,matched
 aster,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S287,,not repeated
 aster,plants,Production capacity,,latest,,,,,,N/A,not found,,No published production capacity was found.,S287,,not repeated
 aster,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S287,,not repeated
 aster,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S287,,not repeated
 aster,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S287,,not repeated
-aster,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S287,,not repeated
+aster,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S287,,matched
 digitalrecipe,finances,Revenue,,FY2021,2021-02-01,2022-01-31,,,,N/A,not found,,Private company. No published revenue was found.,S295,,not repeated
 digitalrecipe,finances,Net profit,,FY2021,2021-02-01,2022-01-31,,,,N/A,not found,,Private company. No figure for this year was found.,S295,,not repeated
 digitalrecipe,defense share,Ministry of Defense share of revenue,,FY2021,2021-02-01,2022-01-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S295,,not repeated
@@ -1026,7 +1032,7 @@ digitalrecipe,plants,Production capacity,,latest,,,,,,N/A,not applicable,,A soft
 digitalrecipe,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S295,,not repeated
 digitalrecipe,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S295,,not repeated
 digitalrecipe,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S295,,not repeated
-digitalrecipe,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S295,,not repeated
+digitalrecipe,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S295,,matched
 jni,finances,Revenue,,FY2021,2021-11-01,2022-10-31,,,,N/A,not applicable,,The company did not exist yet.,S297,,not repeated
 jni,finances,Net profit,,FY2021,2021-11-01,2022-10-31,,,,N/A,not applicable,,The company did not exist yet.,S297,,not repeated
 jni,defense share,Ministry of Defense share of revenue,,FY2021,2021-11-01,2022-10-31,,,,N/A,not applicable,,The company did not exist yet.,S297,,not repeated
@@ -1051,15 +1057,15 @@ jni,plants,Production capacity,,latest,,,,,,N/A,not applicable,,A software and s
 jni,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S297,,not repeated
 jni,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S297,,not repeated
 jni,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S297,,not repeated
-jni,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S297,,not repeated
+jni,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S297,,matched
 exfusion,finances,Revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
 exfusion,finances,Net profit,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,Private company. No figure for this year was found.,S302,,not repeated
 exfusion,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
 exfusion,finances,Revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
-exfusion,finances,Net profit,,FY2022,2022-04-01,2023-03-31,-97,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. It is consistent with the accumulated loss in the January 2026 notice.",S302,,not repeated
+exfusion,finances,Net profit,,FY2022,2022-04-01,2023-03-31,-97,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. It is consistent with the accumulated loss in the January 2026 notice.",S302,,matched
 exfusion,defense share,Ministry of Defense share of revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
 exfusion,finances,Revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
-exfusion,finances,Net profit,,FY2023,2023-04-01,2024-03-31,-640,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. It is consistent with the accumulated loss in the January 2026 notice.",S302,,not repeated
+exfusion,finances,Net profit,,FY2023,2023-04-01,2024-03-31,-640,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. It is consistent with the accumulated loss in the January 2026 notice.",S302,,matched
 exfusion,defense share,Ministry of Defense share of revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
 exfusion,finances,Revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
 exfusion,finances,Net profit,,FY2024,2024-04-01,2025-03-31,-834.51,,JPY million,published,,,Parent company only. Checked against the original notice.,S313,p.154,matched
@@ -1067,44 +1073,44 @@ exfusion,defense share,Ministry of Defense share of revenue,,FY2024,2024-04-01,2
 exfusion,finances,Revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,Private company. No published revenue was found.,S302,,not repeated
 exfusion,finances,Net profit,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,Private company. No figure for this year was found.,S302,,not repeated
 exfusion,defense share,Ministry of Defense share of revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S302,,not repeated
-exfusion,finances,Total assets,,FY2022,2022-04-01,2023-03-31,36,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen.",S302,,not repeated
-exfusion,finances,Total assets,,FY2023,2023-04-01,2024-03-31,1250,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen.",S302,,not repeated
+exfusion,finances,Total assets,,FY2022,2022-04-01,2023-03-31,36,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen.",S302,,matched
+exfusion,finances,Total assets,,FY2023,2023-04-01,2024-03-31,1250,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded. The original notice was published before April 2025, where the archive of the gazette that we can reach begins, so it was not seen. Large change confirmed against the source.",S302,,matched
 exfusion,finances,Total assets,,FY2024,2024-04-01,2025-03-31,1584.103,,JPY million,published,,,Parent company only. Checked against the original notice.,S313,p.154,matched
 exfusion,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S302,,not repeated
 exfusion,plants,Production capacity,,latest,,,,,,N/A,not found,,No published production capacity was found.,S302,,not repeated
 exfusion,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S302,,not repeated
 exfusion,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S302,,not repeated
 exfusion,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S302,,not repeated
-exfusion,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S302,,not repeated
-metroweather,finances,Revenue,,FY2021,2021-10-01,2022-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S308,,not repeated
-metroweather,finances,Net profit,,FY2021,2021-10-01,2022-09-30,,,,N/A,not found,,Private company. No figure for this year was found.,S308,,not repeated
+exfusion,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S302,,matched
+metroweather,finances,Revenue,,FY2021,2021-10-01,2022-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
+metroweather,finances,Net profit,,FY2021,2021-10-01,2022-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
 metroweather,defense share,Ministry of Defense share of revenue,,FY2021,2021-10-01,2022-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S308,,not repeated
-metroweather,finances,Revenue,,FY2022,2022-10-01,2023-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S308,,not repeated
-metroweather,finances,Net profit,,FY2022,2022-10-01,2023-09-30,,,,N/A,not found,,Private company. No figure for this year was found.,S308,,not repeated
+metroweather,finances,Revenue,,FY2022,2022-10-01,2023-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
+metroweather,finances,Net profit,,FY2022,2022-10-01,2023-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
 metroweather,defense share,Ministry of Defense share of revenue,,FY2022,2022-10-01,2023-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S308,,not repeated
-metroweather,finances,Revenue,,FY2023,2023-10-01,2024-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S308,,not repeated
-metroweather,finances,Net profit,,FY2023,2023-10-01,2024-09-30,,,,N/A,not found,,Private company. No figure for this year was found.,S308,,not repeated
+metroweather,finances,Revenue,,FY2023,2023-10-01,2024-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
+metroweather,finances,Net profit,,FY2023,2023-10-01,2024-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
 metroweather,defense share,Ministry of Defense share of revenue,,FY2023,2023-10-01,2024-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S308,,not repeated
-metroweather,finances,Revenue,,FY2024,2024-10-01,2025-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S308,,not repeated
-metroweather,finances,Net profit,,FY2024,2024-10-01,2025-09-30,,,,N/A,not found,,Private company. No figure for this year was found.,S308,,not repeated
+metroweather,finances,Revenue,,FY2024,2024-10-01,2025-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
+metroweather,finances,Net profit,,FY2024,2024-10-01,2025-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
 metroweather,defense share,Ministry of Defense share of revenue,,FY2024,2024-10-01,2025-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S308,,not repeated
-metroweather,finances,Revenue,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,Private company. No published revenue was found.,S308,,not repeated
-metroweather,finances,Net profit,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,Private company. No figure for this year was found.,S308,,not repeated
+metroweather,finances,Revenue,,FY2025,2025-10-01,2026-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
+metroweather,finances,Net profit,,FY2025,2025-10-01,2026-09-30,,,,N/A,source not readable,,Private company. It publishes its accounts on its own website. The notice was not found through search and was not read.,S329,,not repeated
 metroweather,defense share,Ministry of Defense share of revenue,,FY2025,2025-10-01,2026-09-30,,,,N/A,not found,,"No published revenue found, so no share can be calculated.",S308,,not repeated
-metroweather,finances,Total assets,,FY2024,2024-10-01,2025-09-30,1200,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S308,,not repeated
+metroweather,finances,Total assets,,FY2024,2024-10-01,2025-09-30,1200,,JPY million,published,,,"Parent company only, from its notice in the official gazette, as repeated by a company database. Rounded.",S308,,matched
 metroweather,defense share,Foreign defense revenue,,FY2025,,,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S308,,not repeated
 metroweather,plants,Production capacity,,latest,,,,,,N/A,not found,,No published production capacity was found.,S308,,not repeated
 metroweather,finances,Net profit margin,,FY2025,,,,,,N/A,not found,,No published revenue found.,S308,,not repeated
 metroweather,defense finances,Order backlog compared with yearly revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S308,,not repeated
 metroweather,plants,Capital spending compared with revenue,,FY2025,,,,,,N/A,not found,,No published revenue found.,S308,,not repeated
-metroweather,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S308,,not repeated
-aster,defense share,"Defense work, share of revenue",,2026,,,10,,%,published,,,"“A tenth of revenue”, from a Reuters report of 2026-11-24. The period is not stated. It is not the share sold to the Ministry of Defense.",S289,,not repeated
+metroweather,ownership,Ownership label,,undated,,,,"Private company, Japan-headquartered",,published,,,,S308,,matched
+aster,defense share,"Defense work, share of revenue",,2026,,,10,,%,published,,,"“A tenth of revenue”, from a Reuters report of 2026-11-24. The period is not stated. It is not the share sold to the Ministry of Defense.",S289,,matched
 metroweather,finances,Total funding raised,,2026-09,,2026-09-03,3560,,JPY million,published,,,Total since the company was founded.,S305,,matched
-exfusion,finances,Total funding raised,,2025-06,,2025-06-05,5600,,JPY million,published,,,"Total since the company was founded, including loans. A further ¥400 million was announced on 2025-10-14.",S299,,not repeated
+exfusion,finances,Total funding raised,,2025-06,,2025-06-05,5600,,JPY million,published,,,"Total since the company was founded, including loans. A further ¥400 million was announced on 2025-10-14.",S299,,matched
 aster,finances,Total assets,,FY2024,2024-10-01,2025-09-30,4414.038,,JPY million,published,,,Parent company only. Checked against the original notice.,S314,p.75,matched
 exfusion,finances,Net assets,,FY2024,2024-04-01,2025-03-31,1464.398,,JPY million,published,,,Parent company only. Checked against the original notice.,S313,p.154,matched
 digitalrecipe,finances,Net assets,,FY2024,2024-02-01,2025-01-31,13.006,,JPY million,published,,,Parent company only. Checked against the original notice.,S317,p.75,matched
-acsl,defense share,"Almo, share of revenue",,FY2025,2025-01-01,2025-12-31,32.1,,%,published,,,U.S. distributor.,S257,,not repeated
-acsl,defense share,"Type S, share of revenue",,FY2025,2025-01-01,2025-12-31,25.3,,%,published,,,"タイプエス, a company in Gunma. ¥656.307 million. What it buys is not stated.",S257,,not repeated
-acsl,defense share,"Nihon Tokuso, share of revenue",,FY2025,2025-01-01,2025-12-31,15.6,,%,published,,,"日本特装, a Tokyo supplier to the Ministry of Defense. ¥404.650 million, up from ¥10.220 million the year before. What it buys is not stated.",S257,,not repeated
-acsl,defense finances,Defense and security sales,,FY2025,2025-01-01,2025-12-31,920,,JPY million,calculated,,,SOTEN drones for the ministry: about ¥550 million from 2025 orders and about ¥370 million from the 2024 order. About 35% of revenue. The company gives rounded figures.,S320,p.11,not repeated
+acsl,defense share,"Almo, share of revenue",,FY2025,2025-01-01,2025-12-31,32.1,,%,published,,,U.S. distributor.,S257,,matched
+acsl,defense share,"Type S, share of revenue",,FY2025,2025-01-01,2025-12-31,25.3,,%,published,,,"タイプエス, a company in Gunma. ¥656.307 million. What it buys is not stated.",S257,,matched
+acsl,defense share,"Nihon Tokuso, share of revenue",,FY2025,2025-01-01,2025-12-31,15.6,,%,published,,,"日本特装, a Tokyo supplier to the Ministry of Defense. ¥404.650 million, up from ¥10.220 million the year before. What it buys is not stated.",S257,,matched
+acsl,defense finances,Defense and security sales,,FY2025,2025-01-01,2025-12-31,920,,JPY million,calculated,,,SOTEN drones for the ministry: about ¥550 million from 2025 orders and about ¥370 million from the 2024 order. About 35% of revenue. The company gives rounded figures.,S320,p.11,matched

@@ -8,7 +8,7 @@ mhi,Hiroshima Works,広島製作所,,Hiroshima,Equipment leased to a group compa
 mhi,Sagamihara Works,相模原製作所,,Sagamihara,Equipment leased to a group company; shared with Logistics,Operating,35.564,139.239,"center of the municipality, not the exact site",S056,published,,,S001,pp.31-32,Kanagawa,神奈川県,matched
 synspective,Yamato Technology Center,ヤマトテクノロジーセンター,,Yamato,Satellite production,Operating,35.474,139.456,"center of the municipality, not the exact site",S056,published,,Leased. An extra building is planned for December 2028.,S015,p.42,Kanagawa,神奈川県,matched
 synspective,Nasu partner plant,,,Nasu,Satellite production at a partner’s plant,Planned,37.043,140.093,"center of the municipality, not the exact site",S056,published,,Planned for October 2027.,S015,p.43,Tochigi,栃木県,matched
-infostellar,Taiki hosting site,,,Taiki,Antenna hosting,Operating,42.512,143.168,"center of the municipality, not the exact site",S056,published,,,S025,,Hokkaido,北海道,not repeated
+infostellar,Taiki hosting site,,,Taiki,Antenna hosting,Operating,42.512,143.168,"center of the municipality, not the exact site",S056,published,,,S025,,Hokkaido,北海道,matched
 melco,Kamakura Works,鎌倉製作所,,Kamakura,Electronic equipment production,Operating,35.330,139.538,"center of the municipality, not the exact site",S056,published,,,S092,p.48,Kanagawa,神奈川県,matched
 melco,Itami Works,伊丹製作所,,Amagasaki,Railway electrical equipment and power transmission equipment production,Operating,34.735,135.411,"center of the municipality, not the exact site",S056,published,,,S092,p.48,Hyogo,兵庫県,matched
 khi,Gifu Works,岐阜工場,,Kakamigahara,Aircraft production,Operating,35.403,136.878,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Gifu,岐阜県,matched
@@ -31,28 +31,28 @@ qps,Head office,,,Fukuoka,Head office,Operating,33.566,130.358,"center of the mu
 axelspace,Head office,,,Chuo,Head office,Operating,35.671,139.777,"center of the municipality, not the exact site",S056,published,,,S125,,Tokyo,東京都,matched
 astroscale,Head office and development site,,,Sumida,"Head office, research and development",Operating,35.712,139.816,"center of the municipality, not the exact site",S056,published,,,S127,p.69,Tokyo,東京都,matched
 astroscale,Totsuka ground station,,,Yokohama,Ground station,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S127,p.69,Kanagawa,神奈川県,matched
-terradrone,Head office,,,Shibuya,Head office,Operating,35.668,139.696,"center of the municipality, not the exact site",S056,published,,,S131,,Tokyo,東京都,not repeated
+terradrone,Head office,,,Shibuya,Head office,Operating,35.668,139.696,"center of the municipality, not the exact site",S056,published,,,S325,p.31,Tokyo,東京都,matched
 oceanic,Head office,,,Kamakura,Head office,Operating,35.330,139.538,"center of the municipality, not the exact site",S056,published,,,S139,,Kanagawa,神奈川県,matched
 waqua,Head office,,,Uruma,Head office,Operating,26.376,127.848,"center of the municipality, not the exact site",S056,published,,,S141,,Okinawa,沖縄県,matched
 waqua,Tokyo office,,,Chiyoda,Office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S141,,Tokyo,東京都,matched
 waqua,Technical center,,,Kawasaki,Technical center,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S141,,Kanagawa,神奈川県,matched
 sakana,Head office,,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S143,,Tokyo,東京都,matched
 pfn,Head office,,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S145,,Tokyo,東京都,matched
-mhi,"MHI Maritime Systems, Tamano",三菱重工マリタイムシステムズ 玉野,MHI Maritime Systems,Tamano,Naval and Coast Guard shipbuilding and repair,Operating,34.518,133.935,"center of the municipality, not the exact site",S056,published,,,S172,,Okayama,岡山県,not repeated
+mhi,"MHI Maritime Systems, Tamano",三菱重工マリタイムシステムズ 玉野,MHI Maritime Systems,Tamano,Naval and Coast Guard shipbuilding and repair,Operating,34.518,133.935,"center of the municipality, not the exact site",S056,published,,,S172,,Okayama,岡山県,matched
 khi,Nippi Yokohama plant,日本飛行機 横浜工場,Nippi,Yokohama,Aircraft parts production,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Kanagawa,神奈川県,matched
 khi,Nippi Atsugi plant,日本飛行機 厚木工場,Nippi,Yamato,Aircraft repair,Operating,35.474,139.456,"center of the municipality, not the exact site",S056,published,,,S099,p.45,Kanagawa,神奈川県,matched
-melco,Mitsubishi Electric Defense & Space Technologies head office,,Mitsubishi Electric Defense & Space Technologies,Shinagawa,Head office,Operating,35.612,139.726,"center of the municipality, not the exact site",S056,published,,,S174,,Tokyo,東京都,not repeated
-nec,NEC Aerospace Systems head office,,NEC Aerospace Systems,Fuchu,Head office,Operating,35.670,139.483,"center of the municipality, not the exact site",S056,published,,,S177,,Tokyo,東京都,not repeated
-hama,Head office,,,Minamisoma,Head office,Operating,37.631,140.929,"center of the municipality, not the exact site",S056,published,,,S276,,Fukushima,福島県,not repeated
-hama,Yokohama research center,,,Yokohama,Research and development,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S276,,Kanagawa,神奈川県,not repeated
-acsl,Head office,本社,,Edogawa,Head office and development. Partners in Japan build the drones,Operating,35.692,139.875,"center of the municipality, not the exact site",S056,published,,,S257,,Tokyo,東京都,not repeated
-airkamuy,Head office,,,Nagoya,Head office,Operating,35.144,136.924,"center of the municipality, not the exact site",S056,published,,,S284,,Aichi,愛知県,not repeated
-jisda,Head office,,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S285,,Tokyo,東京都,not repeated
-aster,Yokote factory and head office,,,Yokote,Motors and coils,Operating,39.284,140.545,"center of the municipality, not the exact site",S056,published,,A new factory opened there in June 2019.,S292,,Akita,秋田県,not repeated
-digitalrecipe,Head office,,,Shibuya,Head office,Operating,35.668,139.696,"center of the municipality, not the exact site",S056,published,,,S296,,Tokyo,東京都,not repeated
-jni,Head office,,,Chuo,Head office,Operating,35.671,139.777,"center of the municipality, not the exact site",S056,published,,"Some ministry contract lists, the latest from October 2026, still give an address in Shinjuku.",S297,,Tokyo,東京都,not repeated
-ffri,Head office,本社,,Chiyoda,Head office and development,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S269,,Tokyo,東京都,not repeated
-ffri,Yokosuka National Security R&D Center,,,Yokosuka,Cyber research for national security,Operating,35.249,139.661,"center of the municipality, not the exact site",S056,published,,,S269,,Kanagawa,神奈川県,not repeated
-exfusion,Head office,,,Suita,"Head office, at Osaka University",Operating,34.786,135.519,"center of the municipality, not the exact site",S056,published,,,S302,,Osaka,大阪府,not repeated
-exfusion,Hamamatsu laser facility,,,Hamamatsu,Laser test facility,Operating,34.953,137.804,"center of the municipality, not the exact site",S056,published,,Opened in April 2024.,S299,,Shizuoka,静岡県,not repeated
-metroweather,Uji office,,,Uji,Office,Operating,34.903,135.820,"center of the municipality, not the exact site",S056,published,,"The same source says the head office moved to Tokyo in January 2026, without giving the ward.",S308,,Kyoto,京都府,not repeated
+melco,Mitsubishi Electric Defense & Space Technologies head office,,Mitsubishi Electric Defense & Space Technologies,Shinagawa,Head office,Operating,35.612,139.726,"center of the municipality, not the exact site",S056,published,,,S174,,Tokyo,東京都,matched
+nec,NEC Aerospace Systems head office,,NEC Aerospace Systems,Fuchu,Head office,Operating,35.670,139.483,"center of the municipality, not the exact site",S056,published,,,S177,,Tokyo,東京都,matched
+hama,Head office,,,Minamisoma,Head office,Operating,37.631,140.929,"center of the municipality, not the exact site",S056,published,,,S276,,Fukushima,福島県,matched
+hama,Yokohama research center,,,Yokohama,Research and development,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S276,,Kanagawa,神奈川県,matched
+acsl,Head office,本社,,Edogawa,Head office and development. Partners in Japan build the drones,Operating,35.692,139.875,"center of the municipality, not the exact site",S056,published,,,S257,,Tokyo,東京都,matched
+airkamuy,Head office,,,Nagoya,Head office,Operating,35.144,136.924,"center of the municipality, not the exact site",S056,published,,,S284,,Aichi,愛知県,matched
+jisda,Head office,,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S285,,Tokyo,東京都,matched
+aster,Yokote factory and head office,,,Yokote,Motors and coils,Operating,39.284,140.545,"center of the municipality, not the exact site",S056,published,,A new factory opened there in June 2019.,S292,,Akita,秋田県,matched
+digitalrecipe,Head office,,,Shibuya,Head office,Operating,35.668,139.696,"center of the municipality, not the exact site",S056,published,,,S296,,Tokyo,東京都,matched
+jni,Head office,,,Chuo,Head office,Operating,35.671,139.777,"center of the municipality, not the exact site",S056,published,,"Some ministry contract lists, the latest from October 2026, still give an address in Shinjuku.",S297,,Tokyo,東京都,matched
+ffri,Head office,本社,,Chiyoda,Head office and development,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S269,,Tokyo,東京都,matched
+ffri,Yokosuka National Security R&D Center,,,Yokosuka,Cyber research for national security,Operating,35.249,139.661,"center of the municipality, not the exact site",S056,published,,,S269,,Kanagawa,神奈川県,matched
+exfusion,Head office,,,Suita,"Head office, at Osaka University",Operating,34.786,135.519,"center of the municipality, not the exact site",S056,published,,,S302,,Osaka,大阪府,matched
+exfusion,Hamamatsu laser facility,,,Hamamatsu,Laser test facility,Operating,34.953,137.804,"center of the municipality, not the exact site",S056,published,,Opened in April 2024.,S299,,Shizuoka,静岡県,matched
+metroweather,Uji office,,,Uji,Office,Operating,34.903,135.820,"center of the municipality, not the exact site",S056,published,,"The same source says the head office moved to Tokyo in January 2026, without giving the ward.",S308,,Kyoto,京都府,matched

@@ -16,8 +16,11 @@ Every figure has a source and a date checked. Where nothing is published, the va
 - **Relationships:** the map joins `data/subsidiaries.csv`, `data/shareholders.csv` and `data/relationships.csv` (investors and joint companies that are in neither). `data/owners.csv` says who each outside owner is and where it is based. `data/holding_reports.csv` has the latest report from each holder of more than 5%; it replaces an older figure for the same pair. In `owners.csv`, `finance` marks financial firms (the major groups are those on the Financial Services Agency list; trading houses are the seven the Japan Foreign Trade Council names, cited in `type_source_id`) and `group_owner` draws a bank as part of its group. A blank `owner` in `shareholders.csv` means a trust bank or custodian holding shares for others; those are listed on company pages but not drawn. Do not add a link without a source that names both sides.
 - **Essential documents:** `data/documents.csv` lists policy documents and laws.
 - **Reports:** `data/events.csv` holds the items, once each. A second company goes in `also_company_ids`. Items carry an `event_type` for month-to-month comparison. `data/issues.csv` holds each month's summary.
+- **Source checklist:** `data/source_checks.csv` has one row per company and kind of source: result, period covered and date last checked. The result is `found`, `checked and nothing found`, `could not open`, `not checked` or `not applicable`. A company with anything `not checked` must be on the watchlist (`profile` in `data/companies.csv`).
+- **Second reading:** set `second_check` to `matched` only after opening the source again and getting the same answer. Rows that are not matched stop publishing. Contracts taken from the ministry's lists are tested against its yearly totals instead.
+- **Corrections to the ministry's lists:** `data/contract_fixes.csv` holds the corporate numbers the ministry printed wrongly. The import stops if a correction no longer matches its line.
 - **Site:** `index.html` and `assets/`, with no build step or dependencies.
-- **Checks:** `python3 scripts/validate.py` runs on every change. A failed check stops publishing.
+- **Checks:** `python3 scripts/validate.py` runs on every change. A failed check stops publishing. It blocks missing sources, entries read once, incomplete checklists, invalid corporate numbers, possible duplicates, announced orders without an explanation, press amounts in totals, ratios that do not match their parts, changes that look like a slipped unit, and contract sums that miss the ministry's yearly totals. Overdue checks are shown but do not block.
 - **Local preview:** `python3 -m http.server`, then open http://localhost:8000.
 
 Figures from EDINET filings were selected and edited for this site. SIPRI figures are third-party estimates: Information from the Stockholm International Peace Research Institute (SIPRI), https://www.sipri.org.
@@ -27,7 +30,7 @@ Figures from EDINET filings were selected and edited for this site. SIPRI figure
 The Ministry of Defense publishes each month's lists several weeks later.
 
 1. `pip install openpyxl pdfplumber`
-2. `python3 scripts/import_contracts.py --to 2026-11 --cache ~/atla-cache` (change the month). It downloads new lists, matches companies by the corporate numbers in `data/contractors.csv`, and prints rows that need a person to look at them.
+2. `python3 scripts/import_contracts.py --to 2026-11 --cache ~/atla-cache` (change the month). It downloads new lists, matches companies by the corporate numbers in `data/contractors.csv`, downloads again any list the ministry has changed, updates the source checklist, and prints rows that need a person to look at them.
 3. Add English titles to `data/contract_titles.csv`. Titles without one are shown in Japanese.
 4. Add contracts that only a company announced to `data/contracts_announced.csv`. If the contract is already in a list, put its `contract_id` in `matches` so it is not counted twice.
 5. Run step 2 again, then `python3 scripts/validate.py`.

@@ -39,9 +39,9 @@ khi,,Hiroshi Nakatani,中谷 浩,"Representative director, senior corporate exec
 khi,,Hideo Tsujimura,辻村 英雄,Outside director,2026-12-01,published,,,S105,,matched
 khi,,Katsuhiko Yoshida,吉田 勝彦,Outside director,2026-12-01,published,,,S105,,matched
 khi,,Melanie Brock,Melanie Brock,Outside director,2026-12-01,published,,,S105,,matched
-khi,,Setsuko Ino,Setsuko Ino,Outside director,2026-12-01,published,,,S105,,not repeated
+khi,,Setsuko Ino,Setsuko Ino,Outside director,2026-12-01,published,,,S105,,matched
 khi,,Atsuko Kakihara,柿原 アツ子,Audit and supervisory committee,2026-12-01,published,,,S105,,matched
-khi,,Ichiro Imai,Ichiro Imai,Audit and supervisory committee,2026-12-01,published,,,S105,,not repeated
+khi,,Ichiro Imai,Ichiro Imai,Audit and supervisory committee,2026-12-01,published,,,S105,,matched
 khi,,Susumu Tsukui,津久井 進,Audit and supervisory committee,2026-12-01,published,,,S105,,matched
 khi,,Tomoko Amaya,天谷 知子,Audit and supervisory committee,2026-12-01,published,,,S105,,matched
 khi,,Toshiaki Itagaki,板垣 利明,Audit and supervisory committee,2026-12-01,published,,,S105,,matched
@@ -65,7 +65,7 @@ fujitsu,,Kenichiro Sasae,佐々江 賢一郎,Outside director,2026-11-01,publish
 fujitsu,,Byron Gill,Byron Gill,Outside director,2026-11-01,published,,,S106,,matched
 fujitsu,,Takuya Hirano,平野 拓也,Outside director,2026-11-01,published,,,S106,,matched
 fujitsu,,Izumi Kobayashi,小林 いずみ,Outside director,2026-11-01,published,,,S106,,matched
-fujitsu,,Kunimasa Suzuki,Kunimasa Suzuki,Outside director,2026-11-01,published,,,S106,,not repeated
+fujitsu,,Kunimasa Suzuki,Kunimasa Suzuki,Outside director,2026-11-01,published,,,S106,,matched
 qps,,Shunsuke Onishi,大西 俊輔,President and CEO,2026-08-28,published,,,S123,,matched
 qps,,,三輪 洋之介,"Director, CFO",2026-08-28,published,,"English spelling not confirmed, so only the Japanese name is shown.",S123,,matched
 qps,,,松本 崇良,Director,2026-08-28,published,,"English spelling not confirmed, so only the Japanese name is shown.",S123,,matched
@@ -73,9 +73,9 @@ qps,,,西村 竜彦,Outside director,2026-08-28,published,,"English spelling not
 qps,,,永島 義明,Outside director,2026-08-28,published,,"English spelling not confirmed, so only the Japanese name is shown.",S123,,matched
 qps,,,中原 一徳,Outside director,2026-08-28,published,,"English spelling not confirmed, so only the Japanese name is shown.",S123,,matched
 qps,,,橋本 道成,Outside director,2026-08-28,published,,"English spelling not confirmed, so only the Japanese name is shown.",S123,,matched
-qps,,,坂田 誠治,"Director, full-time audit and supervisory committee member",2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S104,,not repeated
+qps,,,坂田 誠治,"Director, full-time audit and supervisory committee member",2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S104,,matched
 axelspace,,Yuya Nakamura,中村 友哉,President and CEO,2026-08-26,published,,,S126,,matched
-axelspace,,,折原 大吾,Director,2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S126,,not repeated
+axelspace,,,折原 大吾,Director,2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S125,cover,matched
 axelspace,,,鎌田 富久,Outside director,2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S126,,matched
 axelspace,,,向井 千秋,Outside director,2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S126,,matched
 axelspace,,,杉山 全功,Outside director,2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S126,,matched
@@ -107,29 +107,29 @@ pfn,,,増田 要,Outside director,undated,published,,"English spelling not confi
 pfn,,,小泉 愼一,Outside director,undated,published,,"English spelling not confirmed, so only the Japanese name is shown.",S145,,matched
 pfn,,,平工 奉文,Outside director,undated,published,,"English spelling not confirmed, so only the Japanese name is shown.",S145,,matched
 fujitsu,Fujitsu Defense & National Security,Akira Suzuki,Akira Suzuki,President,2026,published,,Year from the page footer.,S119,,matched
-sakana,Sakana Defense,Ren Ito,伊藤 錬,Representative director,2026-11-30,published,,,S148,,not repeated
-sakana,Sakana Defense,Motoki Sato,佐藤 元紀,Director and COO,2026-11-30,published,,,S148,,not repeated
-terradrone,Terra Defense Europe,Tetsu Tokushige,徳重 徹,Representative director,2026-06-15,published,,,S178,,not repeated
-mhi,MHI Maritime Systems,Kouji Arashi,嵐 康二,President,undated,published,,,S172,,not repeated
-mhi,Mitsubishi Shipbuilding,Shin Ueda,Shin Ueda,President and CEO,undated,published,,,S173,,not repeated
-melco,Mitsubishi Electric Defense & Space Technologies,,林 美克,Representative,2026-10-20,published,,"English spelling not confirmed, so only the Japanese name is shown.",S174,,not repeated
-khi,Nippi,Kenya Takaba,高羽 謙哉,Representative,undated,published,,,S175,,not repeated
-nec,NEC Aerospace Systems,Motomitsu Shimizu,清水 基充,President,undated,published,,,S177,,not repeated
-hama,,,金田 政太,Representative director,2026-01,published,,"English spelling not confirmed, so only the Japanese name is shown.",S276,,not repeated
-acsl,,,早川 研介,Representative director and co-CEO,2026-03-30,published,,"English spelling not confirmed, so only the Japanese name is shown.",S258,,not repeated
-acsl,,,静 健太郎,Outside director,2026-03-30,published,,"English spelling not confirmed, so only the Japanese name is shown.",S258,,not repeated
-acsl,,,香月 由嘉,Outside director,2026-03-30,published,,"English spelling not confirmed, so only the Japanese name is shown.",S258,,not repeated
-acsl,,,島津 忠美,Outside director,2026-03-30,published,,"English spelling not confirmed, so only the Japanese name is shown.",S258,,not repeated
-airkamuy,,,山口 拓海,CEO,2025-04-27,published,,"English spelling not confirmed, so only the Japanese name is shown.",S281,,not repeated
-jisda,,,國井 翔太,Representative director and president,2026-09-24,published,,"English spelling not confirmed, so only the Japanese name is shown.",S286,,not repeated
-aster,,Takenobu Hongo,本郷 武延,CEO,2026-11-24,published,,,S289,,not repeated
-digitalrecipe,,,伊藤 新之介,Representative director,undated,published,,"English spelling not confirmed, so only the Japanese name is shown.",S295,,not repeated
-jni,,,高森 雅和,Representative director,undated,published,,"English spelling not confirmed, so only the Japanese name is shown.",S297,,not repeated
-ffri,,Yuji Ukai,鵜飼 裕司,President,2026-06-29,published,,,S272,,not repeated
-ffri,,,金居 良治,Senior managing director and CTO,2026-06,published,,"English spelling not confirmed, so only the Japanese name is shown.",S273,,not repeated
-ffri,,,田中 重樹,Managing director and CFO,2026-06,published,,"English spelling not confirmed, so only the Japanese name is shown.",S273,,not repeated
-ffri,,,平山 孝雄,Outside director,2026-06-29,published,,"English spelling not confirmed, so only the Japanese name is shown.",S272,,not repeated
-ffri,,,松本 勉,Outside director,2026-06-29,published,,"English spelling not confirmed, so only the Japanese name is shown.",S272,,not repeated
-ffri,,,山口 功作,Outside director,2026-06-29,published,,"English spelling not confirmed, so only the Japanese name is shown.",S272,,not repeated
-exfusion,,,松尾 一輝,Representative director,2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S302,,not repeated
-metroweather,,,古本 淳一,Representative director,undated,published,,"English spelling not confirmed, so only the Japanese name is shown.",S308,,not repeated
+sakana,Sakana Defense,Ren Ito,伊藤 錬,Representative director,2026-11-30,published,,,S148,,matched
+sakana,Sakana Defense,Motoki Sato,佐藤 元紀,Director and COO,2026-11-30,published,,,S148,,matched
+terradrone,Terra Defense Europe,Tetsu Tokushige,徳重 徹,Representative director,2026-06-15,published,,,S178,,matched
+mhi,MHI Maritime Systems,Kouji Arashi,嵐 康二,President,undated,published,,,S172,,matched
+mhi,Mitsubishi Shipbuilding,Shin Ueda,Shin Ueda,President and CEO,undated,published,,,S173,,matched
+melco,Mitsubishi Electric Defense & Space Technologies,,林 美克,Representative,2026-10-20,published,,"English spelling not confirmed, so only the Japanese name is shown.",S174,,matched
+khi,Nippi,Kenya Takaba,高羽 謙哉,Representative,undated,published,,,S175,,matched
+nec,NEC Aerospace Systems,Motomitsu Shimizu,清水 基充,President,undated,published,,,S177,,matched
+hama,,,金田 政太,Representative director,2026-01,published,,"English spelling not confirmed, so only the Japanese name is shown.",S276,,matched
+acsl,,,早川 研介,Representative director and co-CEO,2026-03-30,published,,"English spelling not confirmed, so only the Japanese name is shown.",S258,,matched
+acsl,,,静 健太郎,Outside director,2026-03-30,published,,"English spelling not confirmed, so only the Japanese name is shown.",S258,,matched
+acsl,,,香月 由嘉,Outside director,2026-03-30,published,,"English spelling not confirmed, so only the Japanese name is shown.",S258,,matched
+acsl,,,島津 忠美,Outside director,2026-03-30,published,,"English spelling not confirmed, so only the Japanese name is shown.",S258,,matched
+airkamuy,,,山口 拓海,CEO,2025-04-27,published,,"English spelling not confirmed, so only the Japanese name is shown.",S281,,matched
+jisda,,,國井 翔太,Representative director and president,2026-09-24,published,,"English spelling not confirmed, so only the Japanese name is shown.",S286,,matched
+aster,,Takenobu Hongo,本郷 武延,CEO,2026-11-24,published,,,S289,,matched
+digitalrecipe,,,伊藤 新之介,Representative director,undated,published,,"English spelling not confirmed, so only the Japanese name is shown.",S295,,matched
+jni,,,高森 雅和,Representative director,undated,published,,"English spelling not confirmed, so only the Japanese name is shown.",S297,,matched
+ffri,,Yuji Ukai,鵜飼 裕司,President,2026-06-29,published,,,S272,,matched
+ffri,,,金居 良治,Senior managing director and CTO,2026-06,published,,"English spelling not confirmed, so only the Japanese name is shown.",S273,,matched
+ffri,,,田中 重樹,Managing director and CFO,2026-06,published,,"English spelling not confirmed, so only the Japanese name is shown.",S273,,matched
+ffri,,,平山 孝雄,Outside director,2026-06-29,published,,"English spelling not confirmed, so only the Japanese name is shown.",S272,,matched
+ffri,,,松本 勉,Outside director,2026-06-29,published,,"English spelling not confirmed, so only the Japanese name is shown.",S272,,matched
+ffri,,,山口 功作,Outside director,2026-06-29,published,,"English spelling not confirmed, so only the Japanese name is shown.",S272,,matched
+exfusion,,,松尾 一輝,Representative director,2026-08-26,published,,"English spelling not confirmed, so only the Japanese name is shown.",S302,,matched
+metroweather,,,古本 淳一,Representative director,undated,published,,"English spelling not confirmed, so only the Japanese name is shown.",S308,,matched

@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.9.0';
+const VERSION = '0.10.0';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -63,8 +63,8 @@ function show(title, r) {
       row('Source', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)),
       also && also !== s ? row(r.lifecycle ? 'Status source' : r.contract_id ? 'Also announced' : 'Position source', h('a', { href: also.url, target: '_blank', rel: 'noopener' }, also.title)) : [],
       row('Where', r.location), row('Published', s.published + (s.date_note ? ` (${s.date_note.toLowerCase()})` : '')),
-      row('Checked', s.checked), row('Source type', s.source_type),
-      row('Second check', { matched: 'Read again and matched', 'not repeated': 'Read once' }[r.second_check])),
+      row('Checked', s.checked), row('Source type', cap(s.source_type) + (copied(r) ? '. Not the original, so this figure is left out of comparisons if it is revenue, profit or defense share.' : '')),
+      row('Second check', { matched: 'Read again and matched', 'not repeated': 'Read once', 'could not reopen': 'Read once. The source could not be opened again' }[r.second_check])),
     h('div', { class: 'head' }, h('button', { class: 'btn', onclick: () => detail.close() }, 'Close'), r.company_id ? h('a', { href: `#company-${r.company_id}`, onclick: () => detail.close() }, 'Open company page') : null));
   detail.showModal();
 }
@@ -184,7 +184,9 @@ function popup(title, ...kids) {
   detail.showModal();
 }
 // Each company with its newest figure, and what selecting it opens.
-const newestFor = (list, m) => list.map(c => { const r = newest(c.company_id, m); return { c, r, name: c.name_en, known: !!r && has(r), value: r && has(r) ? +r.value_num : null, open: () => r ? show(`${c.name_en}: ${m}`, r) : go(c) }; });
+// Revenue, profit and defense share need an original source to be compared. A database or press figure stays on the company page only.
+const HEADLINE = ['Revenue', 'Net profit', MARGIN, MOD, LINE], copied = r => ['press', 'third-party copy'].includes(db.source[r.source_id]?.source_type);
+const newestFor = (list, m) => list.map(c => { const all = factsOf(c.company_id, m).filter(r => !HEADLINE.includes(m) || r.status === 'N/A' || !copied(r)), r = all.filter(has).sort((a, b) => a.period_label < b.period_label ? 1 : -1)[0] ?? all.at(-1); return { c, r, name: c.name_en, known: !!r && has(r), value: r && has(r) ? +r.value_num : null, open: () => r ? show(`${c.name_en}: ${m}`, r) : go(c) }; });
 // Known defense revenue for the same year as the revenue figure. Ministry sales come first because the segment figure also holds space and exports.
 function defenseOf(id, year) {
   for (const m of ['Sales to Ministry of Defense', 'Defense & Space revenue']) { const r = at(id, m, year); if (r && has(r)) return { r, m, segment: m === 'Defense & Space revenue' }; }
@@ -272,7 +274,7 @@ function profits(list) {
 }
 
 // Startups by field. Every figure is worked out from the data, so it changes when companies are added.
-const FEW = 3;
+const FEW = 5;
 const middle = list => { const v = list.slice().sort((a, b) => a - b), i = v.length >> 1; return v.length % 2 ? v[i] : (v[i - 1] + v[i]) / 2; };
 function fieldPanel(list) {
   links();
@@ -313,10 +315,10 @@ function openContracts(ids, year = '', month = '') { only({ companies: ids }); O
 function awardBars(list, year, open) {
   const mine = db.contracts.filter(c => !year || c.fiscal_year === year), groups = [['Established', 'Established'], ['Startup', 'Startups and newcomers']].filter(([g]) => list.some(c => c.group === g));
   const per = list.map(c => { const some = mine.filter(x => x.company_id === c.company_id), parts = [0, 1, 2].map(k => worth(some.filter(x => kindOf(x) === k))), def = year ? defenseOf(c.company_id, year) : null; return { c, ref: def && { value: def.r.value_num / 1000, text: `${def.segment ? 'Defense segment' : 'Ministry'} revenue ${bnText(def.r.value_num / 1000)}`, open: () => show(`${c.name_en}: ${def.m}`, def.r) }, name: c.name_en, some, parts, value: parts[0] + parts[1] + parts[2], open: () => open(c) }; });
-  const silent = list.flatMap(c => mine.filter(x => x.company_id === c.company_id && x.status === 'N/A').map(x => ({ name: `${c.name_en}: ${x.title_en}`, open: () => show(`${c.name_en}: ${x.title_en}`, x) })));
+  const silent = list.flatMap(c => mine.filter(x => x.company_id === c.company_id && (x.status === 'N/A' || x.counts_toward_total === 'no')).map(x => ({ name: `${c.name_en}: ${x.title_en}`, open: () => show(`${c.name_en}: ${x.title_en}`, x) })));
   return h('div', {}, contractKey(per.some(x => x.ref && x.value)),
     h('div', { class: groups.length > 1 ? 'halves' : undefined }, groups.map(([g, name]) => { const some = per.filter(x => x.c.group === g && x.value).sort((a, b) => b.value - a.value); return h('div', {}, h('h3', {}, `${name}, ¥ billion`), some.length ? expand(some, 10, q => stackBars(q, `${name}: contract awards, ¥ billion`, x => `${bnText(x.value)} (${plural(x.some.filter(k => k.status !== 'N/A').length, 'contract')})`)) : h('p', {}, 'No awards found.')); })),
-    silent.length ? h('details', { class: 'absent' }, h('summary', {}, `Announced without an amount, so not drawn: ${silent.length}`), h('div', { class: 'chips' }, silent.map(x => h('button', { onclick: x.open }, x.name)))) : null,
+    silent.length ? h('details', { class: 'absent' }, h('summary', {}, `No amount, or an amount known only from the press, so not drawn: ${silent.length}`), h('div', { class: 'chips' }, silent.map(x => h('button', { onclick: x.open }, x.name)))) : null,
     absent(per.filter(x => !x.some.length).map(x => ({ name: x.name, open: x.open })), 'No awards found'));
 }
 const AWARDS = 'Awards are the full value of contracts signed that year, not revenue. A contract can be paid over several years. Subsidiaries are included in the parent.';
@@ -694,11 +696,12 @@ function company(id) {
     add('people', 'Executives and board', 'people', of('people'), h('p', { class: 'soft small' }, `A snapshot, not a live list. ${asOf ? `The latest date in the sources is ${asOf}.` : 'The sources give no date.'}`), table([{ t: 'Name', f: r => [r.subsidiary ? h('span', { class: 'ja' }, r.subsidiary) : null, r.name_en || h('span', { lang: 'ja' }, r.name_ja), r.name_en && r.name_ja && r.name_ja !== r.name_en ? h('span', { class: 'ja', lang: 'ja' }, r.name_ja) : null] }, { t: 'Role', f: r => val(r.role, name(r.name_en || r.name_ja), r) }, { t: 'As of', f: r => cap(r.as_of || 'undated') }], of('people'))),
     add('owners', 'Largest shareholders', 'shareholders', of('shareholders'), h('p', { class: 'small' }, c.ownership_note, ' ', h('a', { href: `#relationships-${id}` }, 'See owners and holdings as a map')), of('shareholders').length ? table([{ t: 'Shareholder', f: r => r.holder }, { t: 'Share, % of shares', n: 1, f: r => val(`${fmt(r.percent, 2)}%`, name(r.holder), r) }, { t: 'As of', f: r => r.as_of }], of('shareholders')) : null,
       of('holding_reports').length ? [h('h3', {}, 'Large-shareholding reports'), h('p', { class: 'soft small' }, 'Filed by holders of more than 5%. Latest report from each holder since 2023. Can include shares managed for clients.'), table([{ t: 'Filed by', f: r => r.filer }, { t: 'Share, % of shares', n: 1, f: r => val(pct(r.percent), name(r.filer), r) }, { t: 'As of', f: r => r.as_of }], of('holding_reports'))] : null),
+    add('checks', 'Sources checked', 'source-checks', of('source_checks'), h('p', { class: 'soft small' }, 'What was searched for this company, and when. A gap here means a gap in the page above.'), checkList(id)),
     add('timeline', 'Timeline', 'timeline', timeline, timeline.length ? timeline.map(e => eventRow(e, false, id)) : h('p', {}, 'No defense items found in the months covered so far.')),
   ];
   return [
     h('h1', {}, c.name_en, ' ', h('span', { lang: 'ja' }, c.name_ja)),
-    h('p', { class: 'soft' }, `${c.group} · ${c.company_type} · ${c.ownership_category}`),
+    h('p', { class: 'soft' }, `${c.group} · ${c.company_type} · ${c.ownership_category} · ${PROFILE[c.profile]}`),
     h('p', {}, `${c.makes}. Headquarters: ${c.hq_country}. Included because: `, why(c)),
     h('div', { class: 'jump' }, sections.map(([k, t]) => h('button', { onclick: () => document.getElementById(`s-${k}`).scrollIntoView() }, t))),
     h('div', { class: 'grid' },
@@ -846,10 +849,11 @@ function documents() {
 
 // ---- Data and sources ----
 function data() {
-  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', holding_reports: 'reports by holders of more than 5%', owners: 'who the shareholders and investors are, and where they are based', relationships: 'investors and joint companies not in the shareholder lists', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
+  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', source_checks: 'what was searched for each company, and when', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', holding_reports: 'reports by holders of more than 5%', owners: 'who the shareholders and investors are, and where they are based', relationships: 'investors and joint companies not in the shareholder lists', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
   return [
     h('h1', {}, 'Data and sources'),
     coverage(),
+    checklist(),
     h('div', { class: 'panel' }, h('h2', {}, 'How figures are defined'), h('ul', {},
       [['Ministry of Defense share', 'sales to the ministry divided by company revenue, as published in annual reports. Used for comparisons. Companies may omit customers below 10% of sales.'],
         ['Defense & Space share', 'the company’s own Defense & Space revenue divided by company revenue. Calculated here, and it includes space.'],
@@ -868,12 +872,41 @@ function data() {
         ['Ownership', 'based on headquarters and parent company, not on where shareholders are.'],
         ['Sector on the Companies page', 'based on the systems and services listed for the company, not on its share of revenue.'],
         ['SIPRI figures', 'a third-party estimate. Information from the Stockholm International Peace Research Institute (SIPRI), sipri.org.'],
+        ['Second reading', 'every published entry is read twice against its source, apart from contracts taken by program from the ministry’s lists. Those are tested against the ministry’s yearly totals.'],
+        ['Original source', 'revenue, profit, defense share and contract totals are compared only when the source is an original document. A figure from a database or the press is labeled and left out.'],
+        ['Full or short profile', 'a short profile means the company publishes no annual report, so most financial fields are N/A.'],
         ['EDINET filings', 'figures were selected and edited for this site from filings on EDINET.']].map(([k, v]) => h('li', {}, h('b', {}, `${k}: `), v)))),
     h('div', { class: 'panel' }, h('h2', {}, 'Download everything'), table([{ t: 'File', f: k => FILES[k] }, { t: 'Contains', f: k => about[k] }, { t: 'Rows, count', n: 1, f: k => String(db[k].length) }, { t: '', f: k => h('button', { class: 'btn quiet', onclick: () => download(`jdib-${k}`, db[k], !['sources', 'issues', 'contracts_withheld'].includes(k)) }, 'CSV') }], Object.keys(FILES))),
     h('div', { class: 'panel' }, h('h2', {}, `Sources (${db.sources.length})`), table([{ t: 'Document', f: s => h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title) }, { t: 'Type', f: s => cap(s.source_type) }, { t: 'Published', f: s => s.published }, { t: 'Checked', f: s => s.checked }], db.sources)),
   ];
 }
 
+// The same six kinds of source for every company, so a gap shows as a gap.
+const PROFILE = { full: 'Full profile', short: 'Short profile: publishes little', watchlist: 'Watchlist: not in counts or charts' };
+const RESULT = { 'found': ['✓', 'Found', 'yes'], 'checked and nothing found': ['–', 'Nothing found', 'none'], 'could not open': ['!', 'Could not open', 'shut'], 'not checked': ['✕', 'Not checked', 'gap'], 'not applicable': ['', 'Does not apply', 'na'] };
+const KIND = ['Ministry contract lists', 'Official gazette', 'Company announcements', 'Financial filings', 'Shareholder reports', 'Press'];
+const LATE = 45, late = r => r.result !== 'not applicable' && (Date.now() - Date.parse(r.last_checked)) / 864e5 > LATE;
+const resultMark = r => h('span', { class: `mark ${RESULT[r.result][2]}` }, h('i', { 'aria-hidden': 'true' }, RESULT[r.result][0]), RESULT[r.result][1]);
+const span = r => [r.covers_from && `from ${r.covers_from}`, r.covers_to && `up to ${r.covers_to}`].filter(Boolean).join(' ');
+function checkList(id) {
+  return table([{ t: 'Kind of source', f: r => r.source_type }, { t: 'Result', f: resultMark }, { t: 'Period covered', f: r => span(r) ? cap(span(r)) : h('span', { class: 'soft small' }, 'None') }, { t: 'Last checked', f: r => [r.last_checked, late(r) ? h('span', { class: 'ja' }, 'Overdue') : null] },
+    { t: 'Newest source', f: r => db.source[r.source_id] ? h('a', { href: db.source[r.source_id].url, target: '_blank', rel: 'noopener' }, db.source[r.source_id].title) : h('span', { class: 'soft small' }, 'None') }, { t: 'Note', f: r => r.note }],
+  db.source_checks.filter(r => r.company_id === id));
+}
+function checklist() {
+  const by = {}, n = k => db.source_checks.filter(r => r.result === k).length, dates = db.source_checks.map(r => r.last_checked).sort();
+  for (const r of db.source_checks) (by[r.company_id] ??= {})[r.source_type] = r;
+  const overdue = db.source_checks.filter(late).length, open = (c, r) => {
+    const s = db.source[r.source_id], row = (k, v) => v ? [h('dt', {}, k), h('dd', {}, v)] : [];
+    popup(`${c.name_en}: ${r.source_type.toLowerCase()}`, h('dl', {}, row('Result', RESULT[r.result][1]), row('Period covered', cap(span(r) || ' ').trim()), row('Last checked', r.last_checked), row('Newest source', s && h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)), row('Note', r.note)),
+      h('p', { class: 'small' }, h('a', { href: `#company-${c.company_id}`, onclick: () => detail.close() }, 'Open company page')));
+  };
+  return h('div', { class: 'panel', id: 's-checklist' }, h('h2', {}, 'What was checked for each company'),
+    h('p', {}, `Every company is searched in the same six kinds of source. Of ${db.source_checks.length} checks, ${n('found')} found something, ${n('checked and nothing found')} found nothing, ${n('could not open')} hit a page that could not be opened, ${n('not checked')} were not done, and ${n('not applicable')} do not apply.`),
+    h('p', { class: 'soft small' }, `Checks were made from ${dates[0]} to ${dates.at(-1)}. ${overdue ? `${overdue} are older than ${LATE} days and marked overdue.` : `None is older than ${LATE} days.`} “Nothing found” means the source was searched, not that nothing exists. Select a company’s result for dates, periods and notes.`),
+    table([{ t: 'Company', s: c => c.name_en, f: c => link(c) }, ...KIND.map(k => ({ t: k, s: c => by[c.company_id]?.[k]?.result, f: c => { const r = by[c.company_id]?.[k]; return r ? h('button', { class: 'val plain', onclick: () => open(c, r) }, resultMark(r), late(r) ? h('span', { class: 'ja' }, 'Overdue') : null) : resultMark({ result: 'not checked' }); } })),
+      { t: 'Oldest check', s: c => Object.values(by[c.company_id] ?? {}).map(r => r.last_checked).sort()[0], f: c => h('span', { class: 'd' }, Object.values(by[c.company_id] ?? {}).map(r => r.last_checked).sort()[0] ?? 'Never') }], db.companies));
+}
 function coverage() {
   const total = db.companies.length;
   const rows = Object.keys(FIELDS).map(f => ({ f, no: db.companies.filter(c => !rowsFor(c.company_id, f).some(r => r.status !== 'N/A')) }));
