@@ -1,151 +1,151 @@
 company_id,source_type,result,covers_from,covers_to,last_checked,note,source_id
 mhi,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"997 contracts, subsidiaries included. The latest was signed on 2026-10-29.",L302
 mhi,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S344
-mhi,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S171
+mhi,Company announcements,found,2026-09-01,2026-12-24,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-24.,S171
 mhi,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S001
 mhi,Shareholder reports,found,,2026-12-27,2026-12-27,,S244
 mhi,Press,found,2026-09-01,2026-12-28,2026-12-28,,S157
 synspective,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"2 contracts, subsidiaries included. The latest was signed on 2024-12-10.",L155
 synspective,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S340
-synspective,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S039
+synspective,Company announcements,found,2026-09-01,2026-12-18,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-18.,S374
 synspective,Financial filings,found,,2025-12-31,2026-12-26,Annual report or results.,S015
 synspective,Shareholder reports,found,,2026-12-27,2026-12-27,,S250
 synspective,Press,found,2026-09-01,2026-12-28,2026-12-28,,S038
 infostellar,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1 contract, subsidiaries included. The latest was signed on 2025-03-31.",L140
 infostellar,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No company notice or defense award was found.,
-infostellar,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S028
+infostellar,Company announcements,could not open,2026-09-01,2026-12-28,2026-12-28,"The company’s news list showed no items. The web was searched instead, so an item could be missing.",S028
 infostellar,Financial filings,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No accounts were found in the official gazette or by web search.,
 infostellar,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 infostellar,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S027
 melco,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"564 contracts, subsidiaries included. The latest was signed on 2026-10-30.",L302
 melco,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No company notice or defense award was found.,
-melco,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S168
+melco,Company announcements,could not open,2026-09-01,2026-12-28,2026-12-28,"The company’s news list showed no items. The web was searched instead, so an item could be missing.",S355
 melco,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S092
 melco,Shareholder reports,found,,2026-12-27,2026-12-27,,S245
 melco,Press,found,2026-09-01,2026-12-28,2026-12-28,,S159
 khi,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"661 contracts, subsidiaries included. The latest was signed on 2026-10-30.",L304
 khi,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No company notice or defense award was found.,
-khi,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,The company’s news list was read. It runs to 2026-12-24.,S112
+khi,Company announcements,found,2026-09-01,2026-12-24,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-24.,S354
 khi,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S099
 khi,Shareholder reports,found,,2026-12-27,2026-12-27,,S246
 khi,Press,found,2026-09-01,2026-12-28,2026-12-28,,S157
 nec,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"970 contracts, subsidiaries included. The latest was signed on 2026-10-29.",L300
 nec,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S345
-nec,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S169
+nec,Company announcements,found,2026-09-07,2026-12-15,2026-12-28,"The company’s news list was read from 2026-09-07 to 2026-12-15. This was the English list, which leaves out some releases.",S169
 nec,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S113
 nec,Shareholder reports,found,,2026-12-27,2026-12-27,,S247
 nec,Press,found,2026-09-01,2026-12-28,2026-12-28,,S162
 fujitsu,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"517 contracts, subsidiaries included. The latest was signed on 2026-10-29.",L302
 fujitsu,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S344
-fujitsu,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S161
+fujitsu,Company announcements,could not open,2026-09-01,2026-12-28,2026-12-28,"The company’s news list showed only items from 2026-12-14 on. The web was searched instead, so an item could be missing.",S161
 fujitsu,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S117
 fujitsu,Shareholder reports,found,,2026-12-27,2026-12-27,,S248
 fujitsu,Press,could not open,2026-09-01,2026-12-28,2026-12-28,"Reports were found, but their sites do not allow automated reading.",
 oceanic,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"3 contracts, subsidiaries included. The latest was signed on 2026-06-24.",L272
 oceanic,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S328
-oceanic,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S156
+oceanic,Company announcements,found,2026-09-01,2026-12-16,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-16.,S375
 oceanic,Financial filings,could not open,,,2026-12-28,Its gazette notice says the accounts are published elsewhere. That page or newspaper could not be read.,S328
 oceanic,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 oceanic,Press,found,2026-09-01,2026-12-28,2026-12-28,,S349
 waqua,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1 contract, subsidiaries included. The latest was signed on 2026-03-31.",L245
 waqua,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S324
-waqua,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S152
+waqua,Company announcements,found,2026-09-01,2026-12-25,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-25.,S152
 waqua,Financial filings,found,,2026-08-31,2026-12-28,Yearly notice in the official gazette.,S324
 waqua,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 waqua,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S234
 sakana,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"2 contracts, subsidiaries included. The latest was signed on 2026-07-29.",L276
 sakana,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S327
-sakana,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S148
+sakana,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-28.,S372
 sakana,Financial filings,could not open,,,2026-12-28,Its gazette notice says the accounts are published elsewhere. That page or newspaper could not be read.,S327
 sakana,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 sakana,Press,found,2026-09-01,2026-12-28,2026-12-28,,S151
 qps,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"3 contracts, subsidiaries included. The latest was signed on 2026-03-27.",L251
 qps,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S342
-qps,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The source is a transcript of the company’s own briefing.,S170
+qps,Company announcements,found,2026-09-01,2026-12-25,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-25.,S373
 qps,Financial filings,found,,2026-05-31,2026-12-26,Annual report or results.,S121
 qps,Shareholder reports,found,,2026-12-27,2026-12-27,,S253
 qps,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S223
 axelspace,Ministry contract lists,checked and nothing found,2023-04-01,2026-10-31,2026-12-28,No contract names the company. Its defense work runs through a joint company or another supplier.,
 axelspace,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No company notice or defense award was found.,
-axelspace,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S224
+axelspace,Company announcements,found,2026-09-01,2026-12-25,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-25.,S369
 axelspace,Financial filings,found,,2026-05-31,2026-12-26,Annual report or results.,S125
 axelspace,Shareholder reports,found,,2026-12-27,2026-12-27,,S251
 axelspace,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S223
 astroscale,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"2 contracts, subsidiaries included. The latest was signed on 2025-12-16.",L226
 astroscale,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S341
-astroscale,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S225
+astroscale,Company announcements,found,2026-09-01,2026-12-15,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-15.,S366
 astroscale,Financial filings,found,,2026-04-30,2026-12-26,Annual report or results.,S127
 astroscale,Shareholder reports,found,,2026-12-27,2026-12-27,,S249
 astroscale,Press,found,2026-09-01,2026-12-28,2026-12-28,,S337
 terradrone,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"2 contracts, subsidiaries included. The latest was signed on 2026-08-25.",L285
 terradrone,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S325
-terradrone,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S137
+terradrone,Company announcements,found,2026-09-01,2026-12-15,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-15.,S360
 terradrone,Financial filings,found,,2026-01-31,2026-12-26,Annual report or results.,S131
 terradrone,Shareholder reports,found,,2026-12-27,2026-12-27,,S252
 terradrone,Press,found,2026-09-01,2026-12-28,2026-12-28,,S227
 pfn,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"4 contracts, subsidiaries included. The latest was signed on 2026-10-28.",L312
 pfn,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S326
-pfn,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S145
+pfn,Company announcements,could not open,2026-09-01,2026-12-28,2026-12-28,"The company’s site did not allow its news list to be read. The web was searched instead, so an item could be missing.",S145
 pfn,Financial filings,could not open,,,2026-12-28,Its gazette notice says the accounts are published elsewhere. That page or newspaper could not be read.,S326
 pfn,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 pfn,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S154
 hama,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1 contract, subsidiaries included. The latest was signed on 2026-02-04.",L235
 hama,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No company notice or defense award was found.,
-hama,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S276
+hama,Company announcements,found,2026-10-07,2026-12-11,2026-12-28,The company’s news list was read from 2026-10-07 to 2026-12-11. The page with September items did not open.,S276
 hama,Financial filings,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No accounts were found in the official gazette or by web search.,
 hama,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 hama,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S278
 acsl,Ministry contract lists,checked and nothing found,2023-04-01,2026-10-31,2026-12-28,"No contract names the company. Its orders were announced by the company, and the ministry’s lists name no direct contract.",
 acsl,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S339
-acsl,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S262
+acsl,Company announcements,found,2026-09-01,2026-12-25,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-25.,S262
 acsl,Financial filings,found,,2025-12-31,2026-12-27,Annual report or results.,S257
 acsl,Shareholder reports,found,,2026-12-27,2026-12-27,,S267
 acsl,Press,found,2026-09-01,2026-12-28,2026-12-28,,S265
 airkamuy,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1 contract, subsidiaries included. The latest was signed on 2026-01-26.",L233
 airkamuy,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No company notice or defense award was found.,
-airkamuy,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S281
+airkamuy,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-28. The newest item is dated 2026-04-01.,S281
 airkamuy,Financial filings,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No accounts were found in the official gazette or by web search.,
 airkamuy,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 airkamuy,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S282
 jisda,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1 contract, subsidiaries included. The latest was signed on 2026-09-16.",L293
 jisda,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No company notice or defense award was found.,
-jisda,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,The company’s news list was read. The newest release is dated 2026-09-24.,S286
+jisda,Company announcements,could not open,2026-09-01,2026-12-28,2026-12-28,"Only the date of the newest release, 2026-09-24, could be read. The web was searched instead, so an item could be missing.",S286
 jisda,Financial filings,checked and nothing found,2025-04-01,2026-12-22,2026-12-28,No accounts were found in the official gazette or by web search.,
 jisda,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 jisda,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S346
 aster,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1 contract, subsidiaries included. The latest was signed on 2026-08-28.",L285
 aster,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S314
-aster,Company announcements,checked and nothing found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,
+aster,Company announcements,could not open,2026-09-01,2026-12-28,2026-12-28,"No news list was found on the web. The web was searched instead, so an item could be missing.",
 aster,Financial filings,found,,2025-09-30,2026-12-27,Yearly notice in the official gazette.,S314
 aster,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 aster,Press,found,2026-09-01,2026-12-28,2026-12-28,,S289
 digitalrecipe,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1 contract, subsidiaries included. The latest was signed on 2025-03-27.",L138
 digitalrecipe,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S317
-digitalrecipe,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S293
+digitalrecipe,Company announcements,found,2026-09-01,2026-12-14,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-14.,S293
 digitalrecipe,Financial filings,found,,2025-01-31,2026-12-27,Yearly notice in the official gazette.,S317
 digitalrecipe,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 digitalrecipe,Press,checked and nothing found,2026-09-01,2026-12-28,2026-12-28,The search returned only company releases and copies of them.,
 jni,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"6 contracts, subsidiaries included. The latest was signed on 2026-10-09.",L307
 jni,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S315
-jni,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S347
+jni,Company announcements,found,2026-09-01,2026-12-04,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-04.,S347
 jni,Financial filings,found,,2025-10-31,2026-12-27,Yearly notice in the official gazette.,S315
 jni,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 jni,Press,could not open,2026-09-01,2026-12-28,2026-12-28,"Reports were found, but their sites do not allow automated reading.",
 ffri,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1 contract, subsidiaries included. The latest was signed on 2025-03-24.",L261
 ffri,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S343
-ffri,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S273
+ffri,Company announcements,found,2026-09-01,2026-12-02,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-02. This was a copy of its press releases on the Zaikei news site.,S273
 ffri,Financial filings,found,,2026-03-31,2026-12-27,Annual report or results.,S268
 ffri,Shareholder reports,found,,2026-12-27,2026-12-27,,S274
 ffri,Press,found,2026-09-01,2026-12-28,2026-12-28,,S338
 exfusion,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"4 contracts, subsidiaries included. The latest was signed on 2026-09-10.",L297
 exfusion,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S313
-exfusion,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S301
+exfusion,Company announcements,found,2026-09-01,2026-12-11,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-11.,S301
 exfusion,Financial filings,found,,2025-03-31,2026-12-27,Yearly notice in the official gazette.,S313
 exfusion,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 exfusion,Press,found,2026-09-01,2026-12-28,2026-12-28,Nothing newer was found in this search.,S300
 metroweather,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"2 contracts, subsidiaries included. The latest was signed on 2026-02-12.",L241
 metroweather,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S329
-metroweather,Company announcements,found,2026-09-01,2026-12-28,2026-12-28,Searched by web search. The company’s own news list was not read.,S348
+metroweather,Company announcements,found,2026-09-01,2026-12-27,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-27. The newest item is dated 2026-09-02.,S348
 metroweather,Financial filings,could not open,,,2026-12-28,Its gazette notice says the accounts are published elsewhere. That page or newspaper could not be read.,S329
 metroweather,Shareholder reports,not applicable,,,2026-12-28,Only listed companies’ large holders must file these reports.,
 metroweather,Press,found,2026-09-01,2026-12-28,2026-12-28,,S304

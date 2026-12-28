@@ -10,6 +10,8 @@ REASONS = {"not disclosed", "not found", "source not readable", "not applicable"
 STATUS = {"published", "calculated", "classified", "N/A"}
 LIFECYCLE = {"Active", "In development", "Status not stated", "Ended"}
 DOMAINS = {"air", "land", "sea", "space", "cyber"}
+# Items on the same day about the same company that were checked and are two different things.
+SEPARATE_ITEMS = [{"E018", "E019"}, {"E021", "E048"}]
 EVENT_TYPES = {"contract", "delivery or launch", "results", "partnership", "company change"}
 OWNER_KINDS = {"Company", "Fund or venture firm", "Government", "Joint company", "Person", "Employee or partner group"}
 SOURCE_TYPES = ["Ministry contract lists", "Official gazette", "Company announcements", "Financial filings", "Shareholder reports", "Press"]
@@ -262,6 +264,9 @@ def checklist_errors(companies, ids):
             errors.append(f"{where}: 'found' needs a source, and other results have none")
         if r["result"] != "found" and not r["note"]:
             errors.append(f"{where}: say what was searched or why it does not apply")
+        # A web search alone misses items, so it does not count as having checked a company's news.
+        if r["source_type"] == "Company announcements" and r["result"] in ("found", "checked and nothing found") and "news list was read" not in r["note"]:
+            errors.append(f"{where}: read the company's own news list, or record it as 'could not open'")
     known = {c["company_id"] for c in companies}
     errors += [f"source_checks: unknown company {c!r}" for c in {k[0] for k in rows} - known]
     for c in companies:
@@ -336,7 +341,7 @@ def twin_errors(contracts):
     seen = {}
     for r in read("events"):
         key = (r["company_id"], r["event_date"], r["event_type"])
-        if r["decision"] == "include" and key in seen and not {r["event_id"], seen[key]} <= {"E018", "E019"}:
+        if r["decision"] == "include" and key in seen and {r["event_id"], seen[key]} not in SEPARATE_ITEMS:
             errors.append(f"events {r['event_id']}: same company, day and type as {seen[key]}")
         seen[key] = r["event_id"]
     return errors

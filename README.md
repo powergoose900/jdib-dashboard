@@ -20,10 +20,18 @@ Every figure has a source and a date checked. Where nothing is published, the va
 - **Second reading:** set `second_check` to `matched` only after opening the source again and getting the same answer. Rows that are not matched stop publishing. Contracts taken from the ministry's lists are tested against its yearly totals instead.
 - **Corrections to the ministry's lists:** `data/contract_fixes.csv` holds the corporate numbers the ministry printed wrongly. The import stops if a correction no longer matches its line.
 - **Site:** `index.html` and `assets/`, with no build step or dependencies.
-- **Checks:** `python3 scripts/validate.py` runs on every change. A failed check stops publishing. It blocks missing sources, entries read once, incomplete checklists, invalid corporate numbers, possible duplicates, announced orders without an explanation, press amounts in totals, ratios that do not match their parts, changes that look like a slipped unit, and contract sums that miss the ministry's yearly totals. Overdue checks are shown but do not block.
+- **Checks:** `python3 scripts/validate.py` runs on every change. A failed check stops publishing. It blocks missing sources, entries read once, incomplete checklists, company news that was only searched for, invalid corporate numbers, possible duplicates, announced orders without an explanation, press amounts in totals, ratios that do not match their parts, changes that look like a slipped unit, and contract sums that miss the ministry's yearly totals. Overdue checks are shown but do not block.
 - **Local preview:** `python3 -m http.server`, then open http://localhost:8000.
 
 Figures from EDINET filings were selected and edited for this site. SIPRI figures are third-party estimates: Information from the Stockholm International Peace Research Institute (SIPRI), https://www.sipri.org.
+
+## Adding a month of news
+
+1. Open each company's own news list and read back, page by page, to the last date covered. A web search alone misses items.
+2. Read a defense trade list for the same period, such as the [J Defense News company page](https://j-defense.ikaros.jp/category/others/industries/), and search for each company's partners and customers. The other side sometimes announces first.
+3. For listed companies, check the results published that month.
+4. Add each item to `data/events.csv`. Keep near misses with `exclude` and a reason.
+5. In `data/source_checks.csv`, "Company announcements" is `found` only if the news list was read. The note must say so. Otherwise use `could not open`.
 
 ## Adding a month of contracts
 
