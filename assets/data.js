@@ -1,7 +1,7 @@
 // Loads the CSV files in data/ and exports rows back to CSV.
 export const FILES = {
   companies: 'Companies', facts: 'Facts', platforms: 'Systems and services', facilities: 'Facilities', subsidiaries: 'Defense subsidiaries', sector_shares: 'Sector shares', contracts: 'Contracts', contract_totals: 'ATLA yearly totals', contracts_withheld: 'Contracts with no named supplier',
-  people: 'People', shareholders: 'Shareholders', holding_reports: 'Large-shareholding reports', owners: 'Owners', relationships: 'Investors and joint companies', events: 'Events', source_checks: 'Source checklist', sources: 'Sources', issues: 'Monthly issues', documents: 'Essential documents',
+  people: 'People', shareholders: 'Shareholders', holding_reports: 'Large-shareholding reports', owners: 'Owners', relationships: 'Investors and joint companies', events: 'Events', source_checks: 'Source checklist', news_items: 'News lists, item by item', sources: 'Sources', issues: 'Monthly issues', documents: 'Essential documents',
 };
 
 export function parseCSV(text) {

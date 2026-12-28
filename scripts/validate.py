@@ -11,10 +11,11 @@ STATUS = {"published", "calculated", "classified", "N/A"}
 LIFECYCLE = {"Active", "In development", "Status not stated", "Ended"}
 DOMAINS = {"air", "land", "sea", "space", "cyber"}
 # Items on the same day about the same company that were checked and are two different things.
-SEPARATE_ITEMS = [{"E018", "E019"}, {"E021", "E048"}]
+SEPARATE_ITEMS = [{"E018", "E019"}, {"E021", "E048"}, {"E049", "E065"}]
 EVENT_TYPES = {"contract", "delivery or launch", "results", "partnership", "company change"}
 OWNER_KINDS = {"Company", "Fund or venture firm", "Government", "Joint company", "Person", "Employee or partner group"}
 SOURCE_TYPES = ["Ministry contract lists", "Official gazette", "Company announcements", "Financial filings", "Shareholder reports", "Press"]
+NEWS_DECISIONS = {"event", "about defense, not an event", "not about defense"}
 RESULTS = {"found", "checked and nothing found", "could not open", "not checked", "not applicable"}
 PROFILES = {"full", "short", "watchlist"}
 READ_TWICE = ["facts", "platforms", "facilities", "people", "shareholders", "relationships", "holding_reports", "subsidiaries", "contract_totals", "events", "contracts_announced"]
@@ -243,7 +244,7 @@ def check():
             errors.append(f"{where}: needs a decision and a reason")
         if r["decision"] == "include" and not (r["category"] and r["summary"] and r["event_type"] in EVENT_TYPES):
             errors.append(f"{where}: included without a category, type or summary")
-    return errors + checklist_errors(companies, ids) + second_read_errors() + identity_errors(companies) + twin_errors(contracts) + arithmetic_errors()
+    return errors + checklist_errors(companies, ids) + news_errors(company_ids) + second_read_errors() + identity_errors(companies) + twin_errors(contracts) + arithmetic_errors()
 
 
 def checklist_errors(companies, ids):
@@ -276,6 +277,30 @@ def checklist_errors(companies, ids):
             r = rows.get((c["company_id"], kind))
             if not r or (r["result"] == "not checked" and c["profile"] != "watchlist"):
                 errors.append(f"{c['company_id']}: {kind} not checked. Check it, or move the company to the watchlist")
+    return errors
+
+
+def news_errors(company_ids):
+    """Every item on a company's own news list needs a decision, so that a missed one shows."""
+    errors, count, events = [], {}, {r["event_id"]: r for r in read("events")}
+    first, last = min(r["covers_from"] for r in read("issues")), max(r["covers_to"] for r in read("issues"))
+    for i, r in enumerate(read("news_items"), start=2):
+        where, event = f"news_items line {i}", events.get(r["event_id"])
+        count[r["company_id"]] = count.get(r["company_id"], 0) + 1
+        if r["company_id"] not in company_ids or not r["title_en"]:
+            errors.append(f"{where}: unknown company or no title")
+        if not DAY.fullmatch(r["published"]) or not first <= r["published"] <= last:
+            errors.append(f"{where}: published outside the monthly reports")
+        if r["decision"] not in NEWS_DECISIONS:
+            errors.append(f"{where}: needs a decision")
+        if (r["decision"] == "event") != (event is not None and r["company_id"] in [event["company_id"], *event["also_company_ids"].split(";")]):
+            errors.append(f"{where}: an event needs a row about this company in events.csv, and other items have none")
+        if r["decision"] == "about defense, not an event" and not r["reason"]:
+            errors.append(f"{where}: say why it is not an event")
+    for r in read("source_checks"):
+        listed = r["source_type"] == "Company announcements" and r["result"] == "found"
+        if listed != r["news_items"].isdigit() or listed and int(r["news_items"]) != count.get(r["company_id"], 0):
+            errors.append(f"{r['company_id']}: {r['news_items'] or 'no count of'} items on the news list, but {count.get(r['company_id'], 0)} with a decision")
     return errors
 
 

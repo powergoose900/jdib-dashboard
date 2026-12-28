@@ -223,7 +223,7 @@ def main():
         else:
             sources.append(s)
     spare = max((int(i[1:]) for i in kept.values()), default=0)
-    used, found, withheld, review, missing, total = {}, [], {}, [], [], 0
+    used, found, withheld, unreadable, review, missing, total = {}, [], {}, {}, [], [], 0
     for name, url, office, method, when in catalogue(last):
         path = fetch(name, url, args.cache)
         if path is None:
@@ -251,6 +251,7 @@ def main():
                 continue
             if not row["date"] or not row["value"]:
                 review.append(f"{name} {row['where']}: no date or value: {row['title']}")
+                unreadable[who["company_id"]] = unreadable.get(who["company_id"], 0) + 1
                 continue
             if not who["company_id"] and key not in extra:
                 continue
@@ -294,6 +295,8 @@ def main():
         r["result"], r["source_id"] = ("found", mine[0]["source_id"]) if mine else ("checked and nothing found", "")
         if mine:
             r["note"] = f"{len(mine):,} contract{'s' * (len(mine) > 1)}, subsidiaries included. The latest was signed on {mine[0]['contract_date']}."
+            if r["company_id"] in unreadable:
+                r["note"] += f" The lists show {unreadable[r['company_id']]} more without a readable title or amount, so it is left out."
     write("source_checks", list(checklist[0]), checklist)
     print(f"{total} contracts read, {len(found)} kept, {len(used)} lists cited.")
     print(f"{len(missing)} lists not published:", ", ".join(missing))

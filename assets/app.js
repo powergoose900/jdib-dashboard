@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.10.1';
+const VERSION = '0.10.2';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -696,7 +696,7 @@ function company(id) {
     add('people', 'Executives and board', 'people', of('people'), h('p', { class: 'soft small' }, `A snapshot, not a live list. ${asOf ? `The latest date in the sources is ${asOf}.` : 'The sources give no date.'}`), table([{ t: 'Name', f: r => [r.subsidiary ? h('span', { class: 'ja' }, r.subsidiary) : null, r.name_en || h('span', { lang: 'ja' }, r.name_ja), r.name_en && r.name_ja && r.name_ja !== r.name_en ? h('span', { class: 'ja', lang: 'ja' }, r.name_ja) : null] }, { t: 'Role', f: r => val(r.role, name(r.name_en || r.name_ja), r) }, { t: 'As of', f: r => cap(r.as_of || 'undated') }], of('people'))),
     add('owners', 'Largest shareholders', 'shareholders', of('shareholders'), h('p', { class: 'small' }, c.ownership_note, ' ', h('a', { href: `#relationships-${id}` }, 'See owners and holdings as a map')), of('shareholders').length ? table([{ t: 'Shareholder', f: r => r.holder }, { t: 'Share, % of shares', n: 1, f: r => val(`${fmt(r.percent, 2)}%`, name(r.holder), r) }, { t: 'As of', f: r => r.as_of }], of('shareholders')) : null,
       of('holding_reports').length ? [h('h3', {}, 'Large-shareholding reports'), h('p', { class: 'soft small' }, 'Filed by holders of more than 5%. Latest report from each holder since 2023. Can include shares managed for clients.'), table([{ t: 'Filed by', f: r => r.filer }, { t: 'Share, % of shares', n: 1, f: r => val(pct(r.percent), name(r.filer), r) }, { t: 'As of', f: r => r.as_of }], of('holding_reports'))] : null),
-    add('checks', 'Sources checked', 'source-checks', of('source_checks'), h('p', { class: 'soft small' }, 'What was searched for this company, and when. A gap here means a gap in the page above.'), checkList(id)),
+    add('checks', 'Sources checked', 'source-checks', of('source_checks'), h('p', { class: 'soft small' }, 'What was searched for this company, and when. A gap here means a gap in the page above.'), checkList(id), newsList(id)),
     add('timeline', 'Timeline', 'timeline', timeline, timeline.length ? timeline.map(e => eventRow(e, false, id)) : h('p', {}, 'No defense items found in the months covered so far.')),
   ];
   return [
@@ -849,7 +849,7 @@ function documents() {
 
 // ---- Data and sources ----
 function data() {
-  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', source_checks: 'what was searched for each company, and when', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', holding_reports: 'reports by holders of more than 5%', owners: 'who the shareholders and investors are, and where they are based', relationships: 'investors and joint companies not in the shareholder lists', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
+  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', source_checks: 'what was searched for each company, and when', news_items: 'every item on the companies’ own news lists, and what was decided', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', holding_reports: 'reports by holders of more than 5%', owners: 'who the shareholders and investors are, and where they are based', relationships: 'investors and joint companies not in the shareholder lists', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
   return [
     h('h1', {}, 'Data and sources'),
     coverage(),
@@ -892,6 +892,12 @@ function checkList(id) {
   return table([{ t: 'Kind of source', f: r => r.source_type }, { t: 'Result', f: resultMark }, { t: 'Period covered', f: r => span(r) ? cap(span(r)) : h('span', { class: 'soft small' }, 'None') }, { t: 'Last checked', f: r => [r.last_checked, late(r) ? h('span', { class: 'ja' }, 'Overdue') : null] },
     { t: 'Newest source', f: r => db.source[r.source_id] ? h('a', { href: db.source[r.source_id].url, target: '_blank', rel: 'noopener' }, db.source[r.source_id].title) : h('span', { class: 'soft small' }, 'None') }, { t: 'Note', f: r => r.note }],
   db.source_checks.filter(r => r.company_id === id));
+}
+function newsList(id) {
+  const rows = db.news_items.filter(r => r.company_id === id), told = r => db.events.find(e => e.event_id === r.event_id);
+  return rows.length ? h('details', {}, h('summary', {}, `All ${plural(rows.length, 'item')} on the company’s news list, ${monthName(db.issues.map(i => i.issue).sort()[0])} to ${monthName(db.issues.map(i => i.issue).sort().at(-1))}`),
+    h('p', { class: 'soft small' }, 'Every item was sorted by its title, and opened if it could be about defense.'),
+    table([{ t: 'Published', s: r => r.published, f: r => r.published }, { t: 'Item', f: r => r.title_en }, { t: 'Decision', s: r => r.decision, f: r => told(r) ? h('a', { href: `#report-${told(r).issue}` }, told(r).decision === 'exclude' ? 'Left out of the report, with a reason' : 'In the monthly report') : [cap(r.decision), r.reason ? h('span', { class: 'ja' }, r.reason) : null] }], rows)) : null;
 }
 function checklist() {
   const by = {}, n = k => db.source_checks.filter(r => r.result === k).length, dates = db.source_checks.map(r => r.last_checked).sort();
