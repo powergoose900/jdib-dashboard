@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.10.4';
+const VERSION = '0.10.5';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -10,7 +10,7 @@ const LINE = 'Defense & Space share of revenue';
 // Fields for the "has data" filter and the coverage table: label -> does this row count?
 const MARGIN = 'Net profit margin', BACKLOG = 'Order backlog compared with yearly revenue', CAPEX = 'Capital spending compared with revenue';
 const SECTORS = ['air', 'land', 'sea', 'space', 'cyber'];
-const STATUS = ['Active', 'In development', 'Status not stated', 'Ended'];
+const STATUS = ['Active or on order', 'In development', 'Status not stated', 'Ended'];
 const FIELDS = {
   'Revenue': { file: 'facts', test: r => r.measure === 'Revenue' },
   'Defense share of revenue': { file: 'facts', test: r => r.measure === MOD || r.measure === LINE },
@@ -59,7 +59,7 @@ function show(title, r) {
       row('Period', [r.period_label ?? r.as_of, r.period_start && r.period_end && r.period_label !== r.period_end ? `(${r.period_start} to ${r.period_end})` : ''].join(' ').trim()),
       row('Date', r.contract_id && `${r.contract_date || r.fiscal_year} (${r.date_basis})`), row('Value', r.contract_id && r.value_jpy && `¥${Number(r.value_jpy).toLocaleString('en-US')}`), row('Share owned', r.share_text), row('Original amount', r.value_original), row('Method', r.method),
       row('Unit', r.unit === 'JPY million' ? 'Shown in billions of yen; stored in millions of yen' : r.unit),
-      row('Basis', r.basis), row('System status', r.lifecycle && `${r.lifecycle}. ${r.lifecycle_basis}`), row('Status last checked', r.lifecycle_checked), row('Map position', r.position_basis), row('Tax', r.tax_basis === 'as listed' ? 'As listed. Lists do not state it; two contracts we could compare include consumption tax.' : r.tax_basis), row('Note', r.footnote),
+      row('Basis', r.basis), row('System status', r.lifecycle && `${r.lifecycle}. ${r.lifecycle_basis}`), row('Status last checked', r.lifecycle_checked), row('Searched for its status', r.lifecycle_search), row('Map position', r.position_basis), row('Tax', r.tax_basis === 'as listed' ? 'As listed. Lists do not state it; two contracts we could compare include consumption tax.' : r.tax_basis), row('Note', r.footnote),
       row('Source', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)),
       also && also !== s ? row(r.lifecycle ? 'Status source' : r.contract_id ? 'Also announced' : 'Position source', h('a', { href: also.url, target: '_blank', rel: 'noopener' }, also.title)) : [],
       row('Where', r.location), row('Published', s.published + (s.date_note ? ` (${s.date_note.toLowerCase()})` : '')),
@@ -225,13 +225,13 @@ function tally(rows, key) {
   for (const p of rows) {
     if (p.lifecycle === 'Ended') continue;
     n[p[key]] ??= { value: 0, dev: 0, extra: 0 };
-    n[p[key]][{ Active: 'value', 'In development': 'dev' }[p.lifecycle] ?? 'extra'] += 1;
+    n[p[key]][{ 'Active or on order': 'value', 'In development': 'dev' }[p.lifecycle] ?? 'extra'] += 1;
   }
   return Object.entries(n).sort((a, b) => b[1].value - a[1].value || b[1].dev - a[1].dev || b[1].extra - a[1].extra);
 }
-const countKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'sq' }), 'Active'), h('span', {}, h('i', { class: 'sq b' }), 'In development'), h('span', {}, h('i', { class: 'sq open' }), 'Listed by the company, status not stated'));
+const countKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'sq' }), 'Active or on order'), h('span', {}, h('i', { class: 'sq b' }), 'In development'), h('span', {}, h('i', { class: 'sq open' }), 'Listed by the company, status not stated'));
 const byCategory = (rows, open) => h('div', {}, countKey(), expand(tally(rows, 'category'), 12, some => countChart(some.map(([name, n]) => ({ name, ...n, open: () => open(name) })), 'Systems and services by platform type')));
-const COUNTED = 'Each distinct system or service counts once. Numbers of units built are not shown. Active means a source says it is in use, in production, ordered, kept in repair under a ministry contract, or a service it now runs. Ships being built count as active. In development includes demonstrations and research contracts.';
+const COUNTED = 'Each distinct system or service counts once. Numbers of units built are not shown. “Active or on order” means a source says it is in use, in production, being built, ordered, kept in repair under a ministry contract, or now sold or provided. In development includes demonstrations and research contracts.';
 const siteKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'dot' }), 'Established'), h('span', {}, h('i', { class: 'dot new' }), 'Startup or newcomer'), h('span', {}, h('i', { class: 'dot plan' }), 'Planned'));
 function siteRows(rows) { return rows.map(f => ({ ...f, company: db.company[f.company_id].name_en, group: db.company[f.company_id].group })); }
 function openSites(list) {
@@ -282,7 +282,7 @@ function fieldPanel(list) {
   if (names.length < 2) return '';
   const facts = start.map(c => {
     const some = db.contracts.filter(x => x.company_id === c.company_id && listed(x)), known = m => newestFor([c], m).find(x => x.known), profit = known('Net profit');
-    return { c, name: c.name_en, count: some.length, value: worth(some) * 1000, revenue: !!known('Revenue'), profit: profit && profit.value > 0, reports: !!profit, share: known(MOD)?.value, active: inState(c.company_id, 'Active'), systems: db.platforms.filter(p => p.company_id === c.company_id && has(p) && p.lifecycle !== 'Ended').length,
+    return { c, name: c.name_en, count: some.length, value: worth(some) * 1000, revenue: !!known('Revenue'), profit: profit && profit.value > 0, reports: !!profit, share: known(MOD)?.value, active: inState(c.company_id, 'Active or on order'), systems: db.platforms.filter(p => p.company_id === c.company_id && has(p) && p.lifecycle !== 'Ended').length,
       bank: ownedBy(c.company_id).some(l => things[l.a].major), maker: ownedBy(c.company_id).some(l => things[l.a].category === 'Established') };
   });
   const row = (name, some) => ({ name, some, won: some.filter(x => x.count), shares: some.filter(x => x.share !== undefined).map(x => x.share) });
@@ -290,7 +290,7 @@ function fieldPanel(list) {
   const of = (some, test, base = () => true) => { const all = some.filter(base); return all.length ? `${all.filter(test).length} of ${all.length}` : 'None reported'; };
   const few = n => h('span', { class: 'soft small' }, n ? `Too few to compare (${n})` : 'None published'), sum = (some, k) => some.reduce((t, x) => t + x[k], 0), money = v => `¥${fmt(v, v < 10 ? 1 : 0)} million`;
   const cols = [{ t: 'Startup field', s: r => r.name, f: r => r === rest ? h('b', {}, r.name) : r.name }, { t: 'With a contract on ministry lists', f: r => of(r.some, x => x.count) },
-    { t: 'Total awards, middle company with a contract', f: r => r.won.length < FEW ? few(r.won.length) : money(middle(r.won.map(x => x.value))) }, { t: 'Systems that are active', f: r => `${sum(r.some, 'active')} of ${sum(r.some, 'systems')}` },
+    { t: 'Total awards, middle company with a contract', f: r => r.won.length < FEW ? few(r.won.length) : money(middle(r.won.map(x => x.value))) }, { t: 'Systems active or on order', f: r => `${sum(r.some, 'active')} of ${sum(r.some, 'systems')}` },
     { t: 'Publish revenue', f: r => of(r.some, x => x.revenue) }, { t: 'Made a profit, latest year', f: r => of(r.some, x => x.profit, x => x.reports) }, { t: 'Ministry share of revenue, middle company', f: r => r.shares.length < FEW ? few(r.shares.length) : `${fmt(middle(r.shares))}%` },
     { t: 'Major bank group among known owners', f: r => of(r.some, x => x.bank) }, { t: 'Backed by an established company tracked here', f: r => of(r.some, x => x.maker) }];
   const quiet = facts.filter(x => !x.count).map(x => ({ name: x.name, open: () => go(x.c) }));
@@ -393,7 +393,7 @@ function overview() {
     const shares = newestFor(list, MOD), known = shares.filter(x => x.known).sort((a, b) => b.value - a.value), news = issueEvents(issue).filter(e => about(e).some(id => ids.has(id)));
     out.replaceChildren(
       h('div', { class: 'tiles', role: 'status' }, tile(count('Established'), 'established company', 'established companies'), tile(count('Startup'), 'startup or newcomer', 'startups and newcomers'),
-        tile(systems.filter(p => p.lifecycle === 'Active').length, 'active system or service', 'active systems and services'), tile(systems.filter(p => p.lifecycle === 'In development').length, 'system in development', 'systems in development'), tile(db.facilities.filter(f => ids.has(f.company_id) && f.site_status === 'Operating').length, 'operating site mapped', 'operating sites mapped')),
+        tile(systems.filter(p => p.lifecycle === 'Active or on order').length, 'system or service active or on order', 'systems and services active or on order'), tile(systems.filter(p => p.lifecycle === 'In development').length, 'system in development', 'systems in development'), tile(db.facilities.filter(f => ids.has(f.company_id) && f.site_status === 'Operating').length, 'operating site mapped', 'operating sites mapped')),
       sizes(list),
       leadPanel(list),
       h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h2', {}, 'What they make: systems by platform type'), h('a', { href: '#platforms' }, 'See every system')),
@@ -432,7 +432,7 @@ function platforms() {
   const draw = () => {
     const rows = rowsNow(), per = tally(rows, 'company_id'), nothing = () => h('p', {}, 'No systems match these filters.');
     out.replaceChildren(
-      h('p', { class: 'soft', role: 'status' }, `${plural(rows.length, 'system or service', 'systems and services')}, ${rows.filter(p => p.lifecycle === 'Active').length} active, ${rows.filter(p => p.lifecycle === 'In development').length} in development`),
+      h('p', { class: 'soft', role: 'status' }, `${plural(rows.length, 'system or service', 'systems and services')}, ${rows.filter(p => p.lifecycle === 'Active or on order').length} active or on order, ${rows.filter(p => p.lifecycle === 'In development').length} in development`),
       h('div', { class: 'panel' }, h('h2', {}, 'Systems by platform type'), h('p', { class: 'soft small' }, `${COUNTED} Select a column to filter by it, and again to clear.`),
         tally(rows, 'category').length ? byCategory(rows, name => { core.category = core.category === name ? '' : name; route(); }) : nothing()),
       h('div', { class: 'panel' }, h('h2', {}, `Systems by company: ${core.category ? core.category.toLowerCase() : 'all platform types'}`),
@@ -619,7 +619,7 @@ function companies() {
         { t: 'Type', s: c => c.company_type, f: c => c.company_type },
         { t: 'Ownership', s: c => c.ownership_category, f: c => h('button', { class: 'val', onclick: () => show(`${c.name_en}: ownership`, { ...label(c), footnote: c.ownership_note }) }, c.ownership_category) },
         { t: 'Makes', f: c => c.makes },
-        ...[['Active', 'Active systems, count'], ['In development', 'Systems in development, count'], ['Status not stated', 'Listed by the company, status not stated, count']].map(([k, t]) => ({ t, n: 1, s: c => inState(c.company_id, k),
+        ...[['Active or on order', 'Active or on order, count'], ['In development', 'Systems in development, count'], ['Status not stated', 'Listed by the company, status not stated, count']].map(([k, t]) => ({ t, n: 1, s: c => inState(c.company_id, k),
           f: c => { const n = inState(c.company_id, k); return n ? h('button', { class: 'link', 'aria-label': `${c.name_en}: ${n}, ${k.toLowerCase()}`, onclick: () => { only({ companies: [c.company_id] }); sys.lifecycle = k; location.hash = 'platforms'; } }, String(n)) : '0'; } })),
         { t: 'Revenue, ¥\u00a0billion', n: 1, s: c => figure(c, 'Revenue'), f: c => cell(c, 'Revenue', bn) },
         { t: 'Ministry of Defense share, % of revenue', n: 1, s: c => figure(c, MOD), f: c => cell(c, MOD, r => `${fmt(r.value_num)}%`) },
@@ -629,7 +629,7 @@ function companies() {
   const search = h('input', { id: 'f-q', type: 'search', placeholder: 'English or 日本語', oninput: e => { extra.q = e.target.value; draw(); } });
   search.value = extra.q;
   const exportRows = () => rowsNow().map(c => {
-    const o = { ...c, active_systems_count: inState(c.company_id, 'Active'), in_development_systems_count: inState(c.company_id, 'In development'), status_not_stated_systems_count: inState(c.company_id, 'Status not stated'), defense_subsidiaries: subsOf(c.company_id).map(x => x.name_en).join('; ') };
+    const o = { ...c, active_systems_count: inState(c.company_id, 'Active or on order'), in_development_systems_count: inState(c.company_id, 'In development'), status_not_stated_systems_count: inState(c.company_id, 'Status not stated'), defense_subsidiaries: subsOf(c.company_id).map(x => x.name_en).join('; ') };
     for (const [k, m] of [['revenue_jpy_million', 'Revenue'], ['ministry_of_defense_share_pct', MOD]]) {
       const r = pick(c.company_id, m), s = r && db.source[r.source_id];
       Object.assign(o, { [k]: r && has(r) ? r.value_num : 'N/A', [`${k}_period`]: r?.period_label ?? '', [`${k}_na_reason`]: r?.na_reason ?? '', [`${k}_footnote`]: r?.footnote ?? '', [`${k}_source`]: s?.url ?? '', [`${k}_source_date`]: s?.published ?? '' });
@@ -859,7 +859,7 @@ function data() {
         ['Defense & Space share', 'the company’s own Defense & Space revenue divided by company revenue. Calculated here, and it includes space.'],
         ['Contract award', 'the full value of a contract in the year it was signed. It is not revenue and is not added to revenue.'],
         ['Contract lists', 'read from the ministry’s own files and matched by corporate number. Values are as listed.'],
-        ['Active system', 'a source says it is in use, in production, ordered, or a service it now runs. “Status not stated” means the company lists it but no source found says so.'],
+        ['Active or on order', 'a source says it is in use, in production, being built, ordered, kept in repair under a ministry contract, or now sold or provided. “Status not stated” means the company lists it but no source found says so. Select its name to see what was searched.'],
         ['System count', 'distinct systems and services, not units built. Different versions named separately by the company count separately.'],
         ['Sector of a system', 'where it is used from. A missile fired from an aircraft counts as air. Cyber covers software, networks and computing.'],
         ['Established or startup', 'established companies come from the top of the ATLA central procurement ranking. Startups and newcomers are chosen by the strength of their defense contracts.'],

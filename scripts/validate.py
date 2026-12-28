@@ -9,7 +9,7 @@ from pathlib import Path
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data"
 REASONS = {"not disclosed", "not found", "source not readable", "not applicable"}
 STATUS = {"published", "calculated", "classified", "N/A"}
-LIFECYCLE = {"Active", "In development", "Status not stated", "Ended"}
+LIFECYCLE = {"Active or on order", "In development", "Status not stated", "Ended"}
 DOMAINS = {"air", "land", "sea", "space", "cyber"}
 # Items on the same day about the same company that were checked and are two different things.
 SEPARATE_ITEMS = [{"E018", "E019"}, {"E021", "E048"}, {"E049", "E065"}]
@@ -124,6 +124,8 @@ def check():
             errors.append(f"{where}: needs a category, a type and a reason for its lifecycle")
         if r["lifecycle_source_id"] not in ids:
             errors.append(f"{where}: no source for its lifecycle")
+        if r["lifecycle"] == "Status not stated" and not (r["lifecycle_search"] and r["lifecycle_checked"]):
+            errors.append(f"{where}: say what was searched for its status, and when")
         if (r["company_id"], r["name_en"]) in names:
             errors.append(f"{where}: repeats {r['name_en']!r}, which would count it twice")
         names.add((r["company_id"], r["name_en"]))
@@ -321,7 +323,7 @@ def overdue():
 
 
 def outdated_statuses():
-    """A system that is not yet Active needs another look whenever the ministry orders something with its name."""
+    """A system that is not yet active or on order needs another look whenever the ministry orders something with its name."""
     errors, plain = [], lambda text: unicodedata.normalize("NFKC", text).upper()
     orders = sorted((c for c in read("contracts") if c["customer"] == "ATLA central procurement"), key=lambda c: (c["contract_date"], c["contract_id"]))
     for r in read("platforms"):
