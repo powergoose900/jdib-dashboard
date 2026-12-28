@@ -3,6 +3,7 @@ import csv
 import datetime
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data"
@@ -21,6 +22,7 @@ PROFILES = {"full", "short", "watchlist"}
 READ_TWICE = ["facts", "platforms", "facilities", "people", "shareholders", "relationships", "holding_reports", "subsidiaries", "contract_totals", "events", "contracts_announced"]
 COPIES = {"press", "third-party copy"}
 OVERDUE_DAYS = 45
+STATUS_DAYS = 365  # a system's status is looked at again after a year
 DATE = re.compile(r"\d{4}(-\d{2}(-\d{2})?)?")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 VALUES = {  # columns that hold the row's value
@@ -249,7 +251,7 @@ def check():
             errors.append(f"{where}: needs a decision and a reason")
         if r["decision"] == "include" and not (r["category"] and r["summary"] and r["event_type"] in EVENT_TYPES):
             errors.append(f"{where}: included without a category, type or summary")
-    return errors + checklist_errors(companies, ids) + news_errors(company_ids) + second_read_errors() + identity_errors(companies) + twin_errors(contracts) + arithmetic_errors()
+    return errors + checklist_errors(companies, ids) + news_errors(company_ids) + outdated_statuses() + second_read_errors() + identity_errors(companies) + twin_errors(contracts) + arithmetic_errors()
 
 
 def checklist_errors(companies, ids):
@@ -311,7 +313,25 @@ def news_errors(company_ids):
 
 def overdue():
     limit = f"{datetime.date.today() - datetime.timedelta(days=OVERDUE_DAYS)}"
-    return [f"{r['company_id']}: {r['source_type']} last checked {r['last_checked']}" for r in read("source_checks") if r["result"] != "not applicable" and r["last_checked"] < limit]
+    late = [f"{r['company_id']}: {r['source_type']} last checked {r['last_checked']}" for r in read("source_checks") if r["result"] != "not applicable" and r["last_checked"] < limit]
+    limit = f"{datetime.date.today() - datetime.timedelta(days=STATUS_DAYS)}"
+    dates = {s["source_id"]: s["checked"] if s["published"] == "undated" else s["published"] for s in read("sources")}
+    return late + [f"{r['company_id']}: status of {r['system_id']} {r['name_en']} rests on a source from {dates[r['lifecycle_source_id']]} and was not checked again"
+                   for r in read("platforms") if r["status"] != "N/A" and r["lifecycle"] != "Ended" and max(dates[r["lifecycle_source_id"]], r["lifecycle_checked"]) < limit]
+
+
+def outdated_statuses():
+    """A system that is not yet Active needs another look whenever the ministry orders something with its name."""
+    errors, plain = [], lambda text: unicodedata.normalize("NFKC", text).upper()
+    orders = sorted((c for c in read("contracts") if c["customer"] == "ATLA central procurement"), key=lambda c: (c["contract_date"], c["contract_id"]))
+    for r in read("platforms"):
+        words = [plain(w) for w in r["contract_words"].split(";") if w]
+        if r["lifecycle"] not in ("In development", "Status not stated"):
+            continue
+        named = [c["contract_id"] for c in orders if c["company_id"] == r["company_id"] and any(w in plain(c["title_ja"]) for w in words)]
+        if (named[-1] if named else "") != r["newest_contract"]:
+            errors.append(f"platforms {r['system_id']} {r['name_en']} is {r['lifecycle']!r}, but the newest order naming it is {named[-1] if named else 'none'}. Check the status, then update newest_contract")
+    return errors
 
 
 def second_read_errors():

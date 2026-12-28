@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.10.3';
+const VERSION = '0.10.4';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -59,7 +59,7 @@ function show(title, r) {
       row('Period', [r.period_label ?? r.as_of, r.period_start && r.period_end && r.period_label !== r.period_end ? `(${r.period_start} to ${r.period_end})` : ''].join(' ').trim()),
       row('Date', r.contract_id && `${r.contract_date || r.fiscal_year} (${r.date_basis})`), row('Value', r.contract_id && r.value_jpy && `¥${Number(r.value_jpy).toLocaleString('en-US')}`), row('Share owned', r.share_text), row('Original amount', r.value_original), row('Method', r.method),
       row('Unit', r.unit === 'JPY million' ? 'Shown in billions of yen; stored in millions of yen' : r.unit),
-      row('Basis', r.basis), row('System status', r.lifecycle && `${r.lifecycle}. ${r.lifecycle_basis}`), row('Map position', r.position_basis), row('Tax', r.tax_basis === 'as listed' ? 'As listed. Lists do not state it; two contracts we could compare include consumption tax.' : r.tax_basis), row('Note', r.footnote),
+      row('Basis', r.basis), row('System status', r.lifecycle && `${r.lifecycle}. ${r.lifecycle_basis}`), row('Status last checked', r.lifecycle_checked), row('Map position', r.position_basis), row('Tax', r.tax_basis === 'as listed' ? 'As listed. Lists do not state it; two contracts we could compare include consumption tax.' : r.tax_basis), row('Note', r.footnote),
       row('Source', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)),
       also && also !== s ? row(r.lifecycle ? 'Status source' : r.contract_id ? 'Also announced' : 'Position source', h('a', { href: also.url, target: '_blank', rel: 'noopener' }, also.title)) : [],
       row('Where', r.location), row('Published', s.published + (s.date_note ? ` (${s.date_note.toLowerCase()})` : '')),
@@ -231,7 +231,7 @@ function tally(rows, key) {
 }
 const countKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'sq' }), 'Active'), h('span', {}, h('i', { class: 'sq b' }), 'In development'), h('span', {}, h('i', { class: 'sq open' }), 'Listed by the company, status not stated'));
 const byCategory = (rows, open) => h('div', {}, countKey(), expand(tally(rows, 'category'), 12, some => countChart(some.map(([name, n]) => ({ name, ...n, open: () => open(name) })), 'Systems and services by platform type')));
-const COUNTED = 'Each distinct system or service counts once. Numbers of units built are not shown. Active means a source says it is in use, in production, ordered, or a service it now runs. In development includes demonstrations and research contracts.';
+const COUNTED = 'Each distinct system or service counts once. Numbers of units built are not shown. Active means a source says it is in use, in production, ordered, kept in repair under a ministry contract, or a service it now runs. Ships being built count as active. In development includes demonstrations and research contracts.';
 const siteKey = () => h('div', { class: 'key' }, h('span', {}, h('i', { class: 'dot' }), 'Established'), h('span', {}, h('i', { class: 'dot new' }), 'Startup or newcomer'), h('span', {}, h('i', { class: 'dot plan' }), 'Planned'));
 function siteRows(rows) { return rows.map(f => ({ ...f, company: db.company[f.company_id].name_en, group: db.company[f.company_id].group })); }
 function openSites(list) {
