@@ -7,6 +7,8 @@ corporate_number,company_id,subsidiary,name_ja
 1010701015344,mhi,MHI Air-Conditioning & Refrigeration,三菱重工冷熱
 7020001122660,mhi,MHI Transportation & Construction Engineering,三菱重工交通・建設エンジニアリング
 4310001003520,mhi,MHI Oceanics,エムエイチアイオーシャニクス
+6180001051878,mhi,Diamond Air Service,ダイヤモンドエアサービス
+6010801030899,mhi,Logisnext Tokyo,ロジスネクスト東京
 4010001008772,melco,,三菱電機
 7010701017021,melco,Mitsubishi Electric Defense & Space Technologies,三菱電機ディフェンス＆スペーステクノロジーズ
 9010401028746,melco,Mitsubishi Electric Software,三菱電機ソフトウエア
@@ -26,11 +28,13 @@ corporate_number,company_id,subsidiary,name_ja
 7010601022674,nec,NEC Solution Innovators,ＮＥＣソリューションイノベータ
 6010001120410,nec,Cyber Defense Institute,サイバーディフェンス研究所
 3010401094918,nec,NEC Security,NECセキュリティ
+2011001017526,nec,Japan Aviation Electronics,日本航空電子工業
 1020001071491,fujitsu,,富士通
 7020001077145,fujitsu,Fujitsu Network Solutions,富士通ネットワークソリューションズ
 9020001070098,fujitsu,Fujitsu Defense & National Security,富士通ディフェンス＆ナショナルセキュリティ
 8010401056384,fujitsu,FSAS Technologies,エフサステクノロジーズ
 8010401050783,fujitsu,Fujitsu Research Institute,富士通総研
+9010401053868,fujitsu,G-Search,ジー・サーチ
 4010001189902,synspective,,Synspective
 5011001108999,infostellar,,インフォステラ
 2290002030634,qps,QPS Institute,ＱＰＳ研究所

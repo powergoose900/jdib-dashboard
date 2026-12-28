@@ -172,6 +172,9 @@ def check():
     for i, r in enumerate(read("subsidiaries"), start=2):
         if r["status"] != "N/A" and (not r["country"] or bool(r["owned_pct"]) != (r["owned_source_id"] in ids)):
             errors.append(f"subsidiaries line {i}: needs a country, and a source for the share owned")
+        if r["until"] and (not DAY.fullmatch(r["until"]) or not r["footnote"] or r["owned_pct"]):
+            errors.append(f"subsidiaries line {i}: a former subsidiary needs its last day and a footnote, and no share owned")
+    until = {(r["company_id"], r["name_en"]): r["until"] for r in read("subsidiaries") if r["until"]}
 
     contracts = read("contracts")
     seen = set()
@@ -180,6 +183,8 @@ def check():
         if r["contract_id"] in seen:
             errors.append(f"{where}: repeats {r['contract_id']}")
         seen.add(r["contract_id"])
+        if r["contract_date"] > until.get((r["company_id"], r["subsidiary"]), "9999"):
+            errors.append(f"{where}: signed after {r['subsidiary']} left the group")
         if not r["title_en"] and not r["title_ja"]:
             errors.append(f"{where}: no title")
         if r["contract_date"]:

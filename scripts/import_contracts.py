@@ -4,18 +4,24 @@
     pip install openpyxl pdfplumber
     python3 scripts/import_contracts.py --to 2026-10 --cache ~/atla-cache
 
-Reads four things:
+Reads these:
   - the ministry's monthly lists, downloaded into the cache folder once each
   - data/contractors.csv: corporate numbers of the companies to look for
   - data/contracts_announced.csv: contracts known only from the companies
   - data/contract_titles.csv: English titles, keyed by the Japanese title
   - data/contract_fixes.csv: rows where the ministry printed a wrong corporate number
+  - data/contracts_set_aside.csv: rows that show a tracked company's name but are not its contracts
 
 Writes data/contracts.csv, data/contracts_withheld.csv and the list entries in
 data/sources.csv. Rows are matched by corporate number, never by a similar
 name. Anything doubtful is printed for review and left out. After checking such
 a row by hand, add it to data/contract_fixes.csv to keep it. A company with no
 number in contractors.csv is only looked for by name, and its rows are printed.
+
+Where an agent signed (三菱重工業株式会社 代理 株式会社ヨネイ), the ministry prints the
+agent's number, so the company named before 代理 is used. Every row is then
+searched for the tracked names. The import stops if one appears on a row that
+was neither added nor set aside.
 """
 import argparse, csv, datetime, json, re, sys, time, unicodedata, urllib.error, urllib.request
 from pathlib import Path
@@ -40,6 +46,7 @@ OFFICE = {
 }
 # FY2024 internal bureau files whose names carry a date
 DATED = {(2024, 4): "_20240628", (2024, 5): "_20240709", (2024, 6): "_20240809"}
+AGENTS = {"株式会社ヨネイ": "Yonei (株式会社ヨネイ)"}
 FIELDS = ["contract_id", "company_id", "subsidiary", "contract_date", "date_basis", "fiscal_year", "title_en", "title_ja",
           "customer", "role", "method", "value_jpy", "tax_basis", "value_original", "status", "na_reason", "footnote",
           "source_id", "location", "announced_source_id", "counts_toward_total", "second_check"]
@@ -210,6 +217,10 @@ def main():
     by_number = {c["corporate_number"]: c for c in contractors if c["corporate_number"]}
     by_name = {tight(c["name_ja"]): c for c in contractors}
     company_name = lambda party: re.sub(r"^(株式会社|\(株\))|(株式会社|\(株\)).*$", "", tight(party.split("\n")[0]))
+    until = {(s["company_id"], s["name_en"]): s["until"] for s in read("subsidiaries") if s["until"]}
+    plain = lambda name: re.sub(r"株式会社|\(株\)", "", tight(name)).upper()
+    tracked = {plain(r["name_ja"]) for f in ("companies", "subsidiaries", "contractors") for r in read(f) if r["company_id"] and r["name_ja"]}
+    aside = {a["contract_id"]: a["contractor_ja"] for a in read("contracts_set_aside")}
     english = {t["title_ja"]: t["title_en"] for t in read("contract_titles")}
     announced = read("contracts_announced")
     extra = {a["matches"]: a for a in announced if a["matches"]}
@@ -223,7 +234,7 @@ def main():
         else:
             sources.append(s)
     spare = max((int(i[1:]) for i in kept.values()), default=0)
-    used, found, withheld, unreadable, review, missing, total = {}, [], {}, {}, [], [], 0
+    used, found, withheld, unreadable, review, missing, total, skipped = {}, [], {}, {}, [], [], 0, []
     for name, url, office, method, when in catalogue(last):
         path = fetch(name, url, args.cache)
         if path is None:
@@ -243,9 +254,22 @@ def main():
                 w[1] += row["value"] or 0
                 continue
             who, named = by_number.get(row["number"]), by_name.get(company_name(row["party"]))
+            principal, _, agent = tight(row["party"]).partition("代理")
+            signed_by = ""
+            if agent and company_name(principal) in by_name:
+                who = named = by_name[company_name(principal)]
+                agent = re.match(r'(株式会社)?.+?(?=東京都|北海道|大阪府|京都府|.{2,3}県|株式会社|$)(株式会社)?', agent)[0]
+                signed_by = f"Signed for the company by an agent, {AGENTS.get(agent, agent)}."
             if who is None and named and named["corporate_number"] and len(row["number"]) != 13:
                 who = named
+            if who and row["date"] > until.get((who["company_id"], who["subsidiary"]), "9999"):
+                continue  # signed after the company was sold
             if who is None:
+                if key in aside:
+                    if aside.pop(key) not in tight(row["party"]):
+                        sys.exit(f"{key} no longer matches its line in contracts_set_aside.csv.")
+                elif any(name_ja in tight(row["party"]).upper() for name_ja in tracked):
+                    skipped.append(f"{key} {row['where']}: {tight(row['party'])}, {row['number']}: {row['title']}, {row['value']}")
                 if named:
                     review.append(f"{name} {row['where']}: {company_name(row['party'])} has another company's number {row['number']}: {row['title']}, {row['value']}")
                 continue
@@ -268,11 +292,15 @@ def main():
             found.append({"contract_id": key, "company_id": who["company_id"], "subsidiary": who["subsidiary"], "contract_date": row["date"], "date_basis": "signed",
                           "fiscal_year": year_of(row["date"]), "title_en": press.get("title_en") or english.get(row["title"], ""), "title_ja": row["title"], "customer": office, "role": "prime",
                           "method": method, "value_jpy": row["value"], "tax_basis": "as listed", "value_original": "", "status": "published", "na_reason": "",
-                          "footnote": press.get("footnote", "") or (fix["footnote"] if fix else ""), "source_id": used[name], "location": row["where"], "announced_source_id": press.get("source_id", ""), "counts_toward_total": "yes"})
+                          "footnote": press.get("footnote", "") or (fix["footnote"] if fix else signed_by), "source_id": used[name], "location": row["where"], "announced_source_id": press.get("source_id", ""), "counts_toward_total": "yes"})
     for a in announced:
         if a["matches"]:
             continue
         found.append({**{f: a.get(f, "") for f in FIELDS}, "method": "Company announcement", "fiscal_year": a["fiscal_year"] or year_of(a["contract_date"])})
+    if skipped:
+        sys.exit("\n  ".join(["These rows show a tracked name but were not added. Add the company to contractors.csv, or the row to contracts_set_aside.csv:", *skipped]))
+    if aside:
+        sys.exit(f"Rows set aside that match nothing in the lists: {list(aside)}")
     if fixes:
         sys.exit(f"Corrections that match nothing in the lists: {list(fixes)}")
     if extra:

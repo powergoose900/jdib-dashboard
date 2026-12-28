@@ -1,5 +1,5 @@
 company_id,source_type,result,covers_from,covers_to,last_checked,note,source_id,news_items
-mhi,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"997 contracts, subsidiaries included. The latest was signed on 2026-10-29.",L302,
+mhi,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"1,085 contracts, subsidiaries included. The latest was signed on 2026-10-29.",L302,
 mhi,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S344,
 mhi,Company announcements,found,2026-09-01,2026-12-24,2026-12-28,The company’s news list was read from 2026-09-01 to 2026-12-24.,S171,50
 mhi,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S001,
@@ -29,13 +29,13 @@ khi,Company announcements,found,2026-09-01,2026-12-24,2026-12-28,The company’s
 khi,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S099,
 khi,Shareholder reports,found,,2026-12-27,2026-12-27,,S246,
 khi,Press,found,2026-09-01,2026-12-28,2026-12-28,,S157,
-nec,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"970 contracts, subsidiaries included. The latest was signed on 2026-10-29.",L300,
+nec,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"973 contracts, subsidiaries included. The latest was signed on 2026-10-29.",L300,
 nec,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S345,
 nec,Company announcements,found,2026-09-07,2026-12-15,2026-12-28,"The company’s news list was read from 2026-09-07 to 2026-12-15. This was the English list, which leaves out some releases.",S169,21
 nec,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S113,
 nec,Shareholder reports,found,,2026-12-27,2026-12-27,,S247,
 nec,Press,found,2026-09-01,2026-12-28,2026-12-28,,S162,
-fujitsu,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"518 contracts, subsidiaries included. The latest was signed on 2026-10-29. The lists show 1 more without a readable title or amount, so it is left out.",L302,
+fujitsu,Ministry contract lists,found,2023-04-01,2026-10-31,2026-12-28,"521 contracts, subsidiaries included. The latest was signed on 2026-10-29. The lists show 1 more without a readable title or amount, so it is left out.",L302,
 fujitsu,Official gazette,found,2025-04-01,2026-12-22,2026-12-28,,S344,
 fujitsu,Company announcements,could not open,2026-09-01,2026-12-28,2026-12-28,"The company’s news list showed only items from 2026-12-14 on. The web was searched instead, so an item could be missing.",S161,
 fujitsu,Financial filings,found,,2026-03-31,2026-12-26,Annual report or results.,S117,

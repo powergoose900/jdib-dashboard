@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.10.2';
+const VERSION = '0.10.3';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -473,7 +473,7 @@ function links() {
   const group = Object.fromEntries(db.owners.filter(o => o.group_owner).map(o => [o.owner, o.group_owner]));
   for (const o of db.owners) if (!o.group_owner) things[o.owner] = { id: o.owner, name: o.owner, ja: o.name_ja, category: [MAJOR, HOUSE].includes(o.finance) ? o.finance : 'Outside', major: o.finance === MAJOR, type: o.finance || o.kind, place: where(o.country), country: o.country, basis: o };
   const add = (name, b, type, share, given) => { const a = group[name] ?? name, row = a === name ? given : { ...given, named: name }; if (seen.has(`${a}|${b}`)) return; seen.add(`${a}|${b}`); allLinks.push({ a, b, type, share, row, sub: type === 'Subsidiary', known: share !== '' }); };
-  const subs = db.subsidiaries.filter(has);
+  const subs = db.subsidiaries.filter(x => has(x) && !x.until);
   for (const x of subs) if (!x.linked_company_id) things[x.name_en] = { id: x.name_en, name: x.name_en, ja: x.name_ja, category: 'Subsidiary', type: 'Subsidiary', place: where(x.country), country: x.country, parent: x.company_id };
   for (const x of subs) add(subs.some(y => y.company_id === x.company_id && y.name_en === x.held_through) ? x.held_through : x.company_id, x.linked_company_id || x.name_en, 'Subsidiary', x.owned_pct, { ...x, source_id: x.owned_source_id || x.source_id, location: x.owned_source_id && x.owned_source_id !== x.source_id ? '' : x.location });
   for (const x of db.shareholders) if (x.owner) add(x.owner, x.company_id, 'Shareholder', x.percent, x);
@@ -732,7 +732,7 @@ function subsidiaries(id, name) {
   const num = (x, k, f) => x[k] ? val(f(+x[k]), `${x.name_en}: ${k === 'employees' ? 'employees' : 'revenue'}`, { ...x, period_label: k === 'employees' ? x.as_of : x.revenue_period }) : h('span', { class: 'soft small' }, 'Not found');
   return h('div', {}, h('p', { class: 'soft small' }, 'Subsidiaries that a source ties to defense or government security. Their revenue and employees are already part of the parent company’s figures, so nothing here is added to totals.'),
     h('p', { class: 'note' }, SUBS_RULE), table([{ t: 'Subsidiary', s: x => x.name_en, f: x => [val(x.name_en, x.name_en, x), x.name_ja ? h('span', { class: 'ja', lang: 'ja' }, x.name_ja) : null, db.company[x.linked_company_id] ? h('span', { class: 'ja' }, 'Has its own page: ', link(db.company[x.linked_company_id])) : null] },
-      { t: 'Owned, % of shares', n: 1, f: x => x.owned_pct ? `${fmt(x.owned_pct, 0)}%` : h('span', { class: 'soft small' }, 'Not found') }, { t: 'What it does', f: x => x.role }, { t: 'Where', f: x => x.place }, { t: 'Established', f: x => x.established || h('span', { class: 'soft small' }, 'Not found') },
+      { t: 'Owned, % of shares', n: 1, f: x => x.until ? h('span', { class: 'soft small' }, `Former, to ${x.until}`) : x.owned_pct ? `${fmt(x.owned_pct, 0)}%` : h('span', { class: 'soft small' }, 'Not found') }, { t: 'What it does', f: x => x.role }, { t: 'Where', f: x => x.place }, { t: 'Established', f: x => x.established || h('span', { class: 'soft small' }, 'Not found') },
       { t: 'Employees, people', n: 1, f: x => num(x, 'employees', v => v.toLocaleString('en-US')) }, { t: 'Revenue, ¥\u00a0billion', n: 1, f: x => [num(x, 'revenue_jpy_million', v => bnText(v / 1000)), x.revenue_period ? h('span', { class: 'ja' }, x.revenue_period) : null] }, { t: 'On this page', f: x => { const l = linked(x); return l.length ? l : h('span', { class: 'soft small' }, 'Nothing yet'); } }], list));
 }
 // Three quick reads on finances and capacity, using whichever figures the company publishes.
