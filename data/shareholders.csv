@@ -180,3 +180,13 @@ oki,7,Meiji Yasuda Life (明治安田生命),Meiji Yasuda Life,1.61,2026-03-31,p
 oki,8,BNP Paribas Luxembourg,,1.42,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S433,p.40,matched
 oki,9,JPM 385781,,1.41,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S433,p.40,matched
 oki,10,DFA International Small Cap Value Portfolio,DFA International Small Cap Value Portfolio,1.29,2026-03-31,published,,S433,p.40,matched
+sojitz,1,Master Trust Bank of Japan (trust account),,15.10,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S502,p.62,matched
+sojitz,2,Custody Bank of Japan (trust account),,7.44,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S502,p.62,matched
+sojitz,3,Nomura Trust and Banking (investment trust account),,2.20,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S502,p.62,matched
+sojitz,4,State Street 505001,,1.97,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S502,p.62,matched
+sojitz,5,State Street 505103,,1.46,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S502,p.62,matched
+sojitz,6,JPM 385781,,1.43,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S502,p.62,matched
+sojitz,7,Japan Securities Finance (日本証券金融),Japan Securities Finance,1.40,2026-03-31,published,,S502,p.62,matched
+sojitz,8,Goldman Sachs Japan (BNYM account),,1.16,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S502,p.62,matched
+sojitz,9,JPMorgan Securities,,1.14,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S502,p.62,matched
+sojitz,10,Custody Bank of Japan (trust account 4),,1.05,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S502,p.62,matched

@@ -70,6 +70,14 @@ corporate_number,company_id,subsidiary,name_ja
 7010001064648,docomobiz,,NTTドコモビジネス
 8020001076641,jmu,,ジャパンマリンユナイテッド
 4130001044153,jmu,JMU Defense Systems,JMUディフェンスシステムズ
+5010401049977,sojitz,,双日
+9010401021742,sojitz,Sojitz Aerospace,双日エアロスペース
+1010401002840,itcav,,伊藤忠アビエーション
+1010001020185,sumisho,,住商エアロシステム
+4010001133876,eneos,,ENEOS
+4010401036687,eneos,ENEOS Sun-Energy,ENEOSサンエナジー
+6011101114814,trisat,,トライサット・コンステレーション
+4010001263624,mmt,,マルチモーダル・トランスポート
 4010001189902,synspective,,Synspective
 5011001108999,infostellar,,インフォステラ
 2290002030634,qps,QPS Institute,ＱＰＳ研究所
@@ -82,7 +90,6 @@ corporate_number,company_id,subsidiary,name_ja
 6010401175698,sakana,,Ｓａｋａｎａ ＡＩ
 1010001159494,pfn,,Preferred Networks
 8010001222262,pfn,Preferred Robotics,Preferred Robotics
-6011101114814,,Tri-Sat Constellation,トライサット・コンステレーション
 8010801024800,hama,,ハマ
 2011001149385,airkamuy,,ＡｉｒＫａｍｕｙ
 7010001260676,jisda,,ＪＩＳＤＡ

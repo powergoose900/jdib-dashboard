@@ -1,7 +1,7 @@
 owner,owned,percent,as_of,status,na_reason,footnote,source_id,location,second_check
-SKY Perfect JSAT,Tri-Sat Constellation,45.0,2026-03-31,published,,Tri-Sat runs the Ministry of Defense satellite image project. Share of voting rights.,S229,p.7,matched
-melco,Tri-Sat Constellation,45.0,2026-02-20,published,,Share given in the founders’ release.,S021,,matched
-Mitsui & Co.,Tri-Sat Constellation,10.0,2026-02-20,published,,Share given in the founders’ release.,S021,,matched
+SKY Perfect JSAT,trisat,45.0,2026-03-31,published,,Tri-Sat runs the Ministry of Defense satellite image project. Share of voting rights.,S229,p.7,matched
+melco,trisat,45.0,2026-02-20,published,,Share given in the founders’ release.,S021,,matched
+Mitsui & Co.,trisat,10.0,2026-02-20,published,,Share given in the founders’ release.,S021,,matched
 SKY Perfect JSAT,Space Compass,50.0,2026-03-31,published,,Share of voting rights.,S229,p.7,matched
 NTT,Space Compass,50.0,2022-04-26,published,,As planned when the joint venture was announced.,S230,,matched
 SKY Perfect JSAT,astroscale,,2026-06-05,N/A,not disclosed,"Bought 462,600 new shares. The release does not give a percentage.",S236,,not repeated
@@ -115,3 +115,13 @@ NTT,NTT Docomo,100,2026-03-31,published,,,S434,p.8,matched
 Imabari Shipbuilding,jmu,60,2026-01-05,published,,,S430,,matched
 JFE Holdings,jmu,20,2026-01-05,published,,,S430,,matched
 ihi,jmu,20,2026-03-31,published,,,S413,p.11,matched
+ITOCHU,itcav,100,2026-04,published,,,S512,,matched
+Sumitomo Corporation,sumisho,100,2026-03-31,published,,,S519,,matched
+ENEOS Holdings,eneos,100,2026-03-31,published,,,S528,p.7,matched
+sojitz,mmt,,2026-04-22,N/A,not disclosed,Leads the group that won the contract. The ministry’s rules say the leader invests in the operating company. Shares are not published.,S539,p.3,not repeated
+Nippon Express,mmt,,2026-04-22,N/A,not disclosed,Named as a member of the group that won the contract. The ministry’s rules say such members invest in the operating company. Shares are not published.,S539,p.3,not repeated
+Iki-Tsushima Ferry,mmt,,2026-04-22,N/A,not disclosed,"Named as a member of the group that won the contract. The ministry’s rules say such members invest in the operating company. Shares are not published. English spelling is ours, from the Japanese name.",S539,p.3,not repeated
+Kato Kaiun,mmt,,2026-04-22,N/A,not disclosed,"Named as a member of the group that won the contract. The ministry’s rules say such members invest in the operating company. Shares are not published. English spelling is ours, from the Japanese name.",S539,p.3,not repeated
+Wako Senpaku,mmt,,2026-04-22,N/A,not disclosed,"Named as a member of the group that won the contract. The ministry’s rules say such members invest in the operating company. Shares are not published. English spelling is ours, from the Japanese name.",S539,p.3,not repeated
+Eastern Car Liner,mmt,,2026-04-22,N/A,not disclosed,Named as a member of the group that won the contract. The ministry’s rules say such members invest in the operating company. Shares are not published.,S539,p.3,not repeated
+皆我海運,mmt,,2026-04-22,N/A,not disclosed,Named as a member of the group that won the contract. The ministry’s rules say such members invest in the operating company. Shares are not published. No English spelling was found.,S539,p.3,not repeated

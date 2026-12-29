@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.11.1';
+const VERSION = '0.12.0';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -321,7 +321,7 @@ function awardBars(list, year, open) {
     silent.length ? h('details', { class: 'absent' }, h('summary', {}, `No amount, or an amount known only from the press, so not drawn: ${silent.length}`), h('div', { class: 'chips' }, silent.map(x => h('button', { onclick: x.open }, x.name)))) : null,
     absent(per.filter(x => !x.some.length).map(x => ({ name: x.name, open: x.open })), 'No awards found'));
 }
-const AWARDS = 'Awards are the full value of contracts signed that year, not revenue. A contract can be paid over several years. Subsidiaries are included in the parent.';
+const AWARDS = 'Awards are the full value of contracts signed that year, not revenue. A contract can be paid over several years. Subsidiaries are included in the parent. A subcontract shown for one company can be part of the main contract shown for another.';
 function leadPanel(list) {
   const out = h('div');
   lead.year ||= full();
@@ -469,16 +469,16 @@ function links() {
   if (allLinks) return allLinks;
   things = {}; allLinks = [];
   const where = v => v === 'Japan' ? v : !v || v === 'Not stated' ? 'Not stated' : 'Overseas', seen = new Set();
-  for (const c of db.companies) things[c.company_id] = { id: c.company_id, name: c.name_en, ja: c.name_ja, category: c.group, type: c.group === 'Startup' ? 'Startup or newcomer' : 'Established company', place: where(c.hq_country), country: c.hq_country, big: true };
+  for (const c of db.companies) things[c.company_id] = { joint: c.company_type === 'Project company', house: c.company_type === HOUSE, id: c.company_id, name: c.name_en, ja: c.name_ja, category: c.group, type: c.group === 'Startup' ? 'Startup or newcomer' : 'Established company', place: where(c.hq_country), country: c.hq_country, big: true };
   // A bank counts as part of its group, so its holdings are drawn from the group.
   const group = Object.fromEntries(db.owners.filter(o => o.group_owner).map(o => [o.owner, o.group_owner]));
-  for (const o of db.owners) if (!o.group_owner) things[o.owner] = { id: o.owner, name: o.owner, ja: o.name_ja, category: [MAJOR, HOUSE].includes(o.finance) ? o.finance : 'Outside', major: o.finance === MAJOR, type: o.finance || o.kind, place: where(o.country), country: o.country, basis: o };
+  for (const o of db.owners) if (!o.group_owner) things[o.owner] = { id: o.owner, name: o.owner, ja: o.name_ja, joint: o.kind === 'Joint company', category: [MAJOR, HOUSE].includes(o.finance) ? o.finance : 'Outside', major: o.finance === MAJOR, type: o.finance || o.kind, place: where(o.country), country: o.country, basis: o };
   const add = (name, b, type, share, given) => { const a = group[name] ?? name, row = a === name ? given : { ...given, named: name }; if (seen.has(`${a}|${b}`)) return; seen.add(`${a}|${b}`); allLinks.push({ a, b, type, share, row, sub: type === 'Subsidiary', known: share !== '' }); };
   const subs = db.subsidiaries.filter(x => has(x) && !x.until);
   for (const x of subs) if (!x.linked_company_id) things[x.name_en] = { id: x.name_en, name: x.name_en, ja: x.name_ja, category: 'Subsidiary', type: 'Subsidiary', place: where(x.country), country: x.country, parent: x.company_id };
   for (const x of subs) add(subs.some(y => y.company_id === x.company_id && y.name_en === x.held_through) ? x.held_through : x.company_id, x.linked_company_id || x.name_en, 'Subsidiary', x.owned_pct, { ...x, source_id: x.owned_source_id || x.source_id, location: x.owned_source_id && x.owned_source_id !== x.source_id ? '' : x.location });
   for (const x of db.shareholders) if (x.owner) add(x.owner, x.company_id, 'Shareholder', x.percent, x);
-  for (const x of db.relationships) add(x.owner, x.owned, things[x.owned].type === 'Joint company' ? 'Joint company owner' : 'Investor', x.percent, x);
+  for (const x of db.relationships) add(x.owner, x.owned, things[x.owned].joint ? 'Joint company owner' : 'Investor', x.percent, x);
   // A large-shareholding report replaces an older figure for the same owner and company. The older one stays in the note.
   for (const x of db.holding_reports.filter(r => r.current === 'yes')) {
     const old = allLinks.find(l => l.b === x.company_id && l.a === (group[x.owner] ?? x.owner));
@@ -508,10 +508,10 @@ const linkRows = rows => rows.map(l => ({ owner: things[l.a].name, owner_ja: thi
 // Links to draw for the chosen companies. A joint company brings all of its owners with it.
 function chosen() {
   const ids = new Set(picked().map(c => c.company_id)), linked = id => new Set([...owns(id).map(l => l.b), ...ownedBy(id).map(l => l.a)]).size;
-  const core1 = l => ids.has(l.a) || ids.has(l.b) || ids.has(things[l.a].parent), joint = new Set(links().filter(core1).flatMap(l => [l.a, l.b]).filter(id => things[id].type === 'Joint company'));
+  const core1 = l => ids.has(l.a) || ids.has(l.b) || ids.has(things[l.a].parent), joint = new Set(links().filter(core1).flatMap(l => [l.a, l.b]).filter(id => things[id].joint));
   // An owner that is itself owned brings its parent, such as NTT above NTT Data Group.
   const above = new Set(links().filter(core1).map(l => l.a).filter(id => !things[id].big));
-  if (ONLY[web.who]) return links().filter(l => things[l.a].category === ONLY[web.who] && ids.has(l.b));
+  if (ONLY[web.who]) return links().filter(l => (things[l.a].category === ONLY[web.who] || web.who === 'houses' && things[l.a].house && l.type !== 'Subsidiary') && ids.has(l.b));
   return links().filter(l => (core1(l) || joint.has(l.b) || above.has(l.b)) && (web.who === 'people' || !PERSONAL.includes(things[l.a].type)) && (web.who !== 'shared' || !['Outside', HOUSE].includes(things[l.a].category) || linked(l.a) > 1));
 }
 const roomy = () => Math.min(1104, main.clientWidth - 76);

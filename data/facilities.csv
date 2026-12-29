@@ -92,3 +92,25 @@ jmu,Kure plant,呉工場,,Kure,Shipyard,Operating,34.266,132.636,"center of the 
 jmu,Innoshima plant,因島工場,,Onomichi,Shipyard,Operating,34.485,133.162,"center of the municipality, not the exact site",S056,published,,,S461,,Hiroshima,広島県,matched
 jmu,Ariake plant,有明工場,,Nagasu,Shipyard,Operating,32.929,130.467,"center of the municipality, not the exact site",S056,published,,,S461,,Kumamoto,熊本県,matched
 jmu,JMU Defense Systems head office,,JMU Defense Systems,Maizuru,Head office,Operating,35.470,135.339,"center of the municipality, not the exact site",S056,published,,,S460,p.60,Kyoto,京都府,matched
+sojitz,Head office,本社,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S505,,Tokyo,東京都,matched
+sojitz,Sojitz Aerospace head office,,Sojitz Aerospace,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S509,p.237,Tokyo,東京都,matched
+itcav,Head office,本社,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S513,,Tokyo,東京都,matched
+itcav,Nagoya branch,名古屋支店,,Nagoya,Branch office,Operating,35.144,136.924,"center of the municipality, not the exact site",S056,published,,,S513,,Aichi,愛知県,matched
+sumisho,Head office,本社,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S519,,Tokyo,東京都,matched
+sumisho,Chubu branch,中部支社,,Nagoya,Branch office,Operating,35.144,136.924,"center of the municipality, not the exact site",S056,published,,,S519,,Aichi,愛知県,matched
+eneos,Head office,本社,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S530,,Tokyo,東京都,matched
+eneos,Sendai refinery,仙台製油所,,Sendai,Oil refining,Operating,38.304,140.748,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S528,p.60,Miyagi,宮城県,matched
+eneos,Negishi refinery,根岸製油所,,Yokohama,Oil refining,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S528,p.60,Kanagawa,神奈川県,matched
+eneos,Mizushima refinery,水島製油所,,Kurashiki,Oil refining,Operating,34.559,133.747,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S528,p.60,Okayama,岡山県,matched
+eneos,Marifu refinery,麻里布製油所,,Waki,Oil refining,Operating,34.196,132.211,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S528,p.60,Yamaguchi,山口県,matched
+eneos,Oita refinery,大分製油所,,Oita,Oil refining,Operating,33.179,131.639,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S528,p.61,Oita,大分県,matched
+eneos,Kawasaki refinery,川崎製油所,,Kawasaki,Oil refining,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S528,p.61,Kanagawa,神奈川県,matched
+eneos,Sakai refinery,堺製油所,,Sakai,Oil refining,Operating,34.530,135.498,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S528,p.61,Osaka,大阪府,matched
+eneos,Wakayama plant,和歌山製造所,,Arida,Petroleum products,Operating,34.081,135.142,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S528,p.61,Wakayama,和歌山県,matched
+eneos,ENEOS Sun-Energy head office,,ENEOS Sun-Energy,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S535,p.89,Tokyo,東京都,matched
+trisat,Head office,本社,,Shinjuku,Head office,Operating,35.701,139.709,"center of the municipality, not the exact site",S056,published,,,S537,p.86,Tokyo,東京都,matched
+mmt,Head office,本社,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S541,,Tokyo,東京都,matched
+mmt,Kitakyushu berth,太刀浦海岸,,Kitakyushu,Berth for the cargo ships,Planned,33.849,130.846,"center of the municipality, not the exact site",S056,published,,Ship service is due to start on 2027-01-01.,S538,,Fukuoka,福岡県,matched
+mmt,Kobe berth,築港町7,,Kobe,Berth for the cargo ships,Planned,34.746,135.130,"center of the municipality, not the exact site",S056,published,,Ship service is due to start on 2027-01-01.,S538,,Hyogo,兵庫県,matched
+mmt,Shimonoseki berth,岬之町20,,Shimonoseki,Berth for the cargo ships,Planned,34.168,130.992,"center of the municipality, not the exact site",S056,published,,Ship service is due to start on 2027-01-01.,S538,,Yamaguchi,山口県,matched
+mmt,Kudamatsu berth,新川4丁目4,,Kudamatsu,Berth for the cargo ships,Planned,34.041,131.890,"center of the municipality, not the exact site",S056,published,,Ship service is due to start on 2027-01-01.,S538,,Yamaguchi,山口県,matched

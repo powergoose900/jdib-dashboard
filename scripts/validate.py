@@ -376,10 +376,13 @@ def twin_errors(contracts):
     """The same contract or news item must not be counted twice."""
     errors, first, sources = [], {}, {s["source_id"]: s for s in read("sources")}
     listed = lambda r: r["source_id"].startswith("L")
+    # Two lists can show the same order. Both are kept only if ATLA's own yearly count includes both.
+    central = [(r["company_id"], r["subsidiary"], r["fiscal_year"]) for r in contracts if listed(r) and r["customer"] == "ATLA central procurement"]
+    agreed = {k for t in read("contract_totals") if t["contract_count"] for k in [(t["company_id"], t["subsidiary"], t["fiscal_year"])] if central.count(k) == int(t["contract_count"])}
     for r in contracts:
         key = (r["company_id"], r["subsidiary"], r["contract_date"], r["value_jpy"], r["title_ja"] or r["title_en"])
         # The ministry sometimes lists two identical orders on separate lines of one list. Those are real.
-        if r["value_jpy"] and key in first and (first[key]["source_id"] != r["source_id"] or first[key]["location"] == r["location"]):
+        if r["value_jpy"] and key in first and (first[key]["source_id"] != r["source_id"] or first[key]["location"] == r["location"]) and (r["company_id"], r["subsidiary"], r["fiscal_year"]) not in agreed:
             errors.append(f"contracts: {r['contract_id']} looks the same as {first[key]['contract_id']}")
         first.setdefault(key, r)
     for a in contracts:
