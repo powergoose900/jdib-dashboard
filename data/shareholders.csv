@@ -120,3 +120,63 @@ ffri,7,"BNYM as agent for clients, Non-Treaty JASDEC",,0.94,2026-03-31,published
 ffri,8,源利,源利,0.66,2026-03-31,published,,S268,,matched
 ffri,9,永田 哲也,永田 哲也,0.62,2026-03-31,published,,S268,,matched
 ffri,10,石山 智祥,石山 智祥,0.59,2026-03-31,published,,S268,,matched
+jsw,1,Master Trust Bank of Japan (trust account),,16.73,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S412,p.38,matched
+jsw,2,Custody Bank of Japan (trust account),,9.73,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S412,p.38,matched
+jsw,3,Taiju Life (大樹生命),Taiju Life,3.84,2026-03-31,published,,S412,p.38,matched
+jsw,4,State Street 505001,,2.62,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S412,p.38,matched
+jsw,5,Nomura Trust and Banking (investment trust account),,2.35,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S412,p.38,matched
+jsw,6,BNY GCM,,1.52,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S412,p.38,matched
+jsw,7,Northern Trust AVFC,,1.5,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S412,p.38,matched
+jsw,8,Mitsubishi Heavy Industries (三菱重工業),mhi,1.37,2026-03-31,published,,S412,p.38,matched
+jsw,9,Tsukishima Holdings (月島ホールディングス),Tsukishima Holdings,1.25,2026-03-31,published,,S412,p.38,matched
+jsw,10,JPM 385781,,1.25,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S412,p.38,matched
+ihi,1,Master Trust Bank of Japan (trust account),,14.91,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S413,p.46,matched
+ihi,2,Chase London,,7.12,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S413,p.46,matched
+ihi,3,Custody Bank of Japan (trust account),,5.73,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S413,p.46,matched
+ihi,4,State Street 505001,,3.49,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S413,p.46,matched
+ihi,5,Business partner shareholding group (IHI共栄会),IHI business partner group,1.69,2026-03-31,published,,S413,p.46,matched
+ihi,6,JP Morgan Luxembourg,,1.57,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S413,p.46,matched
+ihi,7,Employee shareholding group,IHI employee group,1.43,2026-03-31,published,,S413,p.46,matched
+ihi,8,JPM 385781,,1.24,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S413,p.46,matched
+ihi,9,JPM 385642,,1.24,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S413,p.46,matched
+ihi,10,Dai-ichi Life (第一生命),Dai-ichi Life,1.13,2026-03-31,published,,S413,p.46,matched
+subaru,1,Toyota Motor (トヨタ自動車),Toyota,21.46,2026-03-31,published,,S414,p.47,matched
+subaru,2,Master Trust Bank of Japan (trust account),,14.88,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S414,p.47,matched
+subaru,3,Custody Bank of Japan (trust account),,4.43,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S414,p.47,matched
+subaru,4,State Street 505001,,1.88,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S414,p.47,matched
+subaru,5,JPMorgan Securities,,1.52,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S414,p.47,matched
+subaru,6,Mizuho Bank (みずほ銀行),Mizuho Bank,1.41,2026-03-31,published,,S414,p.47,matched
+subaru,7,JPM 385781,,1.15,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S414,p.47,matched
+subaru,8,NSL DTT client account,,1.05,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S414,p.47,matched
+subaru,9,BNYM 140042,,1.03,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S414,p.47,matched
+subaru,10,Mitsubishi UFJ Morgan Stanley Securities,,1.0,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S414,p.47,matched
+hitachi,1,Master Trust Bank of Japan (trust account),,16.5,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S415,p.67,matched
+hitachi,2,Custody Bank of Japan (trust account),,5.53,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S415,p.67,matched
+hitachi,3,State Street 505001,,3.28,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S415,p.67,matched
+hitachi,4,Chase London,,3.23,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S415,p.67,matched
+hitachi,5,Moxley & Co. (DR holders),,2.4,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S415,p.67,matched
+hitachi,6,Nippon Life (日本生命),Nippon Life,1.88,2026-03-31,published,,S415,p.67,matched
+hitachi,7,Group employee shareholding group,Hitachi group employee group,1.64,2026-03-31,published,,S415,p.67,matched
+hitachi,8,Government of Norway,Government of Norway,1.57,2026-03-31,published,,S415,p.67,matched
+hitachi,9,JPM 385642,,1.5,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S415,p.67,matched
+hitachi,10,State Street 505223,,1.43,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S415,p.67,matched
+nssol,1,Nippon Steel (日本製鉄),Nippon Steel,63.43,2026-03-31,published,,S416,p.40,matched
+nssol,2,3D WH Opportunity,3D WH Opportunity,10.1,2026-03-31,published,,S416,p.40,matched
+nssol,3,State Street 510312,,2.69,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S416,p.40,matched
+nssol,4,Master Trust Bank of Japan (trust account),,2.49,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S416,p.40,matched
+nssol,5,State Street 510311,,2.25,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S416,p.40,matched
+nssol,6,BNY GCM,,2.22,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S416,p.40,matched
+nssol,7,Employee shareholding group,NS Solutions employee group,2.06,2026-03-31,published,,S416,p.40,matched
+nssol,8,JPMorgan Securities,,1.44,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S416,p.40,matched
+nssol,9,Morgan Stanley MUFG Securities,,1.08,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S416,p.40,matched
+nssol,10,BNYM ILM,,0.67,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S416,p.40,matched
+oki,1,Master Trust Bank of Japan (trust account),,16.29,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S433,p.40,matched
+oki,2,Custody Bank of Japan (trust account),,6.29,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S433,p.40,matched
+oki,3,State Street 505223,,4.13,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S433,p.40,matched
+oki,4,Employee shareholding group,Oki employee group,2.22,2026-03-31,published,,S433,p.40,matched
+oki,5,State Street 505001,,1.75,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S433,p.40,matched
+oki,6,Mizuho Bank (みずほ銀行),Mizuho Bank,1.64,2026-03-31,published,,S433,p.40,matched
+oki,7,Meiji Yasuda Life (明治安田生命),Meiji Yasuda Life,1.61,2026-03-31,published,,S433,p.40,matched
+oki,8,BNP Paribas Luxembourg,,1.42,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S433,p.40,matched
+oki,9,JPM 385781,,1.41,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S433,p.40,matched
+oki,10,DFA International Small Cap Value Portfolio,DFA International Small Cap Value Portfolio,1.29,2026-03-31,published,,S433,p.40,matched

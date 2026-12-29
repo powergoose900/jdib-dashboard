@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.10.6';
+const VERSION = '0.11.0';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -366,11 +366,12 @@ function contracts() {
 }
 // Our sum of the monthly lists beside the agency's own yearly ranking.
 function matched() {
-  const rows = db.contract_totals.filter(has).map(t => { const some = db.contracts.filter(c => c.company_id === t.company_id && !c.subsidiary && c.fiscal_year === t.fiscal_year && kindOf(c) === 0), sum = worth(some); return { t, some, sum, gap: (sum / (t.value_jpy_million / 1000) - 1) * 100 }; }).sort((a, b) => a.t.fiscal_year < b.t.fiscal_year ? 1 : a.t.fiscal_year > b.t.fiscal_year ? -1 : b.t.value_jpy_million - a.t.value_jpy_million);
-  const worst = Math.max(...rows.map(r => Math.abs(r.gap)));
+  const rows = db.contract_totals.filter(has).map(t => { const some = db.contracts.filter(c => c.company_id === t.company_id && c.subsidiary === t.subsidiary && c.fiscal_year === t.fiscal_year && kindOf(c) === 0), sum = worth(some); return { t, some, sum, gap: (sum / (t.value_jpy_million / 1000) - 1) * 100 }; }).sort((a, b) => a.t.fiscal_year < b.t.fiscal_year ? 1 : a.t.fiscal_year > b.t.fiscal_year ? -1 : b.t.value_jpy_million - a.t.value_jpy_million);
+  const worst = Math.max(...rows.filter(r => !r.t.known_gap).map(r => Math.abs(r.gap))), open = rows.filter(r => r.t.known_gap);
   return h('details', { class: 'panel' }, h('summary', {}, h('b', {}, 'Check: do the monthly lists add up?')),
-    h('p', { class: 'small' }, `Each year the Acquisition, Technology & Logistics Agency (ATLA) publishes totals for its 20 largest contractors. Our sum of the monthly lists is within ${fmt(worst)}% in every case. The reason for the remaining gaps is not known. Parent companies only, central procurement only.`),
-    table([{ t: 'Year', f: r => r.t.fiscal_year }, { t: 'Company', f: r => link(db.company[r.t.company_id]) }, { t: 'ATLA total, ¥\u00a0billion', n: 1, f: r => val(bnText(r.t.value_jpy_million / 1000), `${db.company[r.t.company_id].name_en}: ATLA total, ${r.t.fiscal_year}`, r.t) }, { t: 'Our sum, ¥\u00a0billion', n: 1, f: r => bnText(r.sum) }, { t: 'Difference, %', n: 1, f: r => fmt(Math.abs(r.gap) < .05 ? 0 : r.gap) }, { t: 'ATLA contracts, count', n: 1, f: r => r.t.contract_count }, { t: 'Our contracts, count', n: 1, f: r => String(r.some.length) }], rows));
+    h('p', { class: 'small' }, `Each year the Acquisition, Technology & Logistics Agency (ATLA) publishes totals for its 20 largest contractors. Our sum of the monthly lists is within ${fmt(worst)}%${open.length ? ', except where marked' : ' in every case'}. The reason for the remaining gaps is not known. Subsidiaries are left out. Central procurement only.`),
+    ...open.map(r => h('p', { class: 'small' }, `${db.company[r.t.company_id].name_en}, ${r.t.fiscal_year}: the ministry’s lists show ${r.some.length} contracts worth ${yen(r.sum)}. Its yearly total is ${yen(r.t.value_jpy_million / 1000)} in ${r.t.contract_count}. The other contracts were not found in the lists.`)),
+    table([{ t: 'Year', f: r => r.t.fiscal_year }, { t: 'Company', f: r => [link(db.company[r.t.company_id]), r.t.subsidiary ? h('span', { class: 'soft small' }, ` ${r.t.subsidiary}`) : ''] }, { t: 'ATLA total, ¥\u00a0billion', n: 1, f: r => val(bnText(r.t.value_jpy_million / 1000), `${db.company[r.t.company_id].name_en}: ATLA total, ${r.t.fiscal_year}`, r.t) }, { t: 'Our sum, ¥\u00a0billion', n: 1, f: r => bnText(r.sum) }, { t: 'Difference, %', n: 1, f: r => fmt(Math.abs(r.gap) < .05 ? 0 : r.gap) + (r.t.known_gap ? ' *' : '') }, { t: 'ATLA contracts, count', n: 1, f: r => r.t.contract_count }, { t: 'Our contracts, count', n: 1, f: r => String(r.some.length) }], rows));
 }
 function covered() {
   const w = db.contracts_withheld, n = w.reduce((t, r) => t + +r.contract_count, 0), v = w.reduce((t, r) => t + +r.value_jpy, 0) / 1e9;
@@ -508,8 +509,10 @@ const linkRows = rows => rows.map(l => ({ owner: things[l.a].name, owner_ja: thi
 function chosen() {
   const ids = new Set(picked().map(c => c.company_id)), linked = id => new Set([...owns(id).map(l => l.b), ...ownedBy(id).map(l => l.a)]).size;
   const core1 = l => ids.has(l.a) || ids.has(l.b) || ids.has(things[l.a].parent), joint = new Set(links().filter(core1).flatMap(l => [l.a, l.b]).filter(id => things[id].type === 'Joint company'));
+  // An owner that is itself owned brings its parent, such as NTT above NTT Data Group.
+  const above = new Set(links().filter(core1).map(l => l.a).filter(id => !things[id].big));
   if (ONLY[web.who]) return links().filter(l => things[l.a].category === ONLY[web.who] && ids.has(l.b));
-  return links().filter(l => (core1(l) || joint.has(l.b)) && (web.who === 'people' || !PERSONAL.includes(things[l.a].type)) && (web.who !== 'shared' || !['Outside', HOUSE].includes(things[l.a].category) || linked(l.a) > 1));
+  return links().filter(l => (core1(l) || joint.has(l.b) || above.has(l.b)) && (web.who === 'people' || !PERSONAL.includes(things[l.a].type)) && (web.who !== 'shared' || !['Outside', HOUSE].includes(things[l.a].category) || linked(l.a) > 1));
 }
 const roomy = () => Math.min(1104, main.clientWidth - 76);
 function relationships() {
@@ -700,7 +703,7 @@ function company(id) {
     add('timeline', 'Timeline', 'timeline', timeline, timeline.length ? timeline.map(e => eventRow(e, false, id)) : h('p', {}, 'No defense items found in the months covered so far.')),
   ];
   return [
-    h('h1', {}, c.name_en, ' ', h('span', { lang: 'ja' }, c.name_ja)),
+    h('h1', {}, c.name_en, c.name_ja.toUpperCase() !== c.name_en.toUpperCase() && [' ', h('span', { lang: 'ja' }, c.name_ja)]),
     h('p', { class: 'soft' }, `${c.group} · ${c.company_type} · ${c.ownership_category} · ${PROFILE[c.profile]}`),
     h('p', {}, `${c.makes}. Headquarters: ${c.hq_country}. Included because: `, why(c)),
     h('div', { class: 'jump' }, sections.map(([k, t]) => h('button', { onclick: () => document.getElementById(`s-${k}`).scrollIntoView() }, t))),

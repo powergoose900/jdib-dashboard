@@ -207,10 +207,15 @@ def check():
     for t in read("contract_totals"):
         if t["status"] == "N/A":
             continue
-        rows = [r for r in contracts if r["company_id"] == t["company_id"] and not r["subsidiary"]
+        rows = [r for r in contracts if r["company_id"] == t["company_id"] and r["subsidiary"] == t["subsidiary"]
                 and r["fiscal_year"] == t["fiscal_year"] and r["customer"] == "ATLA central procurement"]
         total, listed = float(t["value_jpy_million"]) * 1e6, sum(float(r["value_jpy"]) for r in rows)
-        if abs(listed / total - 1) > 0.03 or abs(len(rows) - int(t["contract_count"])) > 3:
+        off = abs(listed / total - 1) > 0.03 or abs(len(rows) - int(t["contract_count"])) > 3
+        if t["known_gap"] and not off:
+            errors.append(f"contracts: {t['company_id']} {t['fiscal_year']} is marked as a known gap, but the lists now match the yearly total")
+        if t["known_gap"] and "lists" not in t["footnote"]:
+            errors.append(f"contracts: {t['company_id']} {t['fiscal_year']} needs a footnote on what the lists are missing")
+        if off and not t["known_gap"]:
             errors.append(f"contracts: {t['company_id']} {t['fiscal_year']} is {listed:.0f} in {len(rows)} contracts, but the yearly total is {total:.0f} in {t['contract_count']}")
 
     for r in read("events"):

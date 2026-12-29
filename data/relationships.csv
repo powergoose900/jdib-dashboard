@@ -31,7 +31,7 @@ Toei Animation,pfn,,2026-10,N/A,not disclosed,Named as an investor in the compan
 Toyota,pfn,,2026-10,N/A,not disclosed,Named as an investor in the company fact sheet.,S145,,not repeated
 Development Bank of Japan,pfn,,2026-10,N/A,not disclosed,Named as an investor in the company fact sheet.,S145,,not repeated
 Hakuhodo DY Holdings,pfn,,2026-10,N/A,not disclosed,Named as an investor in the company fact sheet.,S145,,not repeated
-Hitachi,pfn,,2026-10,N/A,not disclosed,Named as an investor in the company fact sheet.,S145,,not repeated
+hitachi,pfn,,2026-10,N/A,not disclosed,Named as an investor in the company fact sheet.,S145,,not repeated
 FANUC,pfn,,2026-10,N/A,not disclosed,Named as an investor in the company fact sheet.,S145,,not repeated
 Mizuho Bank,pfn,,2026-10,N/A,not disclosed,Named as an investor in the company fact sheet.,S145,,not repeated
 Sumitomo Mitsui Trust Bank,pfn,,2026-10,N/A,not disclosed,Named as an investor in the company fact sheet.,S145,,not repeated
@@ -107,3 +107,11 @@ Yanmar Ventures,metroweather,,2025-07-30,N/A,not disclosed,Named in the 2025 pre
 MOL PLUS,metroweather,,2025-07-30,N/A,not disclosed,Named in the 2025 pre-Series B round.,S306,,not repeated
 鐘通,metroweather,,2025-07-30,N/A,not disclosed,Named in the 2025 pre-Series B round.,S306,,not repeated
 Drone Fund,metroweather,,2024-10-01,N/A,not disclosed,Named as partner venture firm on a government page.,S309,,not repeated
+Japan Industrial Partners,toshiba,,2023-12-26,N/A,not disclosed,The article calls the firm the only shareholder after the shares left the stock market on 2023-12-20. It holds them through a fund whose other investors are not all named.,S443,,not repeated
+NTT Data Group,nttdata,100,2026-03-31,published,,,S434,p.9,matched
+NTT,NTT Data Group,100,2026-03-31,published,,,S434,p.9,matched
+NTT Docomo,docomobiz,100,2026-03-31,published,,NTT’s report shows this as held indirectly by NTT. A Docomo release of 2021-10-25 names Docomo as the owner.,S434,p.8,matched
+NTT,NTT Docomo,100,2026-03-31,published,,,S434,p.8,matched
+Imabari Shipbuilding,jmu,60,2026-01-05,published,,,S430,,matched
+JFE Holdings,jmu,20,2026-01-05,published,,,S430,,matched
+ihi,jmu,20,2026-03-31,published,,,S413,p.11,matched

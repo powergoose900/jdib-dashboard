@@ -56,3 +56,39 @@ ffri,Yokosuka National Security R&D Center,,,Yokosuka,Cyber research for nationa
 exfusion,Head office,,,Suita,"Head office, at Osaka University",Operating,34.786,135.519,"center of the municipality, not the exact site",S056,published,,,S302,,Osaka,大阪府,matched
 exfusion,Hamamatsu laser facility,,,Hamamatsu,Laser test facility,Operating,34.953,137.804,"center of the municipality, not the exact site",S056,published,,Opened in April 2024.,S299,,Shizuoka,静岡県,matched
 metroweather,Uji office,,,Uji,Office,Operating,34.903,135.820,"center of the municipality, not the exact site",S056,published,,"The same source says the head office moved to Tokyo in January 2026, without giving the ward.",S308,,Kyoto,京都府,matched
+toshiba,Defense & Radio Systems Division,防衛・電波システム事業部,,Kawasaki,Defense business head office,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S419,,Kanagawa,神奈川県,matched
+toshiba,Komukai,小向工場,,Kawasaki,Defense and radio equipment,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S419,,Kanagawa,神奈川県,matched
+toshiba,Toshiba Denpa Products head office,,Toshiba Denpa Products,Kawasaki,Head office,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S421,,Kanagawa,神奈川県,matched
+toshiba,Toshiba Denpa Products Eniwa plant,恵庭工場,Toshiba Denpa Products,Eniwa,Plant,Operating,42.872,141.465,"center of the municipality, not the exact site",S056,published,,,S421,,Hokkaido,北海道,matched
+toshiba,Toshiba Denpa Technology head office,,Toshiba Denpa Technology,Kawasaki,Head office,Operating,35.575,139.619,"center of the municipality, not the exact site",S056,published,,,S422,,Kanagawa,神奈川県,matched
+jsw,Hiroshima plant,広島製作所,,Hiroshima,Machinery; also named as a defense production site,Operating,34.479,132.451,"center of the municipality, not the exact site",S056,published,,,S412,p.33,Hiroshima,広島県,matched
+jsw,Muroran plant,室蘭製作所,,Muroran,Forged steel; also named as a defense production site,Operating,42.367,140.989,"center of the municipality, not the exact site",S056,published,,,S412,p.33,Hokkaido,北海道,matched
+jsw,Meiki plant,名機製作所,,Obu,Machinery; also named as a defense production site,Operating,35.019,136.955,"center of the municipality, not the exact site",S056,published,,,S412,p.33,Aichi,愛知県,matched
+jsw,Nikko Tokki head office,,Nikko Tokki,Shinagawa,Head office,Operating,35.612,139.726,"center of the municipality, not the exact site",S056,published,,,S460,p.57,Tokyo,東京都,matched
+hitachi,"Yokohama office, defense business",横浜事業所,,Yokohama,Defense business office,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S465,,Kanagawa,神奈川県,matched
+hitachi,"Tokyo branch office, defense business",東京分室,,Chiyoda,Defense business office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S465,,Tokyo,東京都,matched
+hitachi,"Omika branch office, defense business",大甕分室,,Hitachi,Defense business office,Operating,36.625,140.619,"center of the municipality, not the exact site",S056,published,,,S465,,Ibaraki,茨城県,matched
+hitachi,"Tsuchiura branch office, defense business",土浦分室,,Tsuchiura,Defense business office,Operating,36.098,140.195,"center of the municipality, not the exact site",S056,published,,,S465,,Ibaraki,茨城県,matched
+subaru,"Aerospace Company, Utsunomiya",宇都宮,,Utsunomiya,Aircraft production,Operating,36.597,139.887,"center of the municipality, not the exact site",S056,published,,,S414,p.44,Tochigi,栃木県,matched
+subaru,"Aerospace Company, Handa",半田,,Handa,Aircraft production,Operating,34.899,136.926,"center of the municipality, not the exact site",S056,published,,,S414,p.44,Aichi,愛知県,matched
+nttdata,NTT Data MCS head office,,NTT Data MCS,Matsudo,Head office,Operating,35.796,139.929,"center of the municipality, not the exact site",S056,published,,,S428,,Chiba,千葉県,matched
+ihi,Mizuho plant,瑞穂工場,,Mizuho,Aircraft engine and space equipment production,Operating,35.774,139.349,"center of the municipality, not the exact site",S056,published,,,S413,p.36,Tokyo,東京都,matched
+ihi,Soma plant,相馬工場,,Soma,Aircraft engine and space equipment production,Operating,37.783,140.877,"center of the municipality, not the exact site",S056,published,,,S413,p.36,Fukushima,福島県,matched
+ihi,Kure No. 2 plant,呉第二工場,,Kure,Aircraft engine production,Operating,34.266,132.636,"center of the municipality, not the exact site",S056,published,,,S413,p.36,Hiroshima,広島県,matched
+ihi,Tsurugashima plant,鶴ヶ島工場,,Tsurugashima,Aircraft engine maintenance,Operating,35.936,139.394,"center of the municipality, not the exact site",S056,published,,,S413,p.36,Saitama,埼玉県,matched
+ihi,IHI Aerospace Tomioka plant,富岡工場,IHI Aerospace,Tomioka,Production,Operating,36.258,138.846,"center of the municipality, not the exact site",S056,published,,,S413,p.37,Gunma,群馬県,matched
+ihi,IHI Jet Service,,IHI Jet Service,Akishima,Head office,Operating,35.708,139.364,"center of the municipality, not the exact site",S056,published,,,S423,,Tokyo,東京都,matched
+nssol,Head office,本社,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S416,p.38,Tokyo,東京都,matched
+oki,Numazu plant,沼津工場,,Numazu,"Development and production, Public Solutions",Operating,35.077,138.831,"center of the municipality, not the exact site",S056,published,,,S433,p.29,Shizuoka,静岡県,matched
+oki,Honjo plant,本庄工場,,Honjo,Production,Operating,36.199,139.146,"center of the municipality, not the exact site",S056,published,,,S433,p.29,Saitama,埼玉県,matched
+oki,OKI Com-Echoes head office,,OKI Com-Echoes,Numazu,Head office,Operating,35.077,138.831,"center of the municipality, not the exact site",S056,published,,,S429,,Shizuoka,静岡県,matched
+docomobiz,Head office,本社,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S457,,Tokyo,東京都,matched
+jmu,Head office,本社,,Yokohama,Head office,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S461,,Kanagawa,神奈川県,matched
+jmu,Isogo plant,磯子工場,,Yokohama,Builds naval ships,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S476,,Kanagawa,神奈川県,matched
+jmu,Tsurumi plant,鶴見工場,,Yokohama,Builds landing craft,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S477,,Kanagawa,神奈川県,matched
+jmu,Tsu plant,津工場,,Tsu,Shipyard,Operating,34.660,136.366,"center of the municipality, not the exact site",S056,published,,,S461,,Mie,三重県,matched
+jmu,Maizuru plant,舞鶴工場,,Maizuru,Shipyard,Operating,35.470,135.339,"center of the municipality, not the exact site",S056,published,,,S461,,Kyoto,京都府,matched
+jmu,Kure plant,呉工場,,Kure,Shipyard,Operating,34.266,132.636,"center of the municipality, not the exact site",S056,published,,,S461,,Hiroshima,広島県,matched
+jmu,Innoshima plant,因島工場,,Onomichi,Shipyard,Operating,34.485,133.162,"center of the municipality, not the exact site",S056,published,,,S461,,Hiroshima,広島県,matched
+jmu,Ariake plant,有明工場,,Nagasu,Shipyard,Operating,32.929,130.467,"center of the municipality, not the exact site",S056,published,,,S461,,Kumamoto,熊本県,matched
+jmu,JMU Defense Systems head office,,JMU Defense Systems,Maizuru,Head office,Operating,35.470,135.339,"center of the municipality, not the exact site",S056,published,,,S460,p.60,Kyoto,京都府,matched

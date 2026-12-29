@@ -356,9 +356,9 @@ export function relationMap(nodes, links, wideness, hint) {
   const free = (q, loose) => q[0] > left && q[0] + q[2] < left + W && q[1] > y0 - 6 && q[1] + q[3] < y1 + 6 && taken.every(t => (loose && t[4]) || q[0] + q[2] < t[0] || q[0] > t[0] + t[2] || q[1] + q[3] < t[1] || q[1] > t[1] + t[3]);
   for (const n of wanted.sort((a, b) => !!b.big - !!a.big || !!b.mid - !!a.mid || count(b.id) - count(a.id))) {
     const [x, y, r] = spot.get(n.id), text = n.label ?? n.name, w = text.length * size * .56, k = size * 1.15, g = n.big ? 15 : n.mid ? 12 : 8;
-    const places = [[x - w / 2, y - r - k - 1], [x - w / 2, y + r + 2], [x + g, y - k / 2], [x - g - w, y - k / 2], [x + r + 2, y - k / 2], [x - r - 2 - w, y - k / 2], [x + g, y - k - 4], [x + g, y + 4], [x - g - w, y - k - 4], [x - g - w, y + 4], [x + r, y - r - k], [x - r - w, y - r - k], [x + r, y + r], [x - r - w, y + r]].map(p => [...p, w, k]);
-    // With few companies every name is shown, even if it has to cover a small dot.
-    const place = places.find(q => free(q)) ?? (wanted.length < 60 ? places.find(q => free(q, true)) : null);
+    const places = [[x - w / 2, y - r - k - 1], [x - w / 2, y + r + 2], [x + g, y - k / 2], [x - g - w, y - k / 2], [x + r + 2, y - k / 2], [x - r - 2 - w, y - k / 2], [x + g, y - k - 4], [x + g, y + 4], [x - g - w, y - k - 4], [x - g - w, y + 4], [x + r, y - r - k], [x - r - w, y - r - k], [x + r, y + r], [x - r - w, y + r]].map(p => [Math.max(left + 2, Math.min(p[0], left + W - w - 2)), p[1], w, k]);
+    // A company always gets its name, even if it has to cover a small dot. With few names on the map, so does everyone else.
+    const place = places.find(q => free(q)) ?? (n.big || wanted.length < 60 ? places.find(q => free(q, true)) : null);
     if (!place) continue;
     taken.push(place);
     named.set(n.id, names.length);

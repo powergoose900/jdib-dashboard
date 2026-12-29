@@ -35,6 +35,41 @@ corporate_number,company_id,subsidiary,name_ja
 8010401056384,fujitsu,FSAS Technologies,エフサステクノロジーズ
 8010401050783,fujitsu,Fujitsu Research Institute,富士通総研
 9010401053868,fujitsu,G-Search,ジー・サーチ
+2010401044997,toshiba,,東芝
+2011101014084,toshiba,Toshiba Infrastructure Systems & Solutions,東芝インフラシステムズ
+1020001081053,toshiba,Toshiba Denpa Products,東芝電波プロダクツ
+7010401052137,toshiba,Toshiba Digital Solutions,東芝デジタルソリューションズ
+5020001075910,toshiba,Toshiba Denpa Technology,東芝電波テクノロジー
+9013101003878,toshiba,Toshiba Unified Technologies,東芝ユニファイドテクノロジーズ
+3011101060846,toshiba,Toshiba IT & Control Systems,東芝ITコントロールシステム
+5010701019531,jsw,,日本製鋼所
+7010001008844,hitachi,,日立製作所
+9020001007950,hitachi,Hitachi Advanced Systems,日立アドバンストシステムズ
+5013301030602,hitachi,Hitachi Plant Services,日立プラントサービス
+9010701017795,hitachi,Hitachi Systems Field Services,日立システムズフィールドサービス
+5011101019196,subaru,,SUBARU
+7010001134905,subaru,Tokyo Subaru,東京スバル
+6010601062093,nttdata,,NTTデータ
+9010601021385,nttdata,,NTTデータグループ
+1010001143390,nttdata,NTT Data Institute of Management Consulting,NTTデータ経営研究所
+1040001036848,nttdata,NTT Data MCS,NTTデータ・エム・シー・エス
+4010601031604,ihi,,IHI
+4010601031653,ihi,IHI Aerospace,IHIエアロスペース
+1010601026978,ihi,IHI Plant Services,IHIプラント
+2010001007784,ihi,Meisei Electric,明星電気
+9010001081674,ihi,IHI Power Systems,IHI原動機
+5012801007003,ihi,IHI Jet Service,IHIジェットサービス
+4010701000913,ihi,IHI Inspection & Instrumentation,IHI検査計測
+5010601000905,ihi,IHI Construction Service,IHIインフラ建設
+5120101023932,ihi,IHI Infra Square,IHIインフラスクエア
+8010001036712,ihi,IHI Transport Machinery,IHI運搬機械
+3011101001775,ihi,INC Engineering,アイ・エヌ・シー・エンジニアリング
+9010001045803,nssol,,日鉄ソリューションズ
+7010401006126,oki,,沖電気工業
+9080101000718,oki,OKI Com-Echoes,OKIコムエコーズ
+7010001064648,docomobiz,,NTTドコモビジネス
+8020001076641,jmu,,ジャパンマリンユナイテッド
+4130001044153,jmu,JMU Defense Systems,JMUディフェンスシステムズ
 4010001189902,synspective,,Synspective
 5011001108999,infostellar,,インフォステラ
 2290002030634,qps,QPS Institute,ＱＰＳ研究所

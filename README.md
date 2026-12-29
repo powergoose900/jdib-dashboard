@@ -1,6 +1,6 @@
 # Magpie JDIB Tracker
 
-An interactive dashboard based off of open-source information to analyse Japan's defense industrial base (JDIB). It covers 25 companies, 5 established and 20 startups or newcomers, with monthly reports for September to November 2026.
+An interactive dashboard based off of open-source information to analyse Japan's defense industrial base (JDIB). It covers 35 companies, 15 established and 20 startups or newcomers, with monthly reports for September to November 2026.
 
 The version number shown at the top and bottom of the page is `VERSION` in `assets/app.js`.
 
@@ -9,7 +9,7 @@ Every figure has a source and a date checked. Where nothing is published, the va
 - **Data:** CSV files in `data/`, joined by `company_id` and `source_id`.
 - **Analysis:** charts that compare groups of companies go on the Analysis tab, not the Overview.
 - **Startup fields:** `field` in `data/companies.csv` is our own grouping of startups by main product. Leave it blank for established companies.
-- **Contracts:** `data/contracts.csv` has one row per award. It is written by `scripts/import_contracts.py`, so do not edit it by hand. `data/contract_totals.csv` holds ATLA's yearly totals, which the checks compare with the sum of the lists.
+- **Contracts:** `data/contracts.csv` has one row per award. It is written by `scripts/import_contracts.py`, so do not edit it by hand. `data/contract_totals.csv` holds ATLA's yearly totals, which the checks compare with the sum of the lists. Its `subsidiary` column names the group company that a total belongs to, and `known_gap` explains a total that the lists cannot match.
 - **Systems:** `data/platforms.csv` has one row per distinct system or service. `lifecycle` is `Active or on order` only when a source says so (`lifecycle_basis`, `lifecycle_source_id`): in use, in production, ordered (ships being built included), kept in repair under a ministry contract, or now sold or provided. A row marked `Status not stated` needs `lifecycle_search`: the company announcements, product pages and other sources that were read. Open the product's own page and its sales page, not only the company profile. `lifecycle_checked` is the date the status was last compared with contracts and news. For systems that are in development or have no stated status, `contract_words` holds the words that name the system in Japanese contract titles, and `newest_contract` the newest central procurement order found with them. Publishing stops when a newer order appears, until someone checks the status. A status older than a year is listed as overdue. Units built are not counted.
 - **Map:** `data/facilities.csv` holds sites. Positions are the center of the municipality, and each site has its prefecture. `assets/japan.json` holds coastline and prefecture lines simplified from Global Map Japan 2016 (Geospatial Information Authority of Japan) through [jpn-atlas](https://github.com/biskwikman/jpn-atlas) (BSD-3-Clause, license in `assets/japan-LICENSE`).
 - **Subsidiaries:** `data/subsidiaries.csv` lists defense subsidiaries. Rows in other files name one in their `subsidiary` column. Subsidiary figures are never added to the parent's. `until` is the last day a company that was sold counts as a subsidiary; later contracts are not added.

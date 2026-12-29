@@ -1,3 +1,5 @@
 contract_id,printed_number,corporate_number,title_ja,footnote
 koukuu_06-ekimu-zuikei-ko-03-1,1140005002704,1140001005719,C-2の全機疲労強度試験(撤収準備),The ministry printed a wrong corporate number. Matched by company name and address.
 riku_07-ekimu-zuikei-r-10-5,4240001026181,8010401050387,島嶼防衛用高速滑空弾の性能確認試験のための技術支援(その2-1),The ministry printed another company’s corporate number. Matched by company name and address.
+koukuu_07-ekimu-zuikei-ko-07-9,701001064648,7010001064648,臨時通信回線借上(その2),The ministry printed a corporate number with a digit missing. Matched by company name and address.
+koukuu_08-ekimu-zuikei-ko-08-1,301110101775,3011101001775,液体燃料RDE試験前器材準備作業,The ministry printed a corporate number with a digit missing. Matched by company name and address.
