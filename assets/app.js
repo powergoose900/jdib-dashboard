@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.11.0';
+const VERSION = '0.11.1';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');

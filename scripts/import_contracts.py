@@ -275,7 +275,7 @@ def main():
                 continue
             if not row["date"] or not row["value"]:
                 review.append(f"{name} {row['where']}: no date or value: {row['title']}")
-                unreadable[who["company_id"]] = unreadable.get(who["company_id"], 0) + 1
+                unreadable.setdefault(who["company_id"], []).append(" or ".join(k for k, bad in (("date", not row["date"]), ("title", "#REF!" in row["title"]), ("amount", not row["value"])) if bad))
                 continue
             if not who["company_id"] and key not in extra:
                 continue
@@ -324,7 +324,8 @@ def main():
         if mine:
             r["note"] = f"{len(mine):,} contract{'s' * (len(mine) > 1)}, subsidiaries included. The latest was signed on {mine[0]['contract_date']}."
             if r["company_id"] in unreadable:
-                r["note"] += f" The lists show {unreadable[r['company_id']]} more without a readable title or amount, so it is left out."
+                lost = unreadable[r["company_id"]]
+                r["note"] += f" The lists show {len(lost)} more without a readable {' or '.join(sorted(set(lost)))}, so {'it is' if len(lost) == 1 else 'they are'} left out."
     write("source_checks", list(checklist[0]), checklist)
     print(f"{total} contracts read, {len(found)} kept, {len(used)} lists cited.")
     print(f"{len(missing)} lists not published:", ", ".join(missing))
