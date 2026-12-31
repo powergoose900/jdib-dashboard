@@ -210,3 +210,38 @@ daikin,7,State Street 505103,,1.92,2026-03-31,published,Trust banks and custodia
 daikin,8,JPM 385781,,1.37,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched
 daikin,9,MUFG Bank (三菱UFJ銀行),MUFG Bank,1.30,2026-03-31,published,,S551,p.63,matched
 daikin,10,State Street 505223,,1.25,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched
+shinmaywa,1,Master Trust Bank of Japan (trust account),,11.48,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S704,p.32,matched
+shinmaywa,2,Sanshin (三信),Sanshin,10.20,2026-03-31,published,,S704,p.32,matched
+shinmaywa,3,Custody Bank of Japan (trust account),,6.80,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S704,p.32,matched
+shinmaywa,4,ShinMaywa employee group,ShinMaywa employee group,4.90,2026-03-31,published,,S704,p.32,matched
+shinmaywa,5,Sumitomo Realty & Development (住友不動産),Sumitomo Realty & Development,2.78,2026-03-31,published,,S704,p.32,matched
+shinmaywa,6,Toyo Building Maintenance (東洋ビルメンテナンス),Toyo Building Maintenance,2.10,2026-03-31,published,,S704,p.32,matched
+shinmaywa,7,State Street 505223,,2.07,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S704,p.32,matched
+shinmaywa,8,ShinMaywa business partner group,ShinMaywa business partner group,1.93,2026-03-31,published,,S704,p.32,matched
+shinmaywa,9,BNP Paribas Luxembourg,,1.78,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S704,p.32,matched
+shinmaywa,10,State Street 505001,,1.55,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S704,p.32,matched
+tokyokeiki,1,Master Trust Bank of Japan (trust account),,11.20,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S720,p.13,matched
+tokyokeiki,2,Sumitomo Mitsui Banking Corporation (三井住友銀行),Sumitomo Mitsui Banking Corporation,3.98,2026-03-31,published,,S720,p.13,matched
+tokyokeiki,3,Custody Bank of Japan (trust account),,2.98,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S720,p.13,matched
+tokyokeiki,4,Nippon Life (日本生命保険),Nippon Life,2.29,2026-03-31,published,,S720,p.13,matched
+tokyokeiki,5,Bank of Yokohama (横浜銀行),Bank of Yokohama,2.27,2026-03-31,published,,S720,p.13,matched
+tokyokeiki,6,KODEN Holdings,KODEN Holdings,2.19,2026-03-31,published,,S720,p.13,matched
+tokyokeiki,7,Tokyo Keiki employee group,Tokyo Keiki employee group,2.08,2026-03-31,published,,S720,p.13,matched
+tokyokeiki,8,Mitsubishi UFJ Trust and Banking (三菱UFJ信託銀行),Mitsubishi UFJ Trust and Banking,2.06,2026-03-31,published,,S720,p.13,matched
+tokyokeiki,9,高橋 慧,高橋 慧,1.77,2026-03-31,published,,S720,p.13,matched
+tokyokeiki,10,Nagano Keiki (長野計器),Nagano Keiki,1.75,2026-03-31,published,,S720,p.13,matched
+marubun,1,Arrow Electronics,Arrow Electronics,8.96,2026-03-31,published,,S760,p.23,matched
+marubun,2,Marubun Foundation (丸文財団),Marubun Foundation,8.78,2026-03-31,published,,S760,p.23,matched
+marubun,3,Master Trust Bank of Japan (trust account),,7.62,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S760,p.23,matched
+marubun,4,Chiba Public Golf Course (千葉パブリックゴルフコース),Chiba Public Golf Course,5.33,2026-03-31,published,,S760,p.23,matched
+marubun,5,合同会社堀越,合同会社堀越,4.57,2026-03-31,published,,S760,p.23,matched
+marubun,6,堀越 毅一,堀越 毅一,3.84,2026-03-31,published,,S760,p.23,matched
+marubun,7,Interactive Brokers,,2.42,2026-03-31,published,A broker’s account; true owners are not named.,S760,p.23,matched
+marubun,8,堀越 百子,堀越 百子,2.30,2026-03-31,published,,S760,p.23,matched
+marubun,9,MUFG Bank (三菱UFJ銀行),MUFG Bank,1.83,2026-03-31,published,,S760,p.23,matched
+marubun,10,Marubun employee group,Marubun employee group,1.73,2026-03-31,published,,S760,p.23,matched
+toyo,1,Master Trust Bank of Japan (trust account),,10.6,2026-09-30,published,Trust banks and custodians hold for others; true owners are not named. The company’s site lists the five largest only.,S776,,matched
+toyo,2,Custody Bank of Japan (trust account),,5.6,2026-09-30,published,Trust banks and custodians hold for others; true owners are not named. The company’s site lists the five largest only.,S776,,matched
+toyo,3,RBC Investor Services,,5.1,2026-09-30,published,Trust banks and custodians hold for others; true owners are not named. The company’s site lists the five largest only.,S776,,matched
+toyo,4,Meiji Yasuda Life (明治安田生命保険),Meiji Yasuda Life,5.0,2026-09-30,published,The company’s site lists the five largest only.,S776,,matched
+toyo,5,Toyo Corporation employee group,Toyo Corporation employee group,4.4,2026-09-30,published,The company’s site lists the five largest only.,S776,,matched

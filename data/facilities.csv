@@ -139,3 +139,28 @@ nakagawa,Osaka Sakurajima oil terminal,大阪櫻島油槽所,,Osaka,"Fuel storag
 kmt2,Head office,本社,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S573,,Tokyo,東京都,matched
 kmt2,Hakodate berth,港町3-19-2,,Hakodate,Berth for the passenger ships,Operating,41.838,140.926,"center of the municipality, not the exact site",S056,published,,,S571,p.1,Hokkaido,北海道,matched
 kmt2,Aioi berth,相生5292,,Aioi,Berth for the passenger ships,Operating,34.841,134.455,"center of the municipality, not the exact site",S056,published,,,S571,p.1,Hyogo,兵庫県,matched
+cornes,Head office,本社,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S701,p.119,Tokyo,東京都,matched
+shinmaywa,Head office,本社,,Takarazuka,Head office,Operating,34.854,135.334,"center of the municipality, not the exact site",S056,published,,,S704,p.1,Hyogo,兵庫県,matched
+shinmaywa,Konan plant,甲南工場,,Kobe,"Aircraft, including the US-2",Operating,34.746,135.130,"center of the municipality, not the exact site",S056,published,,,S704,p.28,Hyogo,兵庫県,matched
+shinmaywa,Kobe Airport island plant,神戸空港島の新工場,,Kobe,"US-2 assembly, to open in 2029",Planned,34.746,135.130,"center of the municipality, not the exact site",S056,published,,,S707,,Hyogo,兵庫県,matched
+shinmaywa,Toho Car plant,東邦車輛 本社,Toho Car Corporation,Ora,Head office of the trailer maker,Operating,36.255,139.461,"center of the municipality, not the exact site",S056,published,,,S710,p.61,Gunma,群馬県,matched
+nas,Head office,本社,,Shinjuku,Head office,Operating,35.701,139.709,"center of the municipality, not the exact site",S056,published,,,S711,,Tokyo,東京都,matched
+nas,Nagoya branch,名古屋支店,,Nagoya,Branch office,Operating,35.144,136.924,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S711,,Aichi,愛知県,matched
+nas,Osaka branch,大阪支店,,Amagasaki,Branch office,Operating,34.735,135.411,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S711,,Hyogo,兵庫県,matched
+nas,Kitakanto factory,北関東工場,,Nasushiobara,Factory,Operating,36.991,139.910,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S711,,Tochigi,栃木県,matched
+tokyokeiki,Head office and plant,本社,,Ota,Head office,Operating,35.568,139.731,"center of the municipality, not the exact site",S056,published,,,S720,p.15,Tokyo,東京都,matched
+tokyokeiki,Nasu plant,那須工場,,Nasu,Plant,Operating,37.043,140.093,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S720,p.15,Tochigi,栃木県,matched
+tokyokeiki,Yaita plant,矢板工場,,Yaita,Plant,Operating,36.828,139.898,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S720,p.15,Tochigi,栃木県,matched
+tokyokeiki,Sano plant,佐野工場,,Sano,Plant,Operating,36.424,139.535,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S720,p.15,Tochigi,栃木県,matched
+tokyokeiki,Tanuma plant,田沼事業所,,Sano,Plant,Operating,36.424,139.535,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S720,p.15,Tochigi,栃木県,matched
+tokyokeiki,Hanno plant,飯能事業所,,Hanno,Plant,Operating,35.888,139.220,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S720,p.15,Saitama,埼玉県,matched
+kaigai,Head office,本社,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S730,,Tokyo,東京都,matched
+kaigai,Tokyo Heliport office,東京ヘリポート事業所,,Koto,Office at the heliport,Operating,35.662,139.814,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S730,,Tokyo,東京都,matched
+kaigai,Chubu branch,中部支店,,Nagoya,Branch office,Operating,35.144,136.924,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S730,,Aichi,愛知県,matched
+airbushj,Head office,本社,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S736,,Tokyo,東京都,matched
+airbushj,Kobe Airport facility,神戸空港事業所,,Kobe,Helicopter maintenance,Operating,34.746,135.130,"center of the municipality, not the exact site",S056,published,,,S736,,Hyogo,兵庫県,matched
+aeropartners,Head office,本社,,Shinjuku,Head office,Operating,35.701,139.709,"center of the municipality, not the exact site",S056,published,,,S742,p.80,Tokyo,東京都,matched
+aeropartners,Nagoya branch,名古屋支店,,Nagoya,Branch office,Operating,35.144,136.924,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S740,,Aichi,愛知県,matched
+thales,Tokyo office,東京オフィス,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S751,,Tokyo,東京都,matched
+marubun,Head office,本社,,Chuo,Head office,Operating,35.671,139.777,"center of the municipality, not the exact site",S056,published,,,S760,p.1,Tokyo,東京都,matched
+toyo,Head office,本社,,Chuo,Head office,Operating,35.671,139.777,"center of the municipality, not the exact site",S056,published,,,S773,,Tokyo,東京都,matched
