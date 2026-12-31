@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.14.0';
+const VERSION = '0.15.0';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -852,7 +852,7 @@ function documents() {
 
 // ---- Data and sources ----
 function data() {
-  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', source_checks: 'what was searched for each company, and when', news_items: 'every item on the companies’ own news lists, and what was decided', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', holding_reports: 'reports by holders of more than 5%', owners: 'who the shareholders and investors are, and where they are based', relationships: 'investors and joint companies not in the shareholder lists', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports' };
+  const about = { companies: 'names, group, type, ownership', facts: 'finances, defense share, products, plants', platforms: 'each system or service, its category, type, status and customer', facilities: 'sites with map positions', subsidiaries: 'defense subsidiaries and their parents', source_checks: 'what was searched for each company, and when', news_items: 'every item on the companies’ own news lists, and what was decided', documents: 'policy documents and laws', sector_shares: 'air, land, sea and space', contracts: 'every award, from ministry lists and companies', contract_totals: 'ATLA’s yearly totals, used as a check', contracts_withheld: 'contracts whose supplier the ministry left blank', people: 'executives and board', shareholders: 'largest holders', holding_reports: 'reports by holders of more than 5%', owners: 'who the shareholders and investors are, and where they are based', relationships: 'investors and joint companies not in the shareholder lists', events: 'timeline items, including those left out', sources: 'every document used', issues: 'monthly reports', audit: 'where each company was found, and whether it was included' };
   return [
     h('h1', {}, 'Data and sources'),
     coverage(),
@@ -881,7 +881,37 @@ function data() {
         ['EDINET filings', 'figures were selected and edited for this site from filings on EDINET.']].map(([k, v]) => h('li', {}, h('b', {}, `${k}: `), v)))),
     h('div', { class: 'panel' }, h('h2', {}, 'Download everything'), table([{ t: 'File', f: k => FILES[k] }, { t: 'Contains', f: k => about[k] }, { t: 'Rows, count', n: 1, f: k => String(db[k].length) }, { t: '', f: k => h('button', { class: 'btn quiet', onclick: () => download(`jdib-${k}`, db[k], !['sources', 'issues', 'contracts_withheld'].includes(k)) }, 'CSV') }], Object.keys(FILES))),
     h('div', { class: 'panel' }, h('h2', {}, `Sources (${db.sources.length})`), table([{ t: 'Document', f: s => h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title) }, { t: 'Type', f: s => cap(s.source_type) }, { t: 'Published', f: s => s.published }, { t: 'Checked', f: s => s.checked }], db.sources)),
+    auditList(),
   ];
+}
+
+// Appendix: every company looked at, where it was found, and whether it is in the tracker.
+function auditList() {
+  const all = db.audit, n = test => all.filter(test).length, yes = r => r.included === 'yes', co = r => r.kind === 'Company', dsei = r => r.at_dsei === 'yes', japan = r => r.based_in === 'Japan';
+  const contract = r => r.ministry_contracts === 'Yes', shown = { q: '', result: '', based: '' }, box = h('div'), results = [...new Set(all.map(r => r.result))];
+  const tile = (v, text) => h('div', {}, h('b', {}, String(v)), text);
+  const source = (id, text) => db.source[id] && h('a', { href: db.source[id].url, target: '_blank', rel: 'noopener', title: db.source[id].title }, text);
+  const rows = () => all.filter(r => (!shown.result || r.result === shown.result) && (!shown.based || r.based_in === shown.based) && `${r.name_en} ${r.name_ja}`.toLowerCase().includes(shown.q.toLowerCase()));
+  const draw = () => box.replaceChildren(h('p', { role: 'status', class: 'soft small' }, `${plural(rows().length, 'entry', 'entries')} shown.`), rows().length ? table([
+    { t: 'Included', s: r => r.included, f: r => h('span', { class: `mark ${yes(r) ? 'yes' : 'none'}` }, h('i', { 'aria-hidden': 'true' }, yes(r) ? '✓' : '–'), yes(r) ? 'Yes' : 'No') },
+    { t: 'Company', s: r => r.name_en.toLowerCase(), f: r => [r.company_id ? h('a', { href: `#company-${r.company_id}`, class: 'co' }, r.name_en) : r.name_en, r.name_ja ? h('span', { class: 'ja', lang: 'ja' }, r.name_ja) : null] },
+    { t: 'Where it was found', s: r => r.found_in, f: r => [r.found_in, h('span', { class: 'docs' }, source(r.source_id, 'Source'), r.also_source_id !== r.source_id ? source(r.also_source_id, 'Second source') : null)] },
+    { t: 'Based in', s: r => r.based_in, f: r => r.based_in === 'Japan' ? 'Japan' : r.country_label && r.country_label !== 'Japan' ? r.country_label : 'Outside Japan' },
+    { t: 'Ministry contracts', s: r => r.ministry_contracts, f: r => r.contract_url ? h('a', { href: r.contract_url, target: '_blank', rel: 'noopener' }, 'Yes') : r.ministry_contracts },
+    { t: 'Status', s: r => r.result, f: r => [r.result, r.reason ? h('span', { class: 'ja' }, r.reason) : null] }], rows()) : h('p', {}, 'No entry matches.'));
+  draw();
+  return h('div', { class: 'panel', id: 's-audit' }, h('div', { class: 'head' }, h('h2', {}, 'Appendix: every company looked at'), csvBtn('jdib-audit', () => rows())),
+    h('p', {}, 'A record for auditing. It lists every name found while choosing companies, where it was found, and whether it is in the tracker.'),
+    h('div', { class: 'tiles' }, tile(n(co), 'companies looked at'), tile(n(r => co(r) && dsei(r)), 'exhibited at DSEI Japan 2025'), tile(n(r => co(r) && dsei(r) && japan(r)), 'of those are companies in Japan'), tile(n(r => /ATLA FY\d{4} top 20/.test(r.found_in)), 'come from ATLA’s top 20 lists'), tile(n(contract), 'hold ministry contracts'), tile(n(yes), 'are included')),
+    h('ul', {}, [
+      `Of the ${n(yes)} included, ${n(r => r.result === 'In the tracker')} have their own company page and ${n(r => yes(r) && r.result !== 'In the tracker')} are counted under their parent.`,
+      `${n(r => r.result === 'Next in line')} exhibitors with ministry contracts are next in line to be researched.`,
+      `${n(r => co(r) && japan(r) && !yes(r) && r.ministry_contracts === 'None found')} companies in Japan were left out because no ministry contract was found, and ${n(r => r.ministry_contracts === 'Cannot tell')} because the company could not be identified.`,
+      `${n(r => co(r) && !japan(r))} exhibitors are based outside Japan. They were not included, and their contracts were not checked.`,
+      `${n(r => !co(r))} more entries are embassies, agencies, associations or shared stands, not companies.`].map(t => h('li', {}, t))),
+    h('p', { class: 'soft small' }, `What may be missing: the official DSEI Japan 2025 list had 474 entries and is now offline. This record joins the parts that could still be read with the show magazine and the press release, which gives ${n(dsei)} exhibitors after repeated entries are merged. A few may be absent. Where the official country label could not be read, a company was sorted by its name. Ministry contracts were searched from April 2023 to ${monthName(lastMonth())}, for companies in Japan only.`),
+    h('div', { class: 'filters' }, labelled('Search by name', h('input', { type: 'search', oninput: e => { shown.q = e.target.value.trim(); draw(); } })), labelled('Status', select(shown, 'result', results.map(x => [x, `${x} (${n(r => r.result === x)})`]), 'All', draw)), labelled('Based in', select(shown, 'based', ['Japan', 'Outside Japan'].map(x => [x, x]), 'Anywhere', draw))),
+    box);
 }
 
 // The same six kinds of source for every company, so a gap shows as a gap.
