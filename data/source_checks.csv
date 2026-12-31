@@ -254,7 +254,7 @@ komatsu,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12
 komatsu,Company announcements,found,2026-09-01,2026-11-30,2026-12-31,The company’s news list was read from 2026-09-01 to 2026-11-30. It covers press releases and investor news.,S546,26
 komatsu,Financial filings,found,,2026-03-31,2026-12-31,Annual report.,S542,
 komatsu,Shareholder reports,found,,2026-12-31,2026-12-31,,S547,
-komatsu,Press,found,2026-09-01,2026-12-31,2026-12-31,"Reports on the tank firing accident of April 2026. The ministry’s findings of 2026-11-19 do not name Komatsu, so this is a note on the round in the systems list and not an event.",S549,
+komatsu,Press,found,2026-09-01,2026-12-31,2026-12-31,Reports on the tank firing accident of April 2026 and the army’s findings of 2026-11-19.,S577,
 daikin,Official gazette,checked and nothing found,2025-04-01,2026-12-22,2026-12-31,No earnings notice was found. Listed companies file annual reports instead.,,
 daikin,Company announcements,found,2026-09-01,2026-11-30,2026-12-31,The company’s news list was read from 2026-09-01 to 2026-11-30.,S558,17
 daikin,Financial filings,found,,2026-03-31,2026-12-31,Annual report and yearly results.,S551,

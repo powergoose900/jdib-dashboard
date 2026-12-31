@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.13.0';
+const VERSION = '0.13.1';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -778,7 +778,7 @@ function eventRow(e, named = true, here = e.company_id) {
     h('p', {}, h('b', {}, cite(e))), e.summary ? h('p', {}, e.summary) : null,
     h('p', { class: 'soft small' }, e.subsidiary ? `Subsidiary: ${e.subsidiary}. ` : '', `Published ${e.published_date}.`, named === 'reason' ? ` ${e.reason}` : ''));
 }
-const TYPES = ['contract', 'delivery or launch', 'results', 'partnership', 'company change'];
+const TYPES = ['contract', 'delivery or launch', 'results', 'partnership', 'company change', 'safety'];
 const shortMonth = m => new Date(`${m}-15T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 // Months side by side: what kind of items each report holds, and which companies they are about.
 function compare() {

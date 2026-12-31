@@ -13,7 +13,7 @@ LIFECYCLE = {"Active or on order", "In development", "Status not stated", "Ended
 DOMAINS = {"air", "land", "sea", "space", "cyber"}
 # Items on the same day about the same company that were checked and are two different things.
 SEPARATE_ITEMS = [{"E018", "E019"}, {"E021", "E048"}, {"E049", "E065"}]
-EVENT_TYPES = {"contract", "delivery or launch", "results", "partnership", "company change"}
+EVENT_TYPES = {"contract", "delivery or launch", "results", "partnership", "company change", "safety"}
 OWNER_KINDS = {"Company", "Fund or venture firm", "Government", "Joint company", "Person", "Employee or partner group"}
 SOURCE_TYPES = ["Ministry contract lists", "Official gazette", "Company announcements", "Financial filings", "Shareholder reports", "Press"]
 NEWS_DECISIONS = {"event", "about defense, not an event", "not about defense"}
