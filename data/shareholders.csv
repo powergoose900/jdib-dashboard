@@ -190,3 +190,23 @@ sojitz,7,Japan Securities Finance (日本証券金融),Japan Securities Finance,
 sojitz,8,Goldman Sachs Japan (BNYM account),,1.16,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S502,p.62,matched
 sojitz,9,JPMorgan Securities,,1.14,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S502,p.62,matched
 sojitz,10,Custody Bank of Japan (trust account 4),,1.05,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S502,p.62,matched
+komatsu,1,Master Trust Bank of Japan (trust account),,17.11,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S542,p.44,matched
+komatsu,2,Custody Bank of Japan (trust account),,6.35,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S542,p.44,matched
+komatsu,3,State Street 505001,,2.91,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S542,p.44,matched
+komatsu,4,Bank of New York Mellon (DR holders),,2.81,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S542,p.44,matched
+komatsu,5,Nippon Life (日本生命),Nippon Life,2.06,2026-03-31,published,,S542,p.44,matched
+komatsu,6,Chase London,,1.95,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S542,p.44,matched
+komatsu,7,JPM 385642,,1.50,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S542,p.44,matched
+komatsu,8,JPM 385781,,1.45,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S542,p.44,matched
+komatsu,9,"BNYM as agent for clients, Non-Treaty JASDEC",,1.34,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S542,p.44,matched
+komatsu,10,Mitsubishi UFJ Morgan Stanley Securities,,1.25,2026-03-31,published,Held by a securities company. The table does not say whether it holds the shares for clients.,S542,p.44,matched
+daikin,1,Master Trust Bank of Japan (trust account),,18.43,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched
+daikin,2,Custody Bank of Japan (trust account),,7.35,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched
+daikin,3,State Street 505001,,3.77,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched
+daikin,4,Elliott International LP,Elliott International,3.01,2026-03-31,published,,S551,p.63,matched
+daikin,5,Chase London,,2.56,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched
+daikin,6,Sumitomo Mitsui Banking Corporation (三井住友銀行),Sumitomo Mitsui Banking Corporation,2.39,2026-03-31,published,,S551,p.63,matched
+daikin,7,State Street 505103,,1.92,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched
+daikin,8,JPM 385781,,1.37,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched
+daikin,9,MUFG Bank (三菱UFJ銀行),MUFG Bank,1.30,2026-03-31,published,,S551,p.63,matched
+daikin,10,State Street 505223,,1.25,2026-03-31,published,Trust banks and custodians hold for others; true owners are not named.,S551,p.63,matched

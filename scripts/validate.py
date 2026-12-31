@@ -382,7 +382,8 @@ def twin_errors(contracts):
     for r in contracts:
         key = (r["company_id"], r["subsidiary"], r["contract_date"], r["value_jpy"], r["title_ja"] or r["title_en"])
         # The ministry sometimes lists two identical orders on separate lines of one list. Those are real.
-        if r["value_jpy"] and key in first and (first[key]["source_id"] != r["source_id"] or first[key]["location"] == r["location"]) and (r["company_id"], r["subsidiary"], r["fiscal_year"]) not in agreed:
+        separate = any(x["footnote"].startswith("A separate order") for x in (r, first.get(key, r)))
+        if r["value_jpy"] and key in first and not separate and (first[key]["source_id"] != r["source_id"] or first[key]["location"] == r["location"]) and (r["company_id"], r["subsidiary"], r["fiscal_year"]) not in agreed:
             errors.append(f"contracts: {r['contract_id']} looks the same as {first[key]['contract_id']}")
         first.setdefault(key, r)
     for a in contracts:

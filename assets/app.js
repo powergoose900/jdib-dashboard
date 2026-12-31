@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.12.1';
+const VERSION = '0.13.0';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -659,7 +659,7 @@ function company(id) {
   const series = m => ys.map(y => { const r = at(id, m, y); return { x: y.replace('FY20', 'FY'), value: r && has(r) ? +r.value_num : null, open: r && (() => show(name(`${m}, ${y}`), r)), first: before(m, y) }; });
   const money = m => series(m).map(p => ({ ...p, value: p.value === null ? null : p.value / 1000, first: p.first && { ...p.first, value: p.first.value / 1000 } }));
   const any = s => s.some(p => p.value !== null);
-  const none = (m) => { const r = factsOf(id, m)[0]; return h('p', {}, r ? val('', name(m), r) : blank(), ` for every year. ${r?.footnote ?? ''}`); };
+  const none = (m) => { const r = factsOf(id, m).at(-1); return h('p', {}, r ? val('', name(m), r) : blank(), ` for every year. ${r?.footnote ?? ''}`); };
   const panel = (key, title, ...kids) => h('section', { class: 'panel', id: `s-${key}` }, h('h2', {}, title), ...kids);
   const mod = series(MOD), line = series(LINE), def = money('Defense & Space revenue'), modSales = money('Sales to Ministry of Defense');
   // Says in words where a restatement breaks the series, with both figures.
