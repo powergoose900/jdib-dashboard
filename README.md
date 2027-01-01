@@ -1,6 +1,6 @@
 # Magpie JDIB Tracker
 
-An interactive dashboard based off of open-source information to analyse Japan's defense industrial base (JDIB). It covers 86 companies, 64 established and 22 startups or newcomers, with monthly reports for September to November 2026.
+An interactive dashboard based off of open-source information to analyse Japan's defense industrial base (JDIB). It covers 93 companies, 69 established and 24 startups or newcomers, with monthly reports for September to November 2026.
 
 The version number shown at the top and bottom of the page is `VERSION` in `assets/app.js`.
 

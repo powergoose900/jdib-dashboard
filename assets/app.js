@@ -1,7 +1,7 @@
 import { FILES, load, toCSV, withSources } from './data.js';
 import { barChart, countChart, lineChart, overviewBars, ownerTree, rankBars, relationMap, shareBars, siteMap, stackBars, stripPlot, treemap } from './charts.js';
 
-const VERSION = '0.19.0';
+const VERSION = '0.20.0';
 const SUMMARY = 'An interactive dashboard based off of open-source information to analyse Japan\'s defense industrial base (JDIB).';
 const main = document.getElementById('main');
 const detail = document.getElementById('detail');
@@ -905,7 +905,7 @@ function auditList() {
     h('div', { class: 'tiles' }, tile(n(co), 'companies looked at'), tile(n(r => co(r) && dsei(r)), 'exhibited at DSEI Japan 2025'), tile(n(r => co(r) && dsei(r) && japan(r)), 'of those are companies in Japan'), tile(n(r => /ATLA FY\d{4} top 20/.test(r.found_in)), 'come from ATLA’s top 20 lists'), tile(n(contract), 'hold ministry contracts'), tile(n(yes), 'are included')),
     h('ul', {}, [
       `Of the ${n(yes)} included, ${n(r => r.result === 'In the tracker')} have their own company page and ${n(r => yes(r) && r.result !== 'In the tracker')} are counted under their parent.`,
-      `${n(r => r.result === 'Next in line')} exhibitors with ministry contracts are next in line to be researched.`,
+      ...[[n(r => r.result === 'Next in line'), 'next in line to be researched'], [n(r => japan(r) && !yes(r) && contract(r)), 'not included']].filter(([k], i) => k && (!i || !n(r => r.result === 'Next in line'))).map(([k, what]) => `${k} exhibitors with ministry contracts are ${what}. The Status column gives the reason.`),
       `${n(r => co(r) && japan(r) && !yes(r) && r.ministry_contracts === 'None found')} companies in Japan were left out because no ministry contract was found, and ${n(r => r.ministry_contracts === 'Cannot tell')} because the company could not be identified.`,
       `${n(r => co(r) && !japan(r))} exhibitors are based outside Japan. They were not included, and their contracts were not checked.`,
       `${n(r => !co(r))} more entries are embassies, agencies, associations or shared stands, not companies.`].map(t => h('li', {}, t))),

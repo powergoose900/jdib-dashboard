@@ -4345,3 +4345,340 @@ nihonbouhan,plants,Capital spending compared with revenue,,FY2025,2025-04-01,202
 nihonbouhan,ownership,Ownership label,,2027-01-01,,2027-01-01,,"Private, Japan-headquartered",,published,,,,S1138,,matched
 nihonbouhan,ownership,"Foreign entities and individuals, share held",,2027-01-01,,2027-01-01,,,,N/A,not disclosed,,"The company is not listed, so it does not publish a table of its shareholders.",S1138,,not repeated
 nihonbouhan,group size,Subsidiaries in the group,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No number was found in the sources read.,S1138,,not repeated
+ots,finances,Revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Profit before tax,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Net profit,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Total assets,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Operating cash flow,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Profit before tax,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Net profit,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Total assets,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Operating cash flow,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Profit before tax,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Net profit,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Total assets,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Operating cash flow,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Profit before tax,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Net profit,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Total assets,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Operating cash flow,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Profit before tax,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Net profit,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Total assets,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Operating cash flow,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1150,,not repeated
+ots,finances,Net profit margin,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1150,,not repeated
+ots,finances,Net profit margin,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1150,,not repeated
+ots,finances,Net profit margin,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1150,,not repeated
+ots,finances,Net profit margin,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1150,,not repeated
+ots,finances,Net profit margin,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1150,,not repeated
+ots,defense finances,Defense segment revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1150,,not repeated
+ots,defense finances,Defense segment revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1150,,not repeated
+ots,defense finances,Defense segment revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1150,,not repeated
+ots,defense finances,Defense segment revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1150,,not repeated
+ots,defense finances,Defense segment revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1150,,not repeated
+ots,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1150,,not repeated
+ots,defense share,Ministry of Defense share of revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1150,,not repeated
+ots,defense share,Ministry of Defense share of revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1150,,not repeated
+ots,defense share,Ministry of Defense share of revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1150,,not repeated
+ots,defense share,Ministry of Defense share of revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1150,,not repeated
+ots,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No defense backlog was found.,S1150,,not repeated
+ots,defense share,Foreign defense revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S1150,,not repeated
+ots,plants,Book value,,2026-03-31,,2026-03-31,,,,N/A,not found,,The company does not publish the value of its sites.,S1150,,not repeated
+ots,plants,Segment capital spending,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1150,,not repeated
+ots,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1150,,not repeated
+ots,ownership,Ownership label,,2027-01-01,,2027-01-01,,"Private, Japan-headquartered",,published,,,,S1150,,matched
+ots,ownership,"Foreign entities and individuals, share held",,2027-01-01,,2027-01-01,,,,N/A,not disclosed,,"The company is not listed, so it does not publish a table of its shareholders.",S1150,,not repeated
+ots,group size,Subsidiaries in the group,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No number was found in the sources read.,S1150,,not repeated
+fle,finances,Revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Profit before tax,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Net profit,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Total assets,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Operating cash flow,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Profit before tax,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Net profit,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Total assets,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Operating cash flow,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Profit before tax,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Net profit,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Total assets,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Operating cash flow,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Profit before tax,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Net profit,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Total assets,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Operating cash flow,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Profit before tax,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Net profit,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Total assets,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Operating cash flow,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,"The company does not publish its accounts, and no earnings notice was found in the gazette.",S1151,,not repeated
+fle,finances,Net profit margin,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1151,,not repeated
+fle,finances,Net profit margin,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1151,,not repeated
+fle,finances,Net profit margin,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1151,,not repeated
+fle,finances,Net profit margin,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1151,,not repeated
+fle,finances,Net profit margin,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1151,,not repeated
+fle,defense finances,Defense segment revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1151,,not repeated
+fle,defense finances,Defense segment revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1151,,not repeated
+fle,defense finances,Defense segment revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1151,,not repeated
+fle,defense finances,Defense segment revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1151,,not repeated
+fle,defense finances,Defense segment revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1151,,not repeated
+fle,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1151,,not repeated
+fle,defense share,Ministry of Defense share of revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1151,,not repeated
+fle,defense share,Ministry of Defense share of revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1151,,not repeated
+fle,defense share,Ministry of Defense share of revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1151,,not repeated
+fle,defense share,Ministry of Defense share of revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1151,,not repeated
+fle,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No defense backlog was found.,S1151,,not repeated
+fle,defense share,Foreign defense revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S1151,,not repeated
+fle,plants,Book value,,2026-03-31,,2026-03-31,,,,N/A,not found,,The company does not publish the value of its sites.,S1151,,not repeated
+fle,plants,Segment capital spending,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1151,,not repeated
+fle,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1151,,not repeated
+fle,ownership,Ownership label,,2027-01-01,,2027-01-01,,"Private, Japan-headquartered",,published,,,,S1151,,matched
+fle,ownership,"Foreign entities and individuals, share held",,2027-01-01,,2027-01-01,,,,N/A,not disclosed,,"The company is not listed, so it does not publish a table of its shareholders.",S1151,,not repeated
+fle,group size,Subsidiaries in the group,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No number was found in the sources read.,S1151,,not repeated
+fusoh,finances,Revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Profit before tax,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Net profit,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Total assets,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Operating cash flow,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Profit before tax,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Net profit,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Total assets,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Operating cash flow,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Profit before tax,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Operating cash flow,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Profit before tax,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Net profit,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Total assets,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Operating cash flow,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Profit before tax,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Net profit,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Total assets,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Operating cash flow,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1154,,not repeated
+fusoh,finances,Net profit margin,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1154,,not repeated
+fusoh,finances,Net profit margin,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1154,,not repeated
+fusoh,finances,Net profit margin,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1154,,not repeated
+fusoh,finances,Net profit margin,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1154,,not repeated
+fusoh,finances,Net profit margin,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1154,,not repeated
+fusoh,defense finances,Defense segment revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1154,,not repeated
+fusoh,defense finances,Defense segment revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1154,,not repeated
+fusoh,defense finances,Defense segment revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1154,,not repeated
+fusoh,defense finances,Defense segment revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1154,,not repeated
+fusoh,defense finances,Defense segment revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1154,,not repeated
+fusoh,defense share,Ministry of Defense share of revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1154,,not repeated
+fusoh,defense share,Ministry of Defense share of revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1154,,not repeated
+fusoh,defense share,Ministry of Defense share of revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1154,,not repeated
+fusoh,defense share,Ministry of Defense share of revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1154,,not repeated
+fusoh,defense share,Ministry of Defense share of revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1154,,not repeated
+fusoh,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,No defense backlog was found.,S1154,,not repeated
+fusoh,defense share,Foreign defense revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S1154,,not repeated
+fusoh,plants,Book value,,2025-12-31,,2025-12-31,,,,N/A,not found,,The company does not publish the value of its sites.,S1154,,not repeated
+fusoh,plants,Segment capital spending,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1154,,not repeated
+fusoh,plants,Capital spending compared with revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1154,,not repeated
+fusoh,ownership,Ownership label,,2027-01-01,,2027-01-01,,"Private, Japan-headquartered",,published,,,,S1153,,matched
+fusoh,ownership,"Foreign entities and individuals, share held",,2027-01-01,,2027-01-01,,,,N/A,not disclosed,,"The company is not listed, so it does not publish a table of its shareholders.",S1153,,not repeated
+fusoh,group size,Subsidiaries in the group,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,No number was found in the sources read.,S1153,,not repeated
+fusoh,finances,Net profit,,FY2023,2023-01-01,2023-12-31,750,,JPY million,published,,,Given as ¥0.75 billion. From a company database that cites the earnings notice of the company. The notice itself was not found.,S1154,,matched
+fusoh,finances,Total assets,,FY2023,2023-01-01,2023-12-31,4800,,JPY million,published,,,Given as ¥4.8 billion. From a company database that cites the earnings notice of the company. The notice itself was not found.,S1154,,matched
+aidt,finances,Revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Profit before tax,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Net profit,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Total assets,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Operating cash flow,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Profit before tax,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Net profit,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Total assets,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Operating cash flow,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Profit before tax,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Net profit,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Total assets,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Operating cash flow,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Profit before tax,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Net profit,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Total assets,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Operating cash flow,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Profit before tax,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Net profit,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Total assets,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Operating cash flow,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No accounts were found. The company was set up on 2024-12-23.,S1157,,not repeated
+aidt,finances,Net profit margin,,FY2021,2021-04-01,2022-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1157,,not repeated
+aidt,finances,Net profit margin,,FY2022,2022-04-01,2023-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1157,,not repeated
+aidt,finances,Net profit margin,,FY2023,2023-04-01,2024-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1157,,not repeated
+aidt,finances,Net profit margin,,FY2024,2024-04-01,2025-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1157,,not repeated
+aidt,finances,Net profit margin,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No revenue or profit figure was found.,S1157,,not repeated
+aidt,defense finances,Defense segment revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1157,,not repeated
+aidt,defense finances,Defense segment revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1157,,not repeated
+aidt,defense finances,Defense segment revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1157,,not repeated
+aidt,defense finances,Defense segment revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1157,,not repeated
+aidt,defense finances,Defense segment revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1157,,not repeated
+aidt,defense share,Ministry of Defense share of revenue,,FY2021,2021-04-01,2022-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1157,,not repeated
+aidt,defense share,Ministry of Defense share of revenue,,FY2022,2022-04-01,2023-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1157,,not repeated
+aidt,defense share,Ministry of Defense share of revenue,,FY2023,2023-04-01,2024-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1157,,not repeated
+aidt,defense share,Ministry of Defense share of revenue,,FY2024,2024-04-01,2025-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1157,,not repeated
+aidt,defense share,Ministry of Defense share of revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1157,,not repeated
+aidt,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No defense backlog was found.,S1157,,not repeated
+aidt,defense share,Foreign defense revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S1157,,not repeated
+aidt,plants,Book value,,2026-03-31,,2026-03-31,,,,N/A,not found,,The company does not publish the value of its sites.,S1157,,not repeated
+aidt,plants,Segment capital spending,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1157,,not repeated
+aidt,plants,Capital spending compared with revenue,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1157,,not repeated
+aidt,ownership,Ownership label,,2027-01-01,,2027-01-01,,"Private, Japan-headquartered",,published,,,,S1157,,matched
+aidt,ownership,"Foreign entities and individuals, share held",,2027-01-01,,2027-01-01,,,,N/A,not disclosed,,"The company is not listed, so it does not publish a table of its shareholders.",S1157,,not repeated
+aidt,group size,Subsidiaries in the group,,FY2025,2025-04-01,2026-03-31,,,,N/A,not found,,No number was found in the sources read.,S1157,,not repeated
+visionsensing,finances,Revenue,,FY2021,2021-07-01,2022-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Profit before tax,,FY2021,2021-07-01,2022-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Net profit,,FY2021,2021-07-01,2022-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Total assets,,FY2021,2021-07-01,2022-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Operating cash flow,,FY2021,2021-07-01,2022-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Revenue,,FY2022,2022-07-01,2023-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Profit before tax,,FY2022,2022-07-01,2023-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Net profit,,FY2022,2022-07-01,2023-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Total assets,,FY2022,2022-07-01,2023-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Operating cash flow,,FY2022,2022-07-01,2023-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Revenue,,FY2023,2023-07-01,2024-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Profit before tax,,FY2023,2023-07-01,2024-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Net profit,,FY2023,2023-07-01,2024-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Total assets,,FY2023,2023-07-01,2024-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Operating cash flow,,FY2023,2023-07-01,2024-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Revenue,,FY2024,2024-07-01,2025-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Profit before tax,,FY2024,2024-07-01,2025-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Net profit,,FY2024,2024-07-01,2025-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Total assets,,FY2024,2024-07-01,2025-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Operating cash flow,,FY2024,2024-07-01,2025-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Profit before tax,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Net profit,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Total assets,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Operating cash flow,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,The sources read do not show this figure for this year.,S1161,,not repeated
+visionsensing,finances,Net profit margin,,FY2021,2021-07-01,2022-06-30,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1161,,not repeated
+visionsensing,finances,Net profit margin,,FY2022,2022-07-01,2023-06-30,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1161,,not repeated
+visionsensing,finances,Net profit margin,,FY2023,2023-07-01,2024-06-30,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1161,,not repeated
+visionsensing,finances,Net profit margin,,FY2024,2024-07-01,2025-06-30,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1161,,not repeated
+visionsensing,finances,Net profit margin,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1161,,not repeated
+visionsensing,defense finances,Defense segment revenue,,FY2021,2021-07-01,2022-06-30,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1161,,not repeated
+visionsensing,defense finances,Defense segment revenue,,FY2022,2022-07-01,2023-06-30,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1161,,not repeated
+visionsensing,defense finances,Defense segment revenue,,FY2023,2023-07-01,2024-06-30,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1161,,not repeated
+visionsensing,defense finances,Defense segment revenue,,FY2024,2024-07-01,2025-06-30,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1161,,not repeated
+visionsensing,defense finances,Defense segment revenue,,FY2025,2025-07-01,2026-06-30,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1161,,not repeated
+visionsensing,defense share,Ministry of Defense share of revenue,,FY2021,2021-07-01,2022-06-30,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1161,,not repeated
+visionsensing,defense share,Ministry of Defense share of revenue,,FY2022,2022-07-01,2023-06-30,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1161,,not repeated
+visionsensing,defense share,Ministry of Defense share of revenue,,FY2023,2023-07-01,2024-06-30,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1161,,not repeated
+visionsensing,defense share,Ministry of Defense share of revenue,,FY2024,2024-07-01,2025-06-30,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1161,,not repeated
+visionsensing,defense share,Ministry of Defense share of revenue,,FY2025,2025-07-01,2026-06-30,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1161,,not repeated
+visionsensing,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,No defense backlog was found.,S1161,,not repeated
+visionsensing,defense share,Foreign defense revenue,,FY2025,2025-07-01,2026-06-30,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S1161,,not repeated
+visionsensing,plants,Book value,,2026-06-30,,2026-06-30,,,,N/A,not found,,The company does not publish the value of its sites.,S1161,,not repeated
+visionsensing,plants,Segment capital spending,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,No figure for the business that contains defense was found.,S1161,,not repeated
+visionsensing,plants,Capital spending compared with revenue,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,No figure for the business that contains defense was found.,S1161,,not repeated
+visionsensing,ownership,Ownership label,,2026-11-04,,2026-11-04,,"Private, subsidiary of a Japanese company",,published,,,,S1160,,matched
+visionsensing,ownership,"Foreign entities and individuals, share held",,2026-11-04,,2026-11-04,,,,N/A,not disclosed,,"The company is not listed, so it does not publish a table of its shareholders.",S1160,,not repeated
+visionsensing,group size,Subsidiaries in the group,,FY2025,2025-07-01,2026-06-30,,,,N/A,not found,,No number was found in the sources read.,S1160,,not repeated
+visionsensing,finances,Revenue,,FY2025,2025-07-01,2026-06-30,931,,JPY million,published,,,,S1160,,matched
+kenko,finances,Revenue,,FY2021,2021-03-01,2022-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Profit before tax,,FY2021,2021-03-01,2022-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Net profit,,FY2021,2021-03-01,2022-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Total assets,,FY2021,2021-03-01,2022-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Operating cash flow,,FY2021,2021-03-01,2022-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Revenue,,FY2022,2022-03-01,2023-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Profit before tax,,FY2022,2022-03-01,2023-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Net profit,,FY2022,2022-03-01,2023-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Total assets,,FY2022,2022-03-01,2023-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Operating cash flow,,FY2022,2022-03-01,2023-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Revenue,,FY2023,2023-03-01,2024-02-29,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Profit before tax,,FY2023,2023-03-01,2024-02-29,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Net profit,,FY2023,2023-03-01,2024-02-29,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Total assets,,FY2023,2023-03-01,2024-02-29,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Operating cash flow,,FY2023,2023-03-01,2024-02-29,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Profit before tax,,FY2024,2024-03-01,2025-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Net profit,,FY2024,2024-03-01,2025-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Total assets,,FY2024,2024-03-01,2025-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Operating cash flow,,FY2024,2024-03-01,2025-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Revenue,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Profit before tax,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Net profit,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Total assets,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Operating cash flow,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,The sources read do not show this figure for this year.,S1162,,not repeated
+kenko,finances,Net profit margin,,FY2021,2021-03-01,2022-02-28,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1162,,not repeated
+kenko,finances,Net profit margin,,FY2022,2022-03-01,2023-02-28,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1162,,not repeated
+kenko,finances,Net profit margin,,FY2023,2023-03-01,2024-02-29,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1162,,not repeated
+kenko,finances,Net profit margin,,FY2024,2024-03-01,2025-02-28,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1162,,not repeated
+kenko,finances,Net profit margin,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1162,,not repeated
+kenko,defense finances,Defense segment revenue,,FY2021,2021-03-01,2022-02-28,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1162,,not repeated
+kenko,defense finances,Defense segment revenue,,FY2022,2022-03-01,2023-02-28,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1162,,not repeated
+kenko,defense finances,Defense segment revenue,,FY2023,2023-03-01,2024-02-29,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1162,,not repeated
+kenko,defense finances,Defense segment revenue,,FY2024,2024-03-01,2025-02-28,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1162,,not repeated
+kenko,defense finances,Defense segment revenue,,FY2025,2025-03-01,2026-02-28,,,,N/A,not disclosed,,The company does not split its revenue by customer.,S1162,,not repeated
+kenko,defense share,Ministry of Defense share of revenue,,FY2021,2021-03-01,2022-02-28,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1162,,not repeated
+kenko,defense share,Ministry of Defense share of revenue,,FY2022,2022-03-01,2023-02-28,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1162,,not repeated
+kenko,defense share,Ministry of Defense share of revenue,,FY2023,2023-03-01,2024-02-29,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1162,,not repeated
+kenko,defense share,Ministry of Defense share of revenue,,FY2024,2024-03-01,2025-02-28,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1162,,not repeated
+kenko,defense share,Ministry of Defense share of revenue,,FY2025,2025-03-01,2026-02-28,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1162,,not repeated
+kenko,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,No defense backlog was found.,S1162,,not repeated
+kenko,defense share,Foreign defense revenue,,FY2025,2025-03-01,2026-02-28,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S1162,,not repeated
+kenko,plants,Book value,,2026-02-28,,2026-02-28,,,,N/A,not found,,The company does not publish the value of its sites.,S1162,,not repeated
+kenko,plants,Segment capital spending,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,No figure for the business that contains defense was found.,S1162,,not repeated
+kenko,plants,Capital spending compared with revenue,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,No figure for the business that contains defense was found.,S1162,,not repeated
+kenko,ownership,Ownership label,,2027-01-01,,2027-01-01,,"Private, Japan-headquartered",,published,,,,S1162,,matched
+kenko,ownership,"Foreign entities and individuals, share held",,2027-01-01,,2027-01-01,,,,N/A,not disclosed,,"The company is not listed, so it does not publish a table of its shareholders.",S1162,,not repeated
+kenko,group size,Subsidiaries in the group,,FY2025,2025-03-01,2026-02-28,,,,N/A,not found,,No number was found in the sources read.,S1162,,not repeated
+kenko,finances,Revenue,,FY2024,2024-03-01,2025-02-28,15400,,JPY million,published,,,Given as ¥15.4 billion.,S1162,,matched
+skygate,finances,Revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Profit before tax,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Net profit,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Total assets,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Operating cash flow,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Profit before tax,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Net profit,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Total assets,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Operating cash flow,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Profit before tax,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Net profit,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Total assets,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Operating cash flow,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Profit before tax,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Net profit,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Total assets,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Operating cash flow,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Profit before tax,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Operating cash flow,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,The sources read do not show this figure for this year.,S1165,,not repeated
+skygate,finances,Net profit margin,,FY2021,2021-01-01,2021-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1165,,not repeated
+skygate,finances,Net profit margin,,FY2022,2022-01-01,2022-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1165,,not repeated
+skygate,finances,Net profit margin,,FY2023,2023-01-01,2023-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1165,,not repeated
+skygate,finances,Net profit margin,,FY2024,2024-01-01,2024-12-31,,,,N/A,not found,,Revenue and profit for the same year were not both found.,S1165,,not repeated
+skygate,defense finances,Defense segment revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1165,,not repeated
+skygate,defense finances,Defense segment revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1165,,not repeated
+skygate,defense finances,Defense segment revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1165,,not repeated
+skygate,defense finances,Defense segment revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1165,,not repeated
+skygate,defense finances,Defense segment revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,The company does not publish its revenue.,S1165,,not repeated
+skygate,defense share,Ministry of Defense share of revenue,,FY2021,2021-01-01,2021-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1165,,not repeated
+skygate,defense share,Ministry of Defense share of revenue,,FY2022,2022-01-01,2022-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1165,,not repeated
+skygate,defense share,Ministry of Defense share of revenue,,FY2023,2023-01-01,2023-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1165,,not repeated
+skygate,defense share,Ministry of Defense share of revenue,,FY2024,2024-01-01,2024-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1165,,not repeated
+skygate,defense share,Ministry of Defense share of revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,No figure for sales to the ministry was found.,S1165,,not repeated
+skygate,defense finances,Order backlog compared with yearly revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,No defense backlog was found.,S1165,,not repeated
+skygate,defense share,Foreign defense revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not disclosed,,No figure for defense sales outside Japan was found.,S1165,,not repeated
+skygate,plants,Book value,,2025-12-31,,2025-12-31,,,,N/A,not found,,The company does not publish the value of its sites.,S1165,,not repeated
+skygate,plants,Segment capital spending,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1165,,not repeated
+skygate,plants,Capital spending compared with revenue,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,No figure for the business that contains defense was found.,S1165,,not repeated
+skygate,ownership,Ownership label,,2027-01-01,,2027-01-01,,"Private, Japan-headquartered",,published,,,,S1164,,matched
+skygate,ownership,"Foreign entities and individuals, share held",,2027-01-01,,2027-01-01,,,,N/A,not disclosed,,"The company is not listed, so it does not publish a table of its shareholders.",S1164,,not repeated
+skygate,group size,Subsidiaries in the group,,FY2025,2025-01-01,2025-12-31,,,,N/A,not found,,No number was found in the sources read.,S1164,,not repeated
+skygate,finances,Revenue,,FY2025,2025-01-01,2025-12-31,77.2,,JPY million,published,,,From a company database that cites the earnings notice of the company. The notice itself was not found.,S1165,,matched
+skygate,finances,Net profit,,FY2025,2025-01-01,2025-12-31,-284.3,,JPY million,published,,,A net loss. From a company database that cites the earnings notice of the company. The notice itself was not found.,S1165,,matched
+skygate,finances,Total assets,,FY2025,2025-01-01,2025-12-31,932.6,,JPY million,published,,,From a company database that cites the earnings notice of the company. The notice itself was not found.,S1165,,matched
+skygate,finances,Net assets,,FY2025,2025-01-01,2025-12-31,869.8,,JPY million,published,,,From a company database that cites the earnings notice of the company. The notice itself was not found.,S1165,,matched
+skygate,finances,Net profit margin,,FY2025,2025-01-01,2025-12-31,-368.3,,%,calculated,,,Net loss 284.3 / revenue 77.2 (JPY million).,S1165,,matched
