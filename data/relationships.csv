@@ -1,10 +1,10 @@
 owner,owned,percent,as_of,status,na_reason,footnote,source_id,location,second_check
-SKY Perfect JSAT,trisat,45.0,2026-03-31,published,,Tri-Sat runs the Ministry of Defense satellite image project. Share of voting rights.,S229,p.7,matched
+jsat,trisat,45.0,2026-03-31,published,,Tri-Sat runs the Ministry of Defense satellite image project. Share of voting rights.,S229,p.7,matched
 melco,trisat,45.0,2026-02-20,published,,Share given in the founders’ release.,S021,,matched
 Mitsui & Co.,trisat,10.0,2026-02-20,published,,Share given in the founders’ release.,S021,,matched
-SKY Perfect JSAT,spacecompass,50.0,2026-03-31,published,,Share of voting rights.,S229,p.7,matched
+jsat,spacecompass,50.0,2026-03-31,published,,Share of voting rights.,S229,p.7,matched
 NTT,spacecompass,50.0,2022-04-26,published,,As planned when the joint venture was announced.,S230,,matched
-SKY Perfect JSAT,astroscale,,2026-06-05,N/A,not disclosed,"Bought 462,600 new shares. The release does not give a percentage.",S236,,not repeated
+jsat,astroscale,,2026-06-05,N/A,not disclosed,"Bought 462,600 new shares. The release does not give a percentage.",S236,,not repeated
 melco,astroscale,,2023-02-27,N/A,not disclosed,"Invested US$25 million in 2023. It is not among the ten largest shareholders on 2026-04-30, and whether it still holds the shares was not confirmed.",S233,,not repeated
 Kyushu Electric Power,waqua,,2023-08-31,N/A,not disclosed,Investor in the 2023 funding round.,S234,,not repeated
 San-in Sanso,waqua,,2023-08-31,N/A,not disclosed,Investor in the 2023 funding round.,S234,,not repeated

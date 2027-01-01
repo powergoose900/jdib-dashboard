@@ -180,3 +180,9 @@ stjapan,Head office,東京本社,,Chuo,Head office,Operating,35.671,139.777,"cen
 stjapan,Osaka branch,大阪支店,,Osaka,Branch office,Operating,34.672,135.503,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S855,,Osaka,大阪府,matched
 anritsu,Head office,本社,,Atsugi,Head office,Operating,35.465,139.326,"center of the municipality, not the exact site",S056,published,,,S860,p.41,Kanagawa,神奈川県,matched
 anritsu,Koriyama plant,郡山事業所,,Koriyama,Plant,Operating,37.413,140.295,"center of the municipality, not the exact site",S056,published,,No source links this site to defense orders.,S860,p.41,Fukushima,福島県,matched
+realviz,Head office,東京本社,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S1000,,Tokyo,東京都,matched
+taiyokogyo,Osaka head office,大阪本社,,Osaka,Head office,Operating,34.672,135.503,"center of the municipality, not the exact site",S056,published,,,S1006,,Osaka,大阪府,matched
+jsat,Head office,本社,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S229,p.1,Tokyo,東京都,matched
+jsat,Yokohama satellite control center,横浜衛星管制センター,,Yokohama,Satellite operations,Operating,35.460,139.575,"center of the municipality, not the exact site",S056,published,,,S229,p.41,Kanagawa,神奈川県,matched
+mitokogyo,Head office,本社,,Chiyoda,Head office,Operating,35.688,139.755,"center of the municipality, not the exact site",S056,published,,,S1015,,Tokyo,東京都,matched
+softbank,Head office,本社,,Minato,Head office,Operating,35.653,139.738,"center of the municipality, not the exact site",S056,published,,,S1022,,Tokyo,東京都,matched

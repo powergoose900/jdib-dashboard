@@ -107,3 +107,8 @@ teijin,MUFG Bank,Mitsubishi UFJ Financial Group,4.16,2025-07-14,2025-07-22,yes,p
 anritsu,Nomura Securities,Nomura Holdings,4.8,2026-09-15,2026-09-25,yes,published,,"Below 5%, so later changes need not be reported.",S863,,matched
 anritsu,Sumitomo Mitsui Trust Bank,Sumitomo Mitsui Trust Group,7.14,2026-05-29,2026-06-04,yes,published,,,S863,,matched
 anritsu,BlackRock Japan,BlackRock,5.02,2025-11-14,2025-11-18,yes,published,,,S863,,matched
+jsat,ITOCHU Fuji Partners and ITOCHU,ITOCHU Fuji Partners,27.63,2026-08-17,2026-08-24,yes,published,,ITOCHU and the partnership report the same share.,S1010,,matched
+jsat,NTT Docomo Business,docomobiz,10.3,2025-07-01,2025-12-26,no,published,,Replaced by the shareholder table of 2026-03-31.,S1010,,matched
+softbank,SoftBank Group Japan,SoftBank Group,39.96,2025-11-28,2025-12-04,no,published,,Replaced by the shareholder table of 2026-03-31.,S1023,,matched
+softbank,BlackRock Japan,BlackRock,5.01,2024-05-31,2024-06-06,yes,published,,,S1023,,matched
+softbank,Capital Research and Management,Capital Research and Management,4.31,2021-12-15,2021-12-22,yes,published,,"Below 5%, so later changes need not be reported.",S1023,,matched
