@@ -3,3 +3,5 @@ contract_id,contractor_ja,reason,source_id
 05_zuikei_kijunijo-03-908,東芝三菱電機産業システム,"Toshiba and Mitsubishi Electric own half each, so it is not a subsidiary of Mitsubishi Electric.",S389
 05_zuikei_kijunijo-03-1154,東芝三菱電機産業システム,"Toshiba and Mitsubishi Electric own half each, so it is not a subsidiary of Mitsubishi Electric.",S389
 07_zuikei-07-97,ヨコハマ吉倉,A different company whose name contains ハマ.,
+honbu_07-ekimu-zuikei-h-10-3,ディスカバリーコア,Another company whose name contains the letters of CORE (株式会社コア).,S1140
+naikyoku_fy2026-04_k-66,DNPコアライズ,Another company whose name contains the letters of CORE (株式会社コア).,S1140

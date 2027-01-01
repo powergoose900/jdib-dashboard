@@ -18,6 +18,7 @@ OWNER_KINDS = {"Company", "Fund or venture firm", "Government", "Joint company",
 SOURCE_TYPES = ["Ministry contract lists", "Official gazette", "Company announcements", "Financial filings", "Shareholder reports", "Press"]
 NEWS_DECISIONS = {"event", "about defense, not an event", "not about defense"}
 RESULTS = {"found", "checked and nothing found", "could not open", "not checked", "not applicable"}
+AUDIT_RESULTS = {"In the tracker", "In the tracker, under its parent", "Next in line", "Not included"}
 PROFILES = {"full", "short", "watchlist"}
 READ_TWICE = ["facts", "platforms", "facilities", "people", "shareholders", "relationships", "holding_reports", "subsidiaries", "contract_totals", "events", "contracts_announced"]
 COPIES = {"press", "third-party copy"}
@@ -258,7 +259,7 @@ def check():
             errors.append(f"{where}: needs a decision and a reason")
         if r["decision"] == "include" and not (r["category"] and r["summary"] and r["event_type"] in EVENT_TYPES):
             errors.append(f"{where}: included without a category, type or summary")
-    return errors + checklist_errors(companies, ids) + news_errors(company_ids) + outdated_statuses() + second_read_errors() + identity_errors(companies) + twin_errors(contracts) + arithmetic_errors()
+    return errors + checklist_errors(companies, ids) + audit_errors(companies, ids) + news_errors(company_ids) + outdated_statuses() + second_read_errors() + identity_errors(companies) + twin_errors(contracts) + arithmetic_errors()
 
 
 def checklist_errors(companies, ids):
@@ -292,6 +293,26 @@ def checklist_errors(companies, ids):
             if not r or (r["result"] == "not checked" and c["profile"] != "watchlist"):
                 errors.append(f"{c['company_id']}: {kind} not checked. Check it, or move the company to the watchlist")
     return errors
+
+
+def audit_errors(companies, source_ids):
+    """The record of every company looked at must agree with the companies that are in the tracker."""
+    errors, own, ids = [], {}, {c["company_id"] for c in companies}
+    for r in read("audit"):
+        where = f"audit {r['name_en']}"
+        if r["result"] not in AUDIT_RESULTS:
+            errors.append(f"{where}: unknown result {r['result']!r}")
+        if r["result"] == "In the tracker":
+            own[r["company_id"]] = own.get(r["company_id"], 0) + 1
+        elif not r["reason"]:
+            errors.append(f"{where}: no reason")
+        if (r["included"] == "yes") != r["result"].startswith("In the tracker") or (r["included"] == "yes") != (r["company_id"] in ids):
+            errors.append(f"{where}: 'included' does not match its result or company")
+        if not r["found_in"] or r["source_id"] not in source_ids or (r["also_source_id"] and r["also_source_id"] not in source_ids):
+            errors.append(f"{where}: say where it was found, with a source")
+        if r["contract_url"] and not r["contract_url"].startswith("https://"):
+            errors.append(f"{where}: link must start with https://")
+    return errors + [f"audit: {c} must be listed once as 'In the tracker'" for c in ids if own.get(c) != 1]
 
 
 def news_errors(company_ids):
